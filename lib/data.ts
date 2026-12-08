@@ -97,6 +97,7 @@ export interface BusinessPaymentDetails {
   referenceNumber?: string
   transactionRef?: string
   amount: number
+  tier?: string
   screenshotUrl?: string
   paymentScreenshot?: string
   paymentDate?: string
@@ -168,7 +169,8 @@ export interface BusinessItem {
   features: string[]
   paymentDetails?: BusinessPaymentDetails
   paymentScreenshot?: string
-  paymentStatus?: 'UNPAID' | 'PENDING' | 'VERIFIED' | 'REJECTED'
+  paymentStatus?: 'UNPAID' | 'PENDING' | 'VERIFIED' | 'REJECTED' | 'FREE'
+  tier?: string
   reviews: {
     id: string
     userName: string

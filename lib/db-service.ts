@@ -208,6 +208,7 @@ export function normalizeBusinessDoc(docId: string, data: any): BusinessItem {
     paymentDetails,
     paymentScreenshot: screenshot,
     paymentStatus,
+    tier: data.tier || data.paymentDetails?.tier || undefined,
     reviews: data.reviews && data.reviews.length > 0 ? data.reviews : [],
     faqs: data.faqs || []
   }
@@ -822,6 +823,7 @@ export async function updateBusinessPaymentProof(
     referenceNumber?: string
     paymentScreenshot: string
     amount?: number
+    tier?: string
   }
 ): Promise<boolean> {
   const norm = idOrSlug.toLowerCase().trim()
@@ -831,6 +833,7 @@ export async function updateBusinessPaymentProof(
     referenceNumber: payment.referenceNumber || '',
     paymentScreenshot: payment.paymentScreenshot,
     amount: payment.amount || 50,
+    tier: payment.tier || undefined,
     paymentDate: nowIso
   }
 
@@ -840,6 +843,7 @@ export async function updateBusinessPaymentProof(
     memoryBusinessesCache[idx].paymentDetails = paymentDetails
     memoryBusinessesCache[idx].paymentStatus = 'PENDING'
     memoryBusinessesCache[idx].status = 'pending'
+    if (payment.tier) memoryBusinessesCache[idx].tier = payment.tier
     memoryBusinessesCache[idx].submittedAt = nowIso
     ;(memoryBusinessesCache[idx] as any).lastRequestedAt = nowIso
   }
@@ -849,6 +853,7 @@ export async function updateBusinessPaymentProof(
     paymentDetails,
     paymentStatus: 'PENDING',
     status: 'pending',
+    ...(payment.tier ? { tier: payment.tier } : {}),
     submittedAt: nowIso,
     lastRequestedAt: nowIso
   } as any)
@@ -857,6 +862,44 @@ export async function updateBusinessPaymentProof(
     paymentScreenshot: payment.paymentScreenshot,
     paymentDetails,
     paymentStatus: 'PENDING',
+    status: 'pending',
+    ...(payment.tier ? { tier: payment.tier } : {}),
+    submittedAt: nowIso,
+    lastRequestedAt: nowIso
+  })
+
+  return true
+}
+
+/**
+ * Submit a business under the Free plan: no payment proof.
+ * The listing stays in the standard approval queue with
+ * tier 'free' and paymentStatus 'FREE'.
+ */
+export async function submitBusinessFreePlan(idOrSlug: string): Promise<boolean> {
+  const norm = idOrSlug.toLowerCase().trim()
+  const nowIso = new Date().toISOString()
+
+  const idx = memoryBusinessesCache.findIndex(b => b.id === idOrSlug || b.slug.toLowerCase() === norm || b.name.toLowerCase() === norm)
+  if (idx !== -1) {
+    memoryBusinessesCache[idx].tier = 'free'
+    memoryBusinessesCache[idx].paymentStatus = 'FREE'
+    memoryBusinessesCache[idx].status = 'pending'
+    memoryBusinessesCache[idx].submittedAt = nowIso
+    ;(memoryBusinessesCache[idx] as any).lastRequestedAt = nowIso
+  }
+
+  updateStoredCustomBusiness(idOrSlug, {
+    tier: 'free',
+    paymentStatus: 'FREE',
+    status: 'pending',
+    submittedAt: nowIso,
+    lastRequestedAt: nowIso
+  } as any)
+
+  await updateBusinessInFirestore(idOrSlug, {
+    tier: 'free',
+    paymentStatus: 'FREE',
     status: 'pending',
     submittedAt: nowIso,
     lastRequestedAt: nowIso

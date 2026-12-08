@@ -11,7 +11,8 @@ import {
   Copy, LogIn, UserPlus, LogOut, X, Zap, ChevronRight, Eye, EyeOff, Lock
 } from 'lucide-react'
 import { BusinessItem, RejectedBusinessNotice } from '@/lib/data'
-import { getUserBusinesses, updateBusinessPaymentProof, getRejectedBusinessNotices, dismissRejectedBusinessNotice } from '@/lib/db-service'
+import { getUserBusinesses, updateBusinessPaymentProof, submitBusinessFreePlan, getRejectedBusinessNotices, dismissRejectedBusinessNotice } from '@/lib/db-service'
+import { TIERS, TIER_ORDER, tierPrice, formatPKR, type ListingTier } from '@/lib/tiers'
 import { auth } from '@/lib/firebase'
 import { 
   signInWithEmailAndPassword, 
@@ -26,14 +27,12 @@ const PAYMENT_ACCOUNTS = {
   easypaisa: {
     name: 'Easypaisa',
     accountNumber: '03105694507',
-    accountTitle: 'Mutahira Nisa',
-    amount: 99
+    accountTitle: 'Mutahira Nisa'
   },
   mashreq: {
     name: 'Mashreq Bank',
     accountNumber: '089200179683',
-    accountTitle: 'Muhammad Imran',
-    amount: 99
+    accountTitle: 'Muhammad Imran'
   }
 }
 
@@ -88,6 +87,7 @@ function DashboardContent() {
 
   // Payment Proof Modal State
   const [activePaymentBiz, setActivePaymentBiz] = useState<BusinessItem | null>(null)
+  const [selectedTier, setSelectedTier] = useState<ListingTier>('basic')
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<'easypaisa' | 'mashreq'>('easypaisa')
   const [paymentRefNumber, setPaymentRefNumber] = useState('')
   const [paymentScreenshotBase64, setPaymentScreenshotBase64] = useState<string | null>(null)
@@ -96,6 +96,17 @@ function DashboardContent() {
 
   // Details Modal
   const [selectedBizModal, setSelectedBizModal] = useState<BusinessItem | null>(null)
+
+  // When the payment modal opens for a business that already has a
+  // plan stored, preselect that plan.
+  useEffect(() => {
+    if (activePaymentBiz) {
+      const t = activePaymentBiz.tier
+      if (t === 'free' || t === 'basic' || t === 'premium' || t === 'featured') {
+        setSelectedTier(t)
+      }
+    }
+  }, [activePaymentBiz])
 
   useEffect(() => {
     // 1. Immediately read session from storage so Ctrl+R refresh is instant
@@ -384,7 +395,8 @@ function DashboardContent() {
         paymentMethod: account.name,
         referenceNumber: paymentRefNumber.trim() || 'N/A',
         paymentScreenshot: paymentScreenshotBase64,
-        amount: 99
+        amount: tierPrice(selectedTier),
+        tier: selectedTier
       })
 
       if (!success) throw new Error('Update returned false')
@@ -399,6 +411,32 @@ function DashboardContent() {
       }
     } catch (err) {
       toast.error('Failed to upload proof. Please try again.')
+    } finally {
+      setIsUploadingPayment(false)
+    }
+  }
+
+  // Free plan: no payment proof — listing joins the standard queue.
+  const handleSubmitFreePlan = async () => {
+    if (!activePaymentBiz) return
+
+    setIsUploadingPayment(true)
+    try {
+      const targetId = activePaymentBiz.id || activePaymentBiz.slug
+      const success = await submitBusinessFreePlan(targetId)
+
+      if (!success) throw new Error('Update returned false')
+
+      toast.success('Listing submitted in the free queue! It will go live once our team approves it.')
+      setActivePaymentBiz(null)
+      setPaymentScreenshotBase64(null)
+      setPaymentRefNumber('')
+
+      if (currentUser?.email || currentUser?.uid) {
+        fetchBusinesses(currentUser.email, currentUser.uid)
+      }
+    } catch (err) {
+      toast.error('Failed to submit your listing. Please try again.')
     } finally {
       setIsUploadingPayment(false)
     }
@@ -836,6 +874,7 @@ function DashboardContent() {
                 const isRejected = (biz.status || '').toLowerCase() === 'rejected'
                 const isPending = !isApproved && !isRejected
                 const hasPaymentProof = Boolean(biz.paymentScreenshot || biz.paymentDetails?.paymentScreenshot)
+                const isFreePlan = biz.paymentStatus === 'FREE' || biz.tier === 'free'
 
                 return (
                   <div 
@@ -897,9 +936,11 @@ function DashboardContent() {
                             <span>Awaiting Admin Approval (1–2 Hours)</span>
                           </div>
                           <p className="text-[11px] text-amber-800 leading-relaxed">
-                            {hasPaymentProof 
-                              ? 'Your PKR 99 payment proof has been attached. Our compliance team is verifying your details to publish your listing.'
-                              : 'Please upload your PKR 99 verification payment screenshot so your business moves to the top of the admin approval queue.'
+                            {hasPaymentProof
+                              ? 'Your payment proof has been attached. Our compliance team is verifying your details to publish your listing.'
+                              : isFreePlan
+                                ? 'This listing is in the free approval queue. Choose a paid fast-track plan anytime to get it approved faster.'
+                                : 'Please choose a plan and upload your payment screenshot so your business moves to the top of the admin approval queue.'
                             }
                           </p>
                         </div>
@@ -975,7 +1016,7 @@ function DashboardContent() {
                           }`}
                         >
                           <Upload className="w-3.5 h-3.5" />
-                          <span>{hasPaymentProof ? 'Update Payment Proof' : 'Request Approval (Rs. 99)'}</span>
+                          <span>{hasPaymentProof ? 'Update Payment Proof' : (isFreePlan ? 'Upgrade to Fast-Track' : 'Choose Plan & Request Approval')}</span>
                         </button>
                       )}
                     </div>
@@ -995,10 +1036,10 @@ function DashboardContent() {
             <div className="flex justify-between items-start border-b border-slate-100 pb-3">
               <div>
                 <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-100 text-amber-900">
-                  Approval Request &amp; Fee
+                  Approval Request &amp; Plan
                 </span>
                 <h3 className="text-xl font-extrabold text-slate-900 mt-1">
-                  Request Fast Approval: PKR 99
+                  Choose Your Plan &amp; Request Approval
                 </h3>
                 <p className="text-xs text-slate-500">
                   Business: <strong>{activePaymentBiz.name}</strong>
@@ -1013,6 +1054,36 @@ function DashboardContent() {
               </button>
             </div>
 
+            {/* Plan Selector (compact) */}
+            <div className="space-y-3">
+              <label className="block text-xs font-bold text-slate-700">Select Your Plan:</label>
+              <div className="grid grid-cols-2 gap-2.5">
+                {TIER_ORDER.map((tierKey) => {
+                  const def = TIERS[tierKey]
+                  const isSelected = selectedTier === tierKey
+                  return (
+                    <div
+                      key={tierKey}
+                      onClick={() => setSelectedTier(tierKey)}
+                      className={`p-3 rounded-2xl border-2 cursor-pointer transition ${
+                        isSelected
+                          ? 'border-blue-600 bg-blue-50/50 shadow-xs'
+                          : 'border-slate-200 bg-slate-50'
+                      }`}
+                    >
+                      <div className="flex justify-between items-center">
+                        <span className="text-xs font-extrabold text-slate-900">{def.label}</span>
+                        <span className="text-xs font-extrabold text-emerald-700">{formatPKR(def.price)}</span>
+                      </div>
+                      <p className="text-[10px] font-semibold text-blue-700 mt-0.5">{def.indexingTime}</p>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+
+            {selectedTier !== 'free' ? (
+              <>
             {/* Payment Method Selector */}
             <div className="space-y-3">
               <label className="block text-xs font-bold text-slate-700">Choose Transfer Account:</label>
@@ -1027,7 +1098,7 @@ function DashboardContent() {
                 >
                   <div className="flex justify-between font-extrabold text-xs text-emerald-800 mb-1">
                     <span>Easypaisa</span>
-                    <span>Rs. 99</span>
+                    <span>{formatPKR(tierPrice(selectedTier))}</span>
                   </div>
                   <div className="text-[11px] text-slate-700 space-y-0.5">
                     <button
@@ -1052,7 +1123,7 @@ function DashboardContent() {
                 >
                   <div className="flex justify-between font-extrabold text-xs text-blue-800 mb-1">
                     <span>Mashreq Bank</span>
-                    <span>Rs. 99</span>
+                    <span>{formatPKR(tierPrice(selectedTier))}</span>
                   </div>
                   <div className="text-[11px] text-slate-700 space-y-0.5">
                     <button
@@ -1128,6 +1199,39 @@ function DashboardContent() {
                 </button>
               </div>
             </form>
+              </>
+            ) : (
+              /* FREE PLAN PANEL: NO PAYMENT, STANDARD QUEUE */
+              <div className="space-y-4">
+                <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2 text-xs">
+                  <p className="font-extrabold text-slate-900 flex items-center gap-1.5 text-sm">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    <span>Free Plan — No Payment Needed</span>
+                  </p>
+                  <p className="text-slate-600 leading-relaxed">
+                    Your listing will be submitted in the standard free approval queue and goes live once our team approves it. You can upgrade to a paid fast-track plan anytime.
+                  </p>
+                </div>
+
+                <div className="pt-2 flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => { setActivePaymentBiz(null); setPaymentScreenshotBase64(null); }}
+                    className="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleSubmitFreePlan}
+                    disabled={isUploadingPayment}
+                    className="flex-2 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold text-xs rounded-xl shadow-md disabled:opacity-50 flex items-center justify-center gap-1.5 cursor-pointer"
+                  >
+                    {isUploadingPayment ? <span>Submitting...</span> : <><span>Submit in Free Queue</span><ArrowRight className="w-4 h-4" /></>}
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}
