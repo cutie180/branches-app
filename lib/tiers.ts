@@ -90,6 +90,22 @@ export const TIER_ORDER: ListingTier[] = ['free', 'basic', 'premium', 'featured'
 /** Paid fast-track tiers, in upgrade order. */
 export const PAID_TIER_ORDER: ListingTier[] = ['basic', 'premium', 'featured']
 
+// Owner decision (2026-12-09): the Free plan is CLOSED until
+// 14 August 2028 — too many owners were submitting free
+// instead of paying. While closed, the payment screens offer
+// only the paid plans. The free plan returns automatically
+// on/after this date; no code change is needed to reopen it.
+export const FREE_PLAN_CLOSED_UNTIL = '2028-08-14'
+
+export function isFreePlanOpen(now: Date = new Date()): boolean {
+  return now >= new Date(`${FREE_PLAN_CLOSED_UNTIL}T00:00:00`)
+}
+
+/** Plans a user can actually pick right now, in display order. */
+export const SELECTABLE_TIER_ORDER: ListingTier[] = isFreePlanOpen()
+  ? TIER_ORDER
+  : PAID_TIER_ORDER
+
 export function isPaidTier(tier?: string | null): boolean {
   return tier === 'basic' || tier === 'premium' || tier === 'featured'
 }

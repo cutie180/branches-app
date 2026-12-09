@@ -14,7 +14,7 @@ import Navbar from '@/components/navbar'
 import Footer from '@/components/footer'
 import { CATEGORIES, CITIES, BusinessItem, RejectedBusinessNotice } from '@/lib/data'
 import { saveBusinessToDatabase, getUserBusinesses, updateBusinessPaymentProof, submitBusinessFreePlan, normalizeSlug, getRejectedBusinessNotices, dismissRejectedBusinessNotice } from '@/lib/db-service'
-import { TIERS, TIER_ORDER, tierLabel, tierPrice, formatPKR, type ListingTier } from '@/lib/tiers'
+import { TIERS, SELECTABLE_TIER_ORDER, isFreePlanOpen, tierLabel, tierPrice, formatPKR, type ListingTier } from '@/lib/tiers'
 import StickyWebsiteBanner from '@/components/business/sticky-website-banner'
 import { auth } from '@/lib/firebase'
 import { 
@@ -241,7 +241,9 @@ export default function AddBusinessClient() {
     if (activePaymentBiz) {
       const t = activePaymentBiz.tier
       if (t === 'free' || t === 'basic' || t === 'premium' || t === 'featured') {
-        setSelectedTier(t)
+        // While the free plan is closed, a stored free plan falls
+        // back to Basic so the free submit path stays hidden.
+        setSelectedTier(t === 'free' && !isFreePlanOpen() ? 'basic' : t)
       }
     }
   }, [activePaymentBiz])
@@ -659,7 +661,7 @@ export default function AddBusinessClient() {
         fetchUserBusinesses(targetEmail || resolvedUserId)
       }
 
-      toast.success('Listing registered! Choose your plan — submit free in the standard queue, or pick a paid fast-track plan for faster approval.')
+      toast.success(isFreePlanOpen() ? 'Listing registered! Choose your plan — submit free in the standard queue, or pick a paid fast-track plan for faster approval.' : 'Listing registered! Choose a paid fast-track plan for approval.')
       window.scrollTo({ top: 200, behavior: 'smooth' })
     } catch (err) {
       console.error(err)
@@ -1456,7 +1458,7 @@ export default function AddBusinessClient() {
                                   </button>
                                 </div>
                                 <p className="text-[11px] text-amber-800 leading-relaxed">
-                                  Submit this listing free in the standard queue, or choose a paid fast-track plan on the next screen to jump the admin approval queue.
+                                  {isFreePlanOpen() ? 'Submit this listing free in the standard queue, or choose a paid fast-track plan on the next screen to jump the admin approval queue.' : 'Choose a paid fast-track plan on the next screen to jump the admin approval queue.'}
                                 </p>
                                 <button
                                   type="button"
@@ -1586,7 +1588,7 @@ export default function AddBusinessClient() {
                           Choose Your Listing Plan
                         </h2>
                         <p className="text-xs text-slate-500 mt-0.5">
-                          Listing: <strong className="text-slate-900">{activePaymentBiz.name}</strong> • Submit free in the standard queue, or pick a paid fast-track plan to go live faster.
+                          Listing: <strong className="text-slate-900">{activePaymentBiz.name}</strong> • {isFreePlanOpen() ? 'Submit free in the standard queue, or pick a paid fast-track plan to go live faster.' : 'Pick a paid fast-track plan to get your listing live and indexed faster.'}
                         </p>
                       </div>
 
@@ -1604,7 +1606,7 @@ export default function AddBusinessClient() {
                     <div className="space-y-3">
                       <label className="block text-xs font-bold text-slate-700">Select Your Plan:</label>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        {TIER_ORDER.map((tierKey) => {
+                        {SELECTABLE_TIER_ORDER.map((tierKey) => {
                           const def = TIERS[tierKey]
                           const isSelected = selectedTier === tierKey
                           return (
@@ -2537,9 +2539,9 @@ export default function AddBusinessClient() {
                             <div className="flex items-start gap-2.5">
                               <Zap className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
                               <div>
-                                <strong>Free Listing Available — Fast-Track Plans Optional</strong>
+                                <strong>{isFreePlanOpen() ? 'Free Listing Available — Fast-Track Plans Optional' : 'Fast-Track Listing Plans'}</strong>
                                 <p className="text-[11px] text-emerald-800 mt-0.5">
-                                  Submit completely free in the standard queue, or choose a paid fast-track plan on the next screen to go live faster.
+                                  {isFreePlanOpen() ? 'Submit completely free in the standard queue, or choose a paid fast-track plan on the next screen to go live faster.' : 'Choose a paid fast-track plan on the next screen to get your listing approved and live faster.'}
                                 </p>
                               </div>
                             </div>

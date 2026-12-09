@@ -12,7 +12,7 @@ import {
 } from 'lucide-react'
 import { BusinessItem, RejectedBusinessNotice } from '@/lib/data'
 import { getUserBusinesses, updateBusinessPaymentProof, submitBusinessFreePlan, getRejectedBusinessNotices, dismissRejectedBusinessNotice } from '@/lib/db-service'
-import { TIERS, TIER_ORDER, tierPrice, formatPKR, type ListingTier } from '@/lib/tiers'
+import { TIERS, SELECTABLE_TIER_ORDER, isFreePlanOpen, tierPrice, formatPKR, type ListingTier } from '@/lib/tiers'
 import { auth } from '@/lib/firebase'
 import { 
   signInWithEmailAndPassword, 
@@ -103,7 +103,9 @@ function DashboardContent() {
     if (activePaymentBiz) {
       const t = activePaymentBiz.tier
       if (t === 'free' || t === 'basic' || t === 'premium' || t === 'featured') {
-        setSelectedTier(t)
+        // While the free plan is closed, a stored free plan falls
+        // back to Basic so the free submit path stays hidden.
+        setSelectedTier(t === 'free' && !isFreePlanOpen() ? 'basic' : t)
       }
     }
   }, [activePaymentBiz])
@@ -1058,7 +1060,7 @@ function DashboardContent() {
             <div className="space-y-3">
               <label className="block text-xs font-bold text-slate-700">Select Your Plan:</label>
               <div className="grid grid-cols-2 gap-2.5">
-                {TIER_ORDER.map((tierKey) => {
+                {SELECTABLE_TIER_ORDER.map((tierKey) => {
                   const def = TIERS[tierKey]
                   const isSelected = selectedTier === tierKey
                   return (

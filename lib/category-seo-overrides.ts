@@ -37,7 +37,7 @@ export const CATEGORY_SEO_OVERRIDES: Record<string, CategorySeoOverride> = {
   },
 
   finance: {
-    title: 'Banks & Finance Companies in Pakistan | ListPak',
+    title: 'Banks & Finance Companies in Pakistan | ListPak Directory',
     description:
       'Banks and finance companies in Pakistan — Meezan Bank, HBL, UBL, MCB, Allied Bank & more. Branches, contact numbers & details. Browse free on ListPak.',
     intro:
