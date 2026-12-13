@@ -1,5 +1,10 @@
 import { initializeApp, getApps, getApp } from "firebase/app"
-import { getFirestore } from "firebase/firestore"
+// Firestore Lite (REST) instead of the full SDK: the full SDK's Node build
+// uses gRPC/protobuf code generation (eval), which Cloudflare Workers
+// forbids. Same Firebase project, same data, same queries — only the
+// transport differs. Realtime listeners (professional dashboard) load the
+// full SDK in the browser only.
+import { getFirestore } from "firebase/firestore/lite"
 import { getStorage } from "firebase/storage"
 import { getAuth } from "firebase/auth"
 

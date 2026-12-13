@@ -1,3 +1,9 @@
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+
+// Enables Cloudflare bindings (R2 cache etc.) during `next dev`.
+// No effect on the production build or on Vercel.
+initOpenNextCloudflareForDev();
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   trailingSlash: true,
@@ -36,6 +42,10 @@ const nextConfig = {
   },
 
   images: {
+    // Cloudflare Workers has no built-in Next.js image optimizer, so images
+    // are served at original size (same pictures, no broken images).
+    // To re-enable resizing later, enable Cloudflare Images and remove this.
+    unoptimized: true,
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 31536000,
     deviceSizes: [640, 750, 828, 1080, 1200],

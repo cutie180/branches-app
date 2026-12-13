@@ -5,8 +5,7 @@ import Navbar from '@/components/navbar'
 import Footer from '@/components/footer'
 import { ProfessionalItem, MOCK_PROFESSIONALS, ProfessionalInquiry } from '@/lib/data'
 import { getAllProfessionals, getProfessionalInquiries } from '@/lib/professional-service'
-import { db, auth } from '@/lib/firebase'
-import { collection, onSnapshot } from 'firebase/firestore'
+import { auth } from '@/lib/firebase'
 import { signInWithEmailAndPassword, signOut } from 'firebase/auth'
 import Link from 'next/link'
 import {
@@ -53,8 +52,19 @@ export default function ProfessionalDashboardPage() {
   // Real-time Firestore live listener for inquiries
   useEffect(() => {
     if (!profile) return
-    try {
-      const unsub = onSnapshot(collection(db, 'professional_inquiries'), (snapshot) => {
+    let unsub: (() => void) | undefined
+    let cancelled = false
+    ;(async () => {
+      try {
+        // Full Firestore SDK loads in the browser only: its Node build uses
+        // gRPC/protobuf code generation (eval), which Cloudflare Workers
+        // forbids during SSR. Realtime behaviour is unchanged.
+        const [{ getFirestore, collection, onSnapshot }, { default: app }] = await Promise.all([
+          import('firebase/firestore'),
+          import('@/lib/firebase'),
+        ])
+        if (cancelled) return
+        unsub = onSnapshot(collection(getFirestore(app), 'professional_inquiries'), (snapshot) => {
         const items: ProfessionalInquiry[] = []
         snapshot.forEach(docSnap => {
           items.push({ id: docSnap.id, ...(docSnap.data() as any) })
@@ -77,11 +87,12 @@ export default function ProfessionalDashboardPage() {
         })
 
         setInquiries(matched.length > 0 ? matched : items)
-      }, (err) => {
-        console.warn('Inquiries onSnapshot listener error:', err)
-      })
-      return () => unsub()
-    } catch (e) { }
+        }, (err) => {
+          console.warn('Inquiries onSnapshot listener error:', err)
+        })
+      } catch (e) { }
+    })()
+    return () => { cancelled = true; unsub?.() }
   }, [profile?.username, profile?.name])
 
   async function loadData() {

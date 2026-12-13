@@ -1,7 +1,7 @@
 import { cache } from 'react'
 import { MOCK_BUSINESSES, BusinessItem, ContactMessage, RejectedBusinessNotice } from './data'
 import { db } from './firebase'
-import { collection, getDocs, query, where, limit, addDoc, doc, updateDoc, deleteDoc, setDoc } from 'firebase/firestore'
+import { collection, getDocs, query, where, limit, addDoc, doc, updateDoc, deleteDoc, setDoc } from 'firebase/firestore/lite'
 import { sanitizeText, sanitizeUrl, sanitizeImageUrl, sanitizePhone } from './sanitizer'
 
 // Memory cache store for super fast reads and SSG generation

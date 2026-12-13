@@ -1,7 +1,7 @@
 import { cache } from 'react'
 import { MOCK_COMPANIES, CompanyItem } from './data'
 import { db } from './firebase'
-import { collection, getDocs, query, where, limit, addDoc, doc, updateDoc, deleteDoc } from 'firebase/firestore'
+import { collection, getDocs, query, where, limit, addDoc, doc, updateDoc, deleteDoc } from 'firebase/firestore/lite'
 import { normalizeSlug } from './db-service'
 
 let memoryCompaniesCache: CompanyItem[] = [...MOCK_COMPANIES]

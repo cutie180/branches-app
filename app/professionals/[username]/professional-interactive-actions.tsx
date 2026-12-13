@@ -4,7 +4,7 @@ import React, { useState } from 'react'
 import { Mail, Star, HelpCircle, MessageCircle, CheckCircle2, Send, Phone } from 'lucide-react'
 import { toast } from 'sonner'
 import { db } from '@/lib/firebase'
-import { doc, setDoc } from 'firebase/firestore'
+import { doc, setDoc } from 'firebase/firestore/lite'
 
 export interface ReviewItem {
   id: string

@@ -1,5 +1,5 @@
 import { db } from './firebase'
-import { collection, getDocs, doc, setDoc, updateDoc, deleteDoc, query, where, limit } from 'firebase/firestore'
+import { collection, getDocs, doc, setDoc, updateDoc, deleteDoc, query, where, limit } from 'firebase/firestore/lite'
 import { JobApplication, ProfessionalItem } from './data'
 import { getAllProfessionals } from './professional-service'
 

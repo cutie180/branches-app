@@ -209,3 +209,10 @@ WEBSITE-INFO.txt
 *.zip
 docx_extracted/
 scratch/
+# Cloudflare / OpenNext
+.open-next/
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+cloudflare-env.d.ts

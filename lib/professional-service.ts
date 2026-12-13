@@ -1,7 +1,7 @@
 import { cache } from 'react'
 import { MOCK_PROFESSIONALS, MOCK_VERIFICATION_REQUESTS, ProfessionalItem, ProfessionalVerificationRequest, ProfessionalVerificationPaymentDetails, ProfessionalInquiry } from './data'
 import { db } from './firebase'
-import { collection, getDocs, query, where, limit, addDoc, doc, updateDoc, deleteDoc, setDoc, orderBy } from 'firebase/firestore'
+import { collection, getDocs, query, where, limit, addDoc, doc, updateDoc, deleteDoc, setDoc, orderBy } from 'firebase/firestore/lite'
 import { normalizeSlug } from './db-service'
 import { sanitizeText, sanitizeUrl, sanitizePhone } from './sanitizer'
 
