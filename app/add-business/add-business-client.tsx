@@ -974,31 +974,31 @@ export default function AddBusinessClient() {
             </div>
 
             {/* TAB SELECTOR: LOGIN VS SIGNUP */}
-            <div className="grid grid-cols-2 p-1.5 bg-slate-100 rounded-2xl text-xs font-bold">
+            <div className="grid grid-cols-2 gap-1 p-1.5 bg-slate-100 rounded-2xl text-[11px] leading-tight sm:text-xs font-bold">
               <button
                 type="button"
                 onClick={() => { setAuthTab('login'); setLoginError(''); }}
-                className={`py-2.5 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                className={`min-w-0 px-2 py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer ${
                   authTab === 'login'
                     ? 'bg-blue-600 text-white shadow-md'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                <LogIn className="w-4 h-4" />
-                <span>Existing User (Sign In)</span>
+                <LogIn className="w-4 h-4 shrink-0" />
+                <span className="min-w-0 text-center">Existing User (Sign In)</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => { setAuthTab('signup'); setSignupError(''); }}
-                className={`py-2.5 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                className={`min-w-0 px-2 py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer ${
                   authTab === 'signup'
                     ? 'bg-emerald-600 text-white shadow-md'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                <UserPlus className="w-4 h-4" />
-                <span>New User (Sign Up Free)</span>
+                <UserPlus className="w-4 h-4 shrink-0" />
+                <span className="min-w-0 text-center">New User (Sign Up Free)</span>
               </button>
             </div>
 
@@ -1966,7 +1966,7 @@ export default function AddBusinessClient() {
                           ></div>
                         </div>
 
-                        <div className="grid grid-cols-4 gap-1 text-[11px] font-semibold text-center text-slate-400 pt-1">
+                        <div className="grid grid-cols-4 gap-1 text-[10px] sm:text-[11px] leading-tight font-semibold text-center text-slate-400 pt-1 [&>span]:min-w-0">
                           <span className={currentStep >= 1 ? 'text-blue-600 font-bold' : ''}>1. Identity</span>
                           <span className={currentStep >= 2 ? 'text-blue-600 font-bold' : ''}>2. Locations</span>
                           <span className={currentStep >= 3 ? 'text-blue-600 font-bold' : ''}>3. Details</span>
