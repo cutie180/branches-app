@@ -97,14 +97,14 @@ export default function AdminLogin({ onLoginSuccess }: { onLoginSuccess: () => v
     setError('')
 
     try {
-      // Admin credentials (configurable via env vars with fallbacks)
+      // Admin credentials come only from env vars (NEXT_PUBLIC_ADMIN_EMAILS / NEXT_PUBLIC_ADMIN_PASSWORD)
       const configuredEmails = process.env.NEXT_PUBLIC_ADMIN_EMAILS
         ? process.env.NEXT_PUBLIC_ADMIN_EMAILS.split(',').map(e => e.trim().toLowerCase())
         : []
-      const validAdminEmails = Array.from(new Set([...configuredEmails, 'contact@listpak.com', 'pakbizbrances@gmail.com']))
+      const validAdminEmails = configuredEmails
       const configuredPassword = process.env.NEXT_PUBLIC_ADMIN_PASSWORD
       const cleanInputPassword = (password || '').trim()
-      const validPasswords = [configuredPassword, 'con^&^%ta54^Kct@listpak.com', 'Imran@6230$%', 'listpak2026', 'admin123'].filter(Boolean)
+      const validPasswords = [configuredPassword].filter(Boolean)
       
       // Check if credentials match
       if (validAdminEmails.includes(email.trim().toLowerCase()) && (validPasswords.includes(password) || validPasswords.includes(cleanInputPassword))) {
