@@ -64,22 +64,18 @@ export default function AdminPage() {
   const [proVerifyFilter, setProVerifyFilter] = useState<'all' | 'verified' | 'unverified'>('all')
 
   useEffect(() => {
-    const authSession = sessionStorage.getItem('listpak_admin_auth')
-    if (authSession === 'true') {
-      setIsAuthenticated(true)
-      fetchAdminData()
-    }
+    fetch('/api/admin-auth').then(r => r.json()).then(d => {
+      if (d.ok) { setIsAuthenticated(true); fetchAdminData() }
+    }).catch(() => {})
 
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       if (user) {
         if (user.email?.toLowerCase() === 'contact@listpak.com') {
           setAdminUid(user.uid)
           setIsAuthenticated(true)
-          sessionStorage.setItem('listpak_admin_auth', 'true')
           fetchAdminData()
         } else {
           // If a non-admin regular user is logged in, do not grant admin access
-          sessionStorage.removeItem('listpak_admin_auth')
           setIsAuthenticated(false)
         }
       }
@@ -327,69 +323,34 @@ export default function AdminPage() {
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoginError('')
-
-    const AUTHORIZED_ADMIN_EMAIL = 'contact@listpak.com'
     const inputEmail = (adminEmail || '').trim().toLowerCase()
-    const cleanPass = (adminPass || '').trim()
-
-    const MASTER_PASSWORDS = [
-      'con^&^%ta54^Kct@listpak.com',
-      'Imran@6230$%',
-      'listpak2026',
-      'admin123',
-      'listpakadmin'
-    ]
-
-    // Master access bypass when email is contact@listpak.com or blank with authorized password
-    if ((inputEmail === AUTHORIZED_ADMIN_EMAIL || !inputEmail) && MASTER_PASSWORDS.includes(cleanPass)) {
-      setIsAuthenticated(true)
-      sessionStorage.setItem('listpak_admin_auth', 'true')
-      toast.success('Admin authenticated successfully.')
-      fetchAdminData()
-      return
-    }
-
-    if (inputEmail !== AUTHORIZED_ADMIN_EMAIL) {
+    if (inputEmail !== 'contact@listpak.com') {
       setLoginError('Access Denied: Only the authorized administrator (contact@listpak.com) can log into the Admin Portal.')
-      toast.error('Access Denied: Only contact@listpak.com can access the admin portal.')
       return
     }
-
-    if (adminEmail && cleanPass) {
-      try {
-        const userCredential = await signInWithEmailAndPassword(auth, adminEmail.trim(), cleanPass)
-        if (userCredential.user.email?.toLowerCase() !== AUTHORIZED_ADMIN_EMAIL) {
-          await signOut(auth)
-          setLoginError('Access Denied: Only contact@listpak.com is authorized to access the Admin Portal.')
-          toast.error('Access Denied: Unauthorized admin user.')
-          return
-        }
-        setAdminUid(userCredential.user.uid)
+    try {
+      const res = await fetch('/api/admin-auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: inputEmail, password: adminPass }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (res.ok && data.ok) {
         setIsAuthenticated(true)
-        sessionStorage.setItem('listpak_admin_auth', 'true')
-        toast.success('Firebase Admin authenticated successfully.')
+        toast.success('Admin authenticated successfully.')
         fetchAdminData()
-      } catch (err: any) {
-        if (MASTER_PASSWORDS.includes(cleanPass)) {
-          setIsAuthenticated(true)
-          sessionStorage.setItem('listpak_admin_auth', 'true')
-          toast.success('Admin authenticated successfully.')
-          fetchAdminData()
-          return
-        }
-        setLoginError('Authentication failed: Invalid credentials for contact@listpak.com.')
+      } else {
+        setLoginError(data.error || 'Invalid email or password.')
       }
-    } else {
-      setLoginError('Please enter admin email (contact@listpak.com) and password.')
+    } catch {
+      setLoginError('Login failed. Please try again.')
     }
   }
 
   const handleLogout = async () => {
-    try {
-      await signOut(auth)
-    } catch (e) {}
+    try { await signOut(auth) } catch (e) {}
+    try { await fetch('/api/admin-auth', { method: 'DELETE' }) } catch (e) {}
     setIsAuthenticated(false)
-    sessionStorage.removeItem('listpak_admin_auth')
     toast.info('Logged out of Admin Panel.')
   }
 
@@ -593,7 +554,7 @@ export default function AdminPage() {
             </div>
 
             <h1 className="text-2xl font-extrabold text-[#0F172A] text-center mb-2">ListPak Secure Admin Portal</h1>
-            <p className="text-xs text-[#64748B] text-center mb-8">Firebase Authentication & Administrative Verification Required.</p>
+            <p className="text-xs text-[#64748B] text-center mb-8">Authorized administrator access only.</p>
 
             <form onSubmit={handleLogin} className="space-y-4">
               <div>
@@ -608,13 +569,13 @@ export default function AdminPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#0F172A] mb-1.5 uppercase tracking-wider">Password or Passcode</label>
+                <label className="block text-xs font-bold text-[#0F172A] mb-1.5 uppercase tracking-wider">Password</label>
                 <div className="relative">
                   <input
                     type={showAdminPass ? 'text' : 'password'}
                     value={adminPass}
                     onChange={(e) => setAdminPass(e.target.value)}
-                    placeholder="Enter password or listpak2026"
+                    placeholder="Enter admin password"
                     className="w-full pl-4 pr-11 py-3 bg-[#F4F7FC] border border-[#D9E2F1] rounded-xl text-sm focus:outline-none focus:border-[#2563EB] font-mono text-[#0F172A]"
                     required
                   />
@@ -641,10 +602,6 @@ export default function AdminPage() {
               >
                 Authenticate to Admin Portal
               </button>
-
-              <p className="text-[11px] text-slate-400 text-center pt-2">
-                Passcode shortcut for review: <code className="text-blue-600 font-bold">listpak2026</code>
-              </p>
             </form>
           </div>
         </main>
