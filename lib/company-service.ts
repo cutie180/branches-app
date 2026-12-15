@@ -6,7 +6,13 @@ import { normalizeSlug } from './db-service'
 
 let memoryCompaniesCache: CompanyItem[] = [...MOCK_COMPANIES]
 
+let memoryCompaniesCacheFetchedAt = 0
+let memoryCompaniesCacheFromFirestore = false
 export const getAllCompanies = cache(async function getAllCompanies(includePending: boolean = false): Promise<CompanyItem[]> {
+  const ttl = includePending ? 60 * 1000 : 30 * 60 * 1000
+  if (memoryCompaniesCacheFromFirestore && Date.now() - memoryCompaniesCacheFetchedAt < ttl) {
+    return includePending ? memoryCompaniesCache : memoryCompaniesCache.filter((x: any) => (x.status || 'approved') === 'approved')
+  }
   try {
     const snap = await getDocs(collection(db, 'companies'))
     if (!snap.empty) {
@@ -21,8 +27,11 @@ export const getAllCompanies = cache(async function getAllCompanies(includePendi
         ...memoryCompaniesCache.filter(c => !existingSlugs.has(c.slug.toLowerCase()))
       ]
       memoryCompaniesCache = combined
+      memoryCompaniesCacheFromFirestore = true
+      memoryCompaniesCacheFetchedAt = Date.now()
     }
   } catch (err) {
+    if (memoryCompaniesCacheFromFirestore) { memoryCompaniesCacheFetchedAt = Date.now() - ttl + 5 * 60 * 1000 }
     console.warn('Firestore getAllCompanies fallback to memory cache:', err)
   }
 

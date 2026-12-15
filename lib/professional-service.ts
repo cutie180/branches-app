@@ -173,7 +173,13 @@ export function normalizeProfessionalDoc(docId: string, data: Partial<Profession
 /**
  * Fetch all professionals. If includePending is false, returns ONLY approved profiles.
  */
+let memoryProfessionalsCacheFetchedAt = 0
+let memoryProfessionalsCacheFromFirestore = false
 export const getAllProfessionals = cache(async function getAllProfessionals(includePending: boolean = false): Promise<ProfessionalItem[]> {
+  const ttl = includePending ? 60 * 1000 : 30 * 60 * 1000
+  if (memoryProfessionalsCacheFromFirestore && Date.now() - memoryProfessionalsCacheFetchedAt < ttl) {
+    return includePending ? memoryProfessionalsCache : memoryProfessionalsCache.filter((x: any) => (x.status || 'approved') === 'approved' && (x.profileStatus || 'APPROVED') === 'APPROVED')
+  }
   try {
     const querySnapshot = await getDocs(collection(db, 'professionals'))
     if (!querySnapshot.empty) {
@@ -199,8 +205,11 @@ export const getAllProfessionals = cache(async function getAllProfessionals(incl
         return bTime - aTime
       })
       memoryProfessionalsCache = combined
+      memoryProfessionalsCacheFromFirestore = true
+      memoryProfessionalsCacheFetchedAt = Date.now()
     }
   } catch (err) {
+    if (memoryProfessionalsCacheFromFirestore) { memoryProfessionalsCacheFetchedAt = Date.now() - ttl + 5 * 60 * 1000 }
     console.warn('Firestore getAllProfessionals fallback to memory cache:', err)
   }
 

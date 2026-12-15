@@ -13,7 +13,13 @@ export { isExpiredJob, getJobDatePosted, getJobValidThrough, parseJobSalary, str
 import { getPublicJobSlug } from './job-url'
 import { isExpiredJob } from './job-schema-helpers'
 
+let memoryJobsCacheFetchedAt = 0
+let memoryJobsCacheFromFirestore = false
 export const getAllJobs = cache(async function getAllJobs(includePending: boolean = false): Promise<JobItem[]> {
+  const ttl = includePending ? 60 * 1000 : 30 * 60 * 1000
+  if (memoryJobsCacheFromFirestore && Date.now() - memoryJobsCacheFetchedAt < ttl) {
+    return includePending ? memoryJobsCache : memoryJobsCache.filter((x: any) => (x.status || 'approved') === 'approved')
+  }
   try {
     const snap = await getDocs(collection(db, 'jobs'))
     if (!snap.empty) {
@@ -71,8 +77,11 @@ export const getAllJobs = cache(async function getAllJobs(includePending: boolea
         ...memoryJobsCache.filter(j => !existingIds.has(j.id))
       ]
       memoryJobsCache = combined
+      memoryJobsCacheFromFirestore = true
+      memoryJobsCacheFetchedAt = Date.now()
     }
   } catch (err) {
+    if (memoryJobsCacheFromFirestore) { memoryJobsCacheFetchedAt = Date.now() - ttl + 5 * 60 * 1000 }
     console.warn('Firestore getAllJobs fallback error:', err)
   }
 

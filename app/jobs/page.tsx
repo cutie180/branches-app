@@ -9,7 +9,7 @@ import { toCanonicalUrl } from '@/lib/directory-helpers'
 import { Briefcase, MapPin, Plus, CheckCircle2, ChevronRight, HelpCircle } from 'lucide-react'
 import JobsFilterClient from '@/components/jobs/jobs-filter-client'
 
-export const revalidate = 0
+export const revalidate = 3600
 
 export const metadata: Metadata = {
   title: 'Jobs in Pakistan 2026 – Latest Vacancies | ListPak Jobs',

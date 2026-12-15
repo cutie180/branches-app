@@ -326,8 +326,24 @@ export function dismissStoredRejectedNotice(noticeId: string) {
 /**
  * Fetch all businesses. If includePending is false (default), returns ONLY approved businesses.
  */
+// Firestore read cache: the free-tier daily read quota is easily exhausted
+// when every page render re-reads the whole collection. Reuse the last
+// successful snapshot for a while (admin/pending views refresh sooner),
+// and back off after errors (e.g. quota) instead of retrying every call.
+let businessesFetchedAt = 0
+let businessesFromFirestore = false
+const BUSINESSES_TTL_PUBLIC_MS = 30 * 60 * 1000
+const BUSINESSES_TTL_ADMIN_MS = 60 * 1000
+const BUSINESSES_ERROR_BACKOFF_MS = 5 * 60 * 1000
+
 export async function getAllBusinesses(includePending: boolean = false): Promise<BusinessItem[]> {
   const localItems = getStoredCustomBusinesses()
+  const ttl = includePending ? BUSINESSES_TTL_ADMIN_MS : BUSINESSES_TTL_PUBLIC_MS
+  if (businessesFromFirestore && Date.now() - businessesFetchedAt < ttl) {
+    return includePending
+      ? memoryBusinessesCache
+      : memoryBusinessesCache.filter(b => b.status === 'approved')
+  }
 
   try {
     const querySnapshot = await getDocs(collection(db, 'businesses'))
@@ -353,6 +369,8 @@ export async function getAllBusinesses(includePending: boolean = false): Promise
       )
 
       memoryBusinessesCache = [...firestoreItems, ...nonDuplicateLocal, ...nonDuplicateMocks]
+      businessesFromFirestore = true
+      businessesFetchedAt = Date.now()
     } else if (localItems.length > 0) {
       const localSlugs = new Set(localItems.map(b => b.slug.toLowerCase()))
       const localIds = new Set(localItems.map(b => b.id.toLowerCase()))
@@ -363,6 +381,10 @@ export async function getAllBusinesses(includePending: boolean = false): Promise
     }
   } catch (err) {
     console.warn('Firestore getAllBusinesses fallback to memory cache & local items:', err)
+    if (businessesFromFirestore) {
+      // Keep serving the last good snapshot; retry after a backoff.
+      businessesFetchedAt = Date.now() - ttl + BUSINESSES_ERROR_BACKOFF_MS
+    }
     if (localItems.length > 0) {
       const localSlugs = new Set(localItems.map(b => b.slug.toLowerCase()))
       const localIds = new Set(localItems.map(b => b.id.toLowerCase()))
