@@ -111,44 +111,8 @@ function DashboardContent() {
   }, [activePaymentBiz])
 
   useEffect(() => {
-    // 1. Immediately read session from storage so Ctrl+R refresh is instant
-    let sessionFound = false
-    const rawSession = sessionStorage.getItem('listpak_user_session') || localStorage.getItem('listpak_user_session')
-    if (rawSession) {
-      try {
-        const parsed = JSON.parse(rawSession)
-        if (parsed && (parsed.email || parsed.name || parsed.uid)) {
-          sessionFound = true
-          setCurrentUser(parsed)
-          fetchBusinesses(parsed.email, parsed.uid || parsed.userId)
-        }
-      } catch (_) {}
-    }
-    
-    // Fallback: If no explicit session but custom businesses exist in localStorage, hydrate automatically
-    if (!sessionFound) {
-      try {
-        const custom = localStorage.getItem('listpak_custom_businesses')
-        if (custom) {
-          const parsedCustom = JSON.parse(custom)
-          if (Array.isArray(parsedCustom) && parsedCustom.length > 0) {
-            const latest = parsedCustom[0]
-            const autoUser = {
-              name: latest.ownerName || latest.name || 'Business Owner',
-              email: latest.email || 'business@listpak.pk',
-              uid: latest.userId || 'local-biz-owner',
-              role: 'business'
-            }
-            setCurrentUser(autoUser)
-            sessionStorage.setItem('listpak_user_session', JSON.stringify(autoUser))
-            localStorage.setItem('listpak_user_session', JSON.stringify(autoUser))
-            setUserBusinesses(parsedCustom)
-            sessionFound = true
-          }
-        }
-      } catch (_) {}
-    }
-
+    // Dashboard access requires a real Firebase Auth user.
+    // A stored session flag alone never grants access.
     const unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
       if (fbUser) {
         const userObj = {
@@ -161,6 +125,10 @@ function DashboardContent() {
         fetchBusinesses(userObj.email, userObj.uid)
         sessionStorage.setItem('listpak_user_session', JSON.stringify(userObj))
         localStorage.setItem('listpak_user_session', JSON.stringify(userObj))
+      } else {
+        setCurrentUser(null)
+        sessionStorage.removeItem('listpak_user_session')
+        localStorage.removeItem('listpak_user_session')
       }
       setLoading(false)
     })
@@ -246,17 +214,7 @@ function DashboardContent() {
           }
         }
       } catch (authErr: any) {
-        const existingSession = localStorage.getItem('listpak_user_session')
-        if (existingSession) {
-          const parsed = JSON.parse(existingSession)
-          if (parsed.email?.toLowerCase() === loginEmail.trim().toLowerCase()) {
-            loggedUser = parsed
-          } else {
-            throw new Error(authErr?.message || 'Invalid credentials')
-          }
-        } else {
-          throw new Error('Invalid email or password. Please verify your credentials.')
-        }
+        throw new Error('Invalid email or password. Please verify your credentials.')
       }
 
       setCurrentUser(loggedUser)
@@ -301,6 +259,7 @@ function DashboardContent() {
         if (authErr?.code === 'auth/email-already-in-use') {
           throw new Error('This email is already registered. Please sign in instead.')
         }
+        throw new Error('Could not create your account. Please check your details and try again.')
       }
 
       setCurrentUser(newUser)

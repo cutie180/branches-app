@@ -908,6 +908,137 @@ export const NEW_BLOG_CONTENT: Record<string, BlogContentDocument> = {
         callout: 'YMYL Disclaimer: Financial terms, profit rates, and loan eligibility criteria fluctuate based on State Bank of Pakistan policy rates. Always consult official bank schedule of charges (SOC) before opening accounts.'
       }
     ]
+  },
+  'business-profile-that-gets-calls-pakistan': {
+    intro: 'Most directory listings fail for a simple reason: they exist, but they do not persuade. A customer comparing three plumbers, salons or clinics in the same city calls the one whose profile answers their questions first — what exactly is offered, where, at what hours, and how to reach a real person quickly. This guide explains how to turn a basic ListPak listing into a profile that earns calls and WhatsApp messages, using only honest, checkable information.',
+    sections: [
+      {
+        heading: 'Start With the Name and Category Customers Actually Search',
+        paragraphs: [
+          'Use the exact business name on your shop board, visiting card and documents. Adding keywords like "best" or "cheap" to the name looks like spam, confuses returning customers, and can cause rejection during review. The category does the search work instead: choose the one category a customer would type, then name your specific services one by one.',
+          'Specific services are what separate a profile that appears in search from one that does not. A workshop that lists "AC gas refill", "compressor repair" and "car scanning" can match those exact searches; a profile that only says "all car work" matches almost nothing.'
+        ],
+        bullets: [
+          'Real business name, spelled the same way everywhere',
+          'One main category that matches your primary trade',
+          'Services listed separately, in the words customers use'
+        ]
+      },
+      {
+        heading: 'Photos, Hours and Location Remove Hesitation',
+        paragraphs: [
+          'A clear photo of your shop front, workspace or team tells a customer the business is real before they read a single word. Use your own photos rather than stock images — a customer who arrives and finds a different place loses trust immediately.',
+          'Opening hours matter more than most owners realise. "Open now" searches are among the highest-intent searches a local business can win, and they only work if your hours, including Friday breaks and Sunday closure, are honest and current. The same applies to your address: shop or plot number, street or block, area and city, written the way a customer would paste it into Google Maps.'
+        ],
+        callout: 'Rule of thumb: every detail on your profile should still be true next month. If it would not be, do not publish it.'
+      },
+      {
+        heading: 'Make Contacting You Effortless',
+        paragraphs: [
+          'Publish a mobile number that is actually answered during business hours, and a WhatsApp number if you take enquiries there — in Pakistan, a large share of local enquiries start as a WhatsApp message rather than a call. A number that rings unanswered all day quietly sends customers to the next listing.',
+          'In your description, answer the five questions every customer has: what you do, where you are, when you are open, how to reach you, and why someone should choose you. Mention genuinely useful details such as home service, cash on delivery, female staff, parking or same-day availability — only where they are true.'
+        ],
+        links: [{ label: 'Add or update your business on ListPak', href: '/add-business' }]
+      },
+      {
+        heading: 'Reviews and Freshness Keep the Calls Coming',
+        paragraphs: [
+          'Ask satisfied customers to leave a review on your ListPak page, and reply politely to the reviews you receive, including critical ones. A profile with recent reviews and a responsive owner reads as alive; a profile untouched for a year reads as closed, even when it is not.',
+          'Finally, treat the profile as a living page. Update it the day your number, hours or address changes, add new services when you launch them, and remove offers that have ended. Complete, current profiles are the ones customers call first — on ListPak and everywhere else.'
+        ],
+        links: [
+          { label: 'Read the step-by-step listing guide', href: '/blog/how-to-list-business-free-listpak-guide' },
+          { label: 'Browse businesses by category', href: '/categories' }
+        ]
+      }
+    ]
+  },
+  'compare-quotes-home-services-pakistan': {
+    intro: 'Hiring a plumber, electrician, AC technician or painter in Pakistan usually goes wrong in one of two ways: accepting the first quote without comparison, or choosing the cheapest quote without understanding what it excludes. This guide shows a practical way to collect and compare quotes for home services so the price you agree is the price you actually pay.',
+    sections: [
+      {
+        heading: 'Describe the Job the Same Way to Everyone',
+        paragraphs: [
+          'Quotes can only be compared if every provider is pricing the same work. Write down the job in plain words before you call anyone: what is broken or needed, the brand or size involved, your area and floor, and whether parts are included. Send the same description — and the same photos or short video — to each provider.',
+          'Photos prevent the most common dispute in home services: a low phone quote that doubles at the door because "the job was bigger than described". A provider who has seen the actual fault has far less room to revise the price on arrival.'
+        ]
+      },
+      {
+        heading: 'Get Three Quotes and Ask What Is Included',
+        paragraphs: [
+          'Three quotes are enough to see the realistic price range for your city and job. For each one, ask four questions: does the price include parts or labour only, is there a visit or inspection charge if you do not proceed, how long will the work take, and is any warranty offered on the repair?',
+          'A quote that is far below the other two is not automatically a bargain. It often means parts are excluded, second-hand parts will be fitted, or the price will be renegotiated once the appliance is open. Ask directly rather than discovering it mid-job.'
+        ],
+        bullets: [
+          'Parts included or labour only — in writing where possible',
+          'Visit/inspection charge if you decline the work',
+          'Time needed and whether a second visit is required',
+          'Warranty on the repair and on any part fitted'
+        ]
+      },
+      {
+        heading: 'Check the Provider Before You Compare the Price',
+        paragraphs: [
+          'Price comparison only works between providers you would actually let into your home. Prefer businesses with a complete directory profile: a real name, service area, working phone number and reviews from previous customers. A provider who will not share a shop address or a traceable number is a risk no discount justifies.',
+          'For larger jobs — full rewiring, solar installation, renovation — ask for references to recent work in your city and, where the trade requires it, any relevant licence or certification. Legitimate businesses expect these questions.'
+        ],
+        links: [{ label: 'Find home service providers by city', href: '/cities' }]
+      },
+      {
+        heading: 'Agree the Final Price Before Work Starts',
+        paragraphs: [
+          'Before work begins, confirm the total: labour, parts, and any visit charge, in a WhatsApp message or on paper. If opening the appliance reveals a genuinely new fault, a professional provider will show you the problem and agree the extra cost before proceeding — not present it as a surprise at the end.',
+          'Pay in stages for bigger jobs, keep the receipt or payment record, and note the warranty period. Then leave an honest review on the provider profile: it helps the next customer compare quotes with real information instead of guesses.'
+        ],
+        links: [
+          { label: 'Browse local services by category', href: '/categories' },
+          { label: 'How to find trusted professionals in Pakistan', href: '/blog/how-to-find-trusted-professionals-pakistan' }
+        ]
+      }
+    ]
+  },
+  'avoid-advance-payment-scams-services-pakistan': {
+    intro: 'Advance-payment fraud is one of the most common ways people in Pakistan lose money when hiring services or buying from unfamiliar sellers: a convincing profile, a small "booking" or "token" amount, then silence. This guide explains the warning signs and the simple checks that protect you before you send money to any service provider.',
+    sections: [
+      {
+        heading: 'How the Advance-Payment Trap Usually Works',
+        paragraphs: [
+          'The pattern is consistent. The price is noticeably lower than everyone else, the seller creates urgency — "only one slot left today" — and asks for a token amount through a personal mobile wallet account to "confirm the booking". Once paid, the number stops answering or keeps inventing new charges before the service begins.',
+          'The amount is deliberately kept small enough that most people do not pursue it. That is exactly why the check has to happen before payment, not after.'
+        ]
+      },
+      {
+        heading: 'Red Flags to Walk Away From',
+        paragraphs: [
+          'Treat any of these as a stop sign: the business has no traceable address or shop, the only contact is a mobile number with no name attached, reviews are missing or all posted on the same day, the seller refuses a video call or a visit, or the payment account name does not match the business name.',
+          'Be equally careful with copied photos and profiles. Scammers frequently reuse pictures from genuine businesses. A reverse check is simple: ask for a fresh photo of the shop or product with today date or your name written on paper beside it. A real business can do this in a minute.'
+        ],
+        bullets: [
+          'Price far below every competitor, with pressure to pay now',
+          'No address, no shop, no traceable business name',
+          'Payment account in a personal name that does not match the business',
+          'Refusal to share fresh photos, location or references'
+        ]
+      },
+      {
+        heading: 'Safer Ways to Pay for Services',
+        paragraphs: [
+          'Where possible, pay after the work is done or the goods are in your hands. For larger jobs, agree staged payments tied to visible progress — a portion when materials arrive on site, the rest on completion — and keep every payment record and message.',
+          'If a token amount is genuinely standard in the trade, keep it small, pay to an account in the business name, and get the booking details in writing first: service, date, total price and what the token covers. A legitimate business will not object to any of this.'
+        ],
+        callout: 'No genuine discount is worth paying a stranger in full, in advance, with no address and no written agreement.'
+      },
+      {
+        heading: 'Use Directory Profiles as a First Check',
+        paragraphs: [
+          'Start from businesses with complete, reviewed profiles rather than anonymous posts. On ListPak you can compare the business name, city, category, contact details and customer reviews before you call — and a business that maintains a public profile has a reputation to protect, which changes the risk calculation.',
+          'If you do encounter a fraudulent listing anywhere, report it to the platform with screenshots and payment records, and warn others with an honest review. Reporting protects the next customer even when recovering your own money is difficult.'
+        ],
+        links: [
+          { label: 'Browse verified businesses on ListPak', href: '/search' },
+          { label: 'Read the local services city guide', href: '/blog/local-services-pakistan-by-city' }
+        ]
+      }
+    ]
   }
-
 }

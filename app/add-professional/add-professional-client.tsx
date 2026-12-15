@@ -389,21 +389,21 @@ export default function AddProfessionalClient() {
             setIsUserLoggedIn(true)
           }
         } catch (authErr: any) {
-          console.warn('Firebase Auth notice during profile creation:', authErr?.code)
+          // No profile/session without successful Firebase Authentication.
           if (authErr?.code === 'auth/email-already-in-use') {
-            try {
-              const signCred = await signInWithEmailAndPassword(auth, formData.email.trim(), accountPassword)
-              if (signCred.user) {
-                activeUserId = signCred.user.uid
-                setIsUserLoggedIn(true)
-              }
-            } catch (_) {}
+            const signCred = await signInWithEmailAndPassword(auth, formData.email.trim(), accountPassword)
+            if (signCred.user) {
+              activeUserId = signCred.user.uid
+              setIsUserLoggedIn(true)
+            }
+          } else {
+            throw new Error('Could not create your account. Please check your email/password and try again.')
           }
         }
       }
 
       if (!activeUserId) {
-        activeUserId = 'usr-pro-' + Date.now()
+        throw new Error('Please sign in or create an account to submit your professional profile.')
       }
 
       const createdPro = await saveProfessionalToDatabase({
@@ -438,8 +438,8 @@ export default function AddProfessionalClient() {
 
       toast.success('Your professional profile has been submitted successfully!')
       window.scrollTo({ top: 0, behavior: 'smooth' })
-    } catch (err) {
-      toast.error('Failed to submit profile. Please try again.')
+    } catch (err: any) {
+      toast.error(err?.message || 'Failed to submit profile. Please try again.')
     } finally {
       setIsSubmitting(false)
     }

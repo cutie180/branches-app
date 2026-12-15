@@ -36,11 +36,13 @@ function LoginForm() {
     setIsLoading(true)
 
     try {
-      // Try Firebase Auth if available
+      // Firebase Authentication is mandatory — no session without it.
       try {
         await signInWithEmailAndPassword(auth, email.trim(), password)
       } catch (authErr: any) {
-        console.warn('Firebase Auth notice (falling back to user session):', authErr?.message)
+        setErrorMsg('Invalid email or password. Please check your credentials, or create an account if you are new.')
+        setIsLoading(false)
+        return
       }
 
       if (accountType === 'professional') {

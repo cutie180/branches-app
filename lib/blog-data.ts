@@ -668,6 +668,65 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
         answer: 'Habib Bank Limited (HBL) and National Bank of Pakistan (NBP) operate the largest physical branch and ATM networks, reaching nearly every district nationwide.'
       }
     ]
+  },
+  'business-profile-that-gets-calls-pakistan': {
+    slug: 'business-profile-that-gets-calls-pakistan',
+    title: 'Business Profile That Gets Calls: A Pakistan Owner Guide',
+    metaTitle: 'Business Profile That Gets Calls in Pakistan | ListPak',
+    metaDescription: 'Turn your directory listing into a profile that earns calls: right category, honest hours, real photos, WhatsApp contact and reviews that build trust.',
+    focusKeyword: 'business profile that gets calls',
+    category: 'Business Growth',
+    date: 'December 15, 2026',
+    readTime: '6 min read',
+    excerpt: 'A complete, honest business profile earns more calls than a basic listing. Here is how Pakistani owners can fix category, photos, hours, contact and reviews.',
+    authorName: 'ListPak Editorial Team',
+    authorUrl: 'https://www.listpak.com/about/',
+    content: NEW_BLOG_CONTENT['business-profile-that-gets-calls-pakistan'],
+    relatedSlugs: ['how-to-list-business-free-listpak-guide', 'local-seo-pakistan-businesses-google-ranking'],
+    faqs: [
+      { question: 'Why does my business listing get views but no calls?', answer: 'Usually because key details are missing or doubtful: no clear services, old hours, no WhatsApp number, or no reviews. Customers call the profile that answers their questions first.' },
+      { question: 'Should I add keywords to my business name on a directory?', answer: 'No. Use your real business name exactly as customers know it. Keywords belong in your category and services list, not in the name.' },
+      { question: 'How often should I update my business profile?', answer: 'Whenever your number, hours, address or services change, and review it every few months. Current, complete profiles are trusted and called first.' }
+    ]
+  },
+  'compare-quotes-home-services-pakistan': {
+    slug: 'compare-quotes-home-services-pakistan',
+    title: 'Compare Home Service Quotes in Pakistan the Right Way',
+    metaTitle: 'Compare Home Service Quotes in Pakistan | ListPak Guide',
+    metaDescription: 'Hiring a plumber, electrician or AC technician? Compare three quotes fairly: same job description, parts included, visit charges and warranty questions.',
+    focusKeyword: 'compare home service quotes Pakistan',
+    category: 'Home Services',
+    date: 'December 15, 2026',
+    readTime: '6 min read',
+    excerpt: 'Three quotes, the same job description, and four questions about parts, visit charges, time and warranty — how to compare home service prices in Pakistan.',
+    authorName: 'ListPak Editorial Team',
+    authorUrl: 'https://www.listpak.com/about/',
+    content: NEW_BLOG_CONTENT['compare-quotes-home-services-pakistan'],
+    relatedSlugs: ['local-services-pakistan-by-city', 'how-to-find-trusted-professionals-pakistan'],
+    faqs: [
+      { question: 'How many quotes should I get for a home service job?', answer: 'Three quotes are enough to see the realistic price range for your city and job, provided each provider prices the same described work.' },
+      { question: 'Why is one quote much cheaper than the others?', answer: 'It often excludes parts, uses second-hand parts, or will be renegotiated once work starts. Ask what is included before deciding.' },
+      { question: 'Should I pay a visit or inspection charge?', answer: 'Many providers charge one if you decline the work. Confirm the amount before the visit so there is no dispute at your door.' }
+    ]
+  },
+  'avoid-advance-payment-scams-services-pakistan': {
+    slug: 'avoid-advance-payment-scams-services-pakistan',
+    title: 'Avoid Advance Payment Scams When Hiring Services in Pakistan',
+    metaTitle: 'Avoid Advance Payment Scams in Pakistan | ListPak Guide',
+    metaDescription: 'Token money, fake profiles and vanished sellers: warning signs of advance-payment fraud in Pakistan and safer ways to pay service providers.',
+    focusKeyword: 'advance payment scams Pakistan',
+    category: 'Trust & Safety',
+    date: 'December 15, 2026',
+    readTime: '6 min read',
+    excerpt: 'Advance-payment fraud follows a pattern: low price, urgency, token money to a personal account, then silence. Here are the checks that protect you.',
+    authorName: 'ListPak Editorial Team',
+    authorUrl: 'https://www.listpak.com/about/',
+    content: NEW_BLOG_CONTENT['avoid-advance-payment-scams-services-pakistan'],
+    relatedSlugs: ['how-to-find-trusted-professionals-pakistan', 'local-services-pakistan-by-city'],
+    faqs: [
+      { question: 'Is it safe to pay token money to book a service?', answer: 'Only when the business is traceable, the account is in the business name, and booking details are in writing. Otherwise pay after the work or in stages.' },
+      { question: 'What are the biggest red flags of a fake service provider?', answer: 'No address or shop, price far below competitors, pressure to pay immediately, payment account name not matching the business, and refusal to share fresh photos or references.' },
+      { question: 'What should I do if a listing turns out to be fraudulent?', answer: 'Report it to the platform with screenshots and payment records, and leave an honest review to warn other customers.' }
+    ]
   }
-
 }

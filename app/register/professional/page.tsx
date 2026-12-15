@@ -55,13 +55,14 @@ export default function ProfessionalRegisterPage() {
           await updateProfile(cred.user, { displayName: fullName.trim() })
         }
       } catch (authErr: any) {
-        // If Firebase Auth fails (e.g., in offline or client mode), store session
-        console.warn('Firebase Auth fallback:', authErr?.message)
+        // No account/session without successful Firebase Authentication.
         if (authErr?.code === 'auth/email-already-in-use') {
           setErrorMsg('An account with this email address already exists. Please login.')
-          setIsLoading(false)
-          return
+        } else {
+          setErrorMsg('Could not create your account. Please check your details and try again.')
         }
+        setIsLoading(false)
+        return
       }
 
       // Store professional user session

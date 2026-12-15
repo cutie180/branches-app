@@ -6,7 +6,7 @@ import Footer from '@/components/footer'
 import { ProfessionalItem, MOCK_PROFESSIONALS, ProfessionalInquiry } from '@/lib/data'
 import { getAllProfessionals, getProfessionalInquiries } from '@/lib/professional-service'
 import { auth } from '@/lib/firebase'
-import { signInWithEmailAndPassword, signOut } from 'firebase/auth'
+import { signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'firebase/auth'
 import Link from 'next/link'
 import {
   User, Briefcase, MapPin, Phone, Mail, Globe, ShieldCheck, Sparkles, Star,
@@ -101,20 +101,18 @@ export default function ProfessionalDashboardPage() {
       const all = await getAllProfessionals(true)
       setAllProfiles(all)
 
+      // Access requires a real Firebase Auth user; a stored
+      // session flag alone never grants dashboard access.
       let targetUsername = ''
       let targetEmail = ''
-      const session = sessionStorage.getItem('listpak_user_session') || localStorage.getItem('listpak_user_session')
-      if (session) {
-        try {
-          const parsed = JSON.parse(session)
-          targetUsername = parsed.username || ''
-          targetEmail = parsed.email || ''
-          setUserSession(parsed)
-        } catch (e) { }
-      }
-      if (!targetEmail && auth.currentUser?.email) {
+      if (auth.currentUser?.email) {
         targetEmail = auth.currentUser.email
         setUserSession({ email: targetEmail, name: auth.currentUser.displayName || '' })
+      } else {
+        setUserSession(null)
+        setProfile(null)
+        setLoading(false)
+        return
       }
 
       let selectedPro: ProfessionalItem | null = null
@@ -147,7 +145,8 @@ export default function ProfessionalDashboardPage() {
   }
 
   useEffect(() => {
-    loadData()
+    const unsub = onAuthStateChanged(auth, () => { loadData() })
+    return () => unsub()
   }, [])
 
   const handleInlineLogin = async (e: React.FormEvent) => {
@@ -156,11 +155,8 @@ export default function ProfessionalDashboardPage() {
     setIsLoggingIn(true)
 
     try {
-      try {
-        await signInWithEmailAndPassword(auth, loginEmail.trim(), loginPassword)
-      } catch (authErr: any) {
-        console.warn('Firebase auth attempt:', authErr?.message)
-      }
+      // Firebase Authentication is mandatory — no session without it.
+      await signInWithEmailAndPassword(auth, loginEmail.trim(), loginPassword)
 
       const all = await getAllProfessionals(true)
       const matched = all.find(p =>

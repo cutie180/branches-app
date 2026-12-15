@@ -297,17 +297,7 @@ export default function AddBusinessClient() {
           }
         }
       } catch (authErr: any) {
-        const existingSession = localStorage.getItem('listpak_user_session')
-        if (existingSession) {
-          const parsed = JSON.parse(existingSession)
-          if (parsed.email?.toLowerCase() === loginEmail.trim().toLowerCase()) {
-            loggedUser = parsed
-          } else {
-            throw new Error(authErr?.message || 'Invalid credentials')
-          }
-        } else {
-          throw new Error(authErr?.message || 'Account not found. Please create an account first.')
-        }
+        throw new Error('Invalid email or password. Please verify your credentials, or create an account first.')
       }
 
       setCurrentUser(loggedUser)
@@ -374,7 +364,9 @@ export default function AddBusinessClient() {
           setIsSigningUp(false)
           return
         }
-        console.warn('Firebase Auth creation notice (continuing with local registration):', authErr?.message)
+        setSignupError('Could not create your account. Please check your details and try again.')
+        setIsSigningUp(false)
+        return
       }
 
       setCurrentUser(newUser)
@@ -613,15 +605,11 @@ export default function AddBusinessClient() {
             localStorage.setItem('listpak_user_session', JSON.stringify(sessionUser))
           }
         } catch (authErr: any) {
-          console.warn('Registration auth notice:', authErr?.message)
-          const sessionUser: UserSessionData = {
-            name: formData.ownerName || formData.businessName,
-            email: formData.email.trim().toLowerCase(),
-            role: 'business'
+          // Never create a logged-in session without Firebase Auth.
+          if (authErr?.code === 'auth/email-already-in-use') {
+            throw new Error('This email already has an account. Please sign in first, then submit your listing.')
           }
-          setCurrentUser(sessionUser)
-          sessionStorage.setItem('listpak_user_session', JSON.stringify(sessionUser))
-          localStorage.setItem('listpak_user_session', JSON.stringify(sessionUser))
+          throw new Error('Could not create your account. Please check your email/password and try again.')
         }
       }
 
@@ -663,10 +651,10 @@ export default function AddBusinessClient() {
 
       toast.success(isFreePlanOpen() ? 'Listing registered! Choose your plan — submit free in the standard queue, or pick a paid fast-track plan for faster approval.' : 'Listing registered! Choose a paid fast-track plan for approval.')
       window.scrollTo({ top: 200, behavior: 'smooth' })
-    } catch (err) {
+    } catch (err: any) {
       console.error(err)
       setIsSubmitting(false)
-      toast.error('An error occurred while saving your listing. Please try again.')
+      toast.error(err?.message || 'An error occurred while saving your listing. Please try again.')
     }
   }
 
@@ -1967,9 +1955,9 @@ export default function AddBusinessClient() {
                         </div>
 
                         <div className="grid grid-cols-4 gap-1 text-[10px] sm:text-[11px] leading-tight font-semibold text-center text-slate-400 pt-1 [&>span]:min-w-0">
-                          <span className={currentStep >= 1 ? 'text-blue-600 font-bold' : ''}>1. Identity</span>
-                          <span className={currentStep >= 2 ? 'text-blue-600 font-bold' : ''}>2. Locations</span>
-                          <span className={currentStep >= 3 ? 'text-blue-600 font-bold' : ''}>3. Details</span>
+                          <span className={currentStep >= 1 ? 'text-blue-600 font-bold' : ''}>1. Business Info</span>
+                          <span className={currentStep >= 2 ? 'text-blue-600 font-bold' : ''}>2. Location</span>
+                          <span className={currentStep >= 3 ? 'text-blue-600 font-bold' : ''}>3. Details & Photos</span>
                           <span className={currentStep >= 4 ? 'text-blue-600 font-bold' : ''}>4. Verify & Pay</span>
                         </div>
                       </div>

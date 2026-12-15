@@ -4,13 +4,15 @@ import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
-import { Menu, X, Plus, Building2, Search, Briefcase, Users } from 'lucide-react'
+import { Menu, X, Plus, Building2, Search, Briefcase, Users, MapPin, Newspaper, LayoutGrid } from 'lucide-react'
 
 const navLinks = [
   { href: '/search', label: 'Businesses', icon: Building2 },
+  { href: '/categories', label: 'Categories', icon: LayoutGrid },
+  { href: '/cities', label: 'Cities', icon: MapPin },
   { href: '/jobs', label: 'Jobs', icon: Briefcase, badge: 'Hiring' },
   { href: '/professionals', label: 'Professionals', icon: Users },
-  { href: '/categories', label: 'Categories' },
+  { href: '/blog', label: 'Blog', icon: Newspaper },
 ]
 
 export default function Navbar() {
@@ -92,7 +94,7 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Clean Sidebar Menu Toggle Only */}
-          <div className="flex items-center sm:hidden">
+          <div className="flex items-center lg:hidden">
             <button
               id="mobile-hamburger-btn"
               className="text-white p-2.5 rounded-xl hover:bg-slate-800 transition-colors cursor-pointer"
