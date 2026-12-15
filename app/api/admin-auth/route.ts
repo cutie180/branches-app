@@ -1,12 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createHash, timingSafeEqual } from 'crypto'
 
-// SHA-256 hash of the admin panel password (set 2026-12-14 at owner's request).
-// The plain password is never stored in code. To rotate: replace this hash
-// with sha256(newPassword) and redeploy, or set ADMIN_PANEL_PASSWORD_HASH env.
-const PASSWORD_HASH = process.env.ADMIN_PANEL_PASSWORD_HASH || '96e97e3294c7663048c1d9b5825b8eab5e5103728e32c498b5f76e9efd44788f'
+// Admin panel password lives ONLY in Cloudflare variables (Secret type):
+//   ADMIN_PANEL_PASSWORD
+// It is never stored in code. To rotate, change that Secret in the
+// Cloudflare dashboard (Workers & Pages -> branches-app -> Settings ->
+// Variables and Secrets) and redeploy.
+const ADMIN_EMAIL = 'contact@listpak.com'
 const COOKIE = 'listpak_admin_session'
-const SESSION_VALUE = createHash('sha256').update(PASSWORD_HASH + ':listpak-admin-session').digest('hex')
+
+function sessionValue() {
+  const pw = process.env.ADMIN_PANEL_PASSWORD || ''
+  return createHash('sha256').update(pw + ':listpak-admin-session').digest('hex')
+}
 
 function safeEqual(a: string, b: string) {
   const ba = Buffer.from(a); const bb = Buffer.from(b)
@@ -14,22 +20,29 @@ function safeEqual(a: string, b: string) {
 }
 
 export async function POST(req: NextRequest) {
+  const expected = process.env.ADMIN_PANEL_PASSWORD
+  if (!expected) {
+    return NextResponse.json(
+      { ok: false, error: 'Admin password is not configured. Set ADMIN_PANEL_PASSWORD (Secret) in Cloudflare variables and redeploy.' },
+      { status: 500 }
+    )
+  }
   const { email, password } = await req.json().catch(() => ({}))
-  if ((email || '').trim().toLowerCase() !== 'contact@listpak.com') {
+  if ((email || '').trim().toLowerCase() !== ADMIN_EMAIL) {
     return NextResponse.json({ ok: false, error: 'Only contact@listpak.com can access the Admin Portal.' }, { status: 403 })
   }
-  const hash = createHash('sha256').update(String(password || '')).digest('hex')
-  if (!safeEqual(hash, PASSWORD_HASH)) {
+  if (!safeEqual(String(password || ''), expected)) {
     return NextResponse.json({ ok: false, error: 'Invalid password.' }, { status: 401 })
   }
   const res = NextResponse.json({ ok: true })
-  res.cookies.set(COOKIE, SESSION_VALUE, { httpOnly: true, secure: true, sameSite: 'lax', path: '/', maxAge: 60 * 60 * 12 })
+  res.cookies.set(COOKIE, sessionValue(), { httpOnly: true, secure: true, sameSite: 'lax', path: '/', maxAge: 60 * 60 * 12 })
   return res
 }
 
 export async function GET(req: NextRequest) {
+  if (!process.env.ADMIN_PANEL_PASSWORD) return NextResponse.json({ ok: false })
   const v = req.cookies.get(COOKIE)?.value || ''
-  return NextResponse.json({ ok: safeEqual(v, SESSION_VALUE) })
+  return NextResponse.json({ ok: safeEqual(v, sessionValue()) })
 }
 
 export async function DELETE() {
