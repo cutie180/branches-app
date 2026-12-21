@@ -697,6 +697,7 @@ export const getBusinessBySlug = cache(async function getBusinessBySlug(slug: st
   const raw = decodeURIComponent(slug || '').trim()
   const normalized = raw.toLowerCase().replace(/\/+$/, '')
   if (!normalized) return null
+  if (REMOVED_BUSINESS_SLUGS.has(normalized)) return null
 
   // 1. Live Firestore check for real-time approved status
   try {
