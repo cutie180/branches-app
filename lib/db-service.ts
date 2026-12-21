@@ -5,6 +5,17 @@ import { collection, getDocs, query, where, limit, addDoc, doc, updateDoc, delet
 import { sanitizeText, sanitizeUrl, sanitizeImageUrl, sanitizePhone } from './sanitizer'
 
 // Memory cache store for super fast reads and SSG generation
+// Listings removed by owner decision (2026-12-21): spammy prize-bond /
+// SNGPL bill-check pages. Filtered everywhere, including Firestore copies.
+const REMOVED_BUSINESS_SLUGS = new Set([
+  'rs-25000-prize-bond-draw-schedule',
+  'rs-25000-premium-prize-bond-draw-schedule-overview-islamabad',
+  'sngpl-online-bill-check-14-digit',
+  'sngpl-online-bill-check-14-digit-account-id-lahore',
+])
+const withoutRemoved = (items: BusinessItem[]) =>
+  items.filter(b => !REMOVED_BUSINESS_SLUGS.has((b.slug || '').toLowerCase()))
+
 let memoryBusinessesCache: BusinessItem[] = [...MOCK_BUSINESSES]
 let memoryContactMessagesCache: ContactMessage[] = []
 
@@ -341,8 +352,8 @@ export async function getAllBusinesses(includePending: boolean = false): Promise
   const ttl = includePending ? BUSINESSES_TTL_ADMIN_MS : BUSINESSES_TTL_PUBLIC_MS
   if (businessesFromFirestore && Date.now() - businessesFetchedAt < ttl) {
     return includePending
-      ? memoryBusinessesCache
-      : memoryBusinessesCache.filter(b => b.status === 'approved')
+      ? withoutRemoved(memoryBusinessesCache)
+      : withoutRemoved(memoryBusinessesCache).filter(b => b.status === 'approved')
   }
 
   try {
@@ -396,11 +407,11 @@ export async function getAllBusinesses(includePending: boolean = false): Promise
   }
 
   if (includePending) {
-    return memoryBusinessesCache
+    return withoutRemoved(memoryBusinessesCache)
   }
-  
+
   // Public filter: only return approved items
-  return memoryBusinessesCache.filter(b => b.status === 'approved')
+  return withoutRemoved(memoryBusinessesCache).filter(b => b.status === 'approved')
 }
 
 export async function getPendingBusinesses(): Promise<BusinessItem[]> {
