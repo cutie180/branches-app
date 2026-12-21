@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     google: 'L_LW7Dtxekn-M81A11zjxYVWGI7LGGoI-bJw02chIc8',
     other: {
       'msvalidate.01': '32107703ABE97F472472231CBA07F2E5',
-      'google-adsense-account': 'ca-pub-3836871693569517',
+      'google-adsense-account': 'ca-pub-3418181778567170',
     },
   },
 }
@@ -96,7 +96,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.variable}>
       <head>
-        <meta name="google-adsense-account" content="ca-pub-3836871693569517" />
+        <meta name="google-adsense-account" content="ca-pub-3418181778567170" />
         <meta name="msvalidate.01" content="32107703ABE97F472472231CBA07F2E5" />
         <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://firebasestorage.googleapis.com" crossOrigin="anonymous" />
@@ -123,7 +123,7 @@ export default function RootLayout({
         <Script
           id="google-adsense"
           strategy="lazyOnload"
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3836871693569517"
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3418181778567170"
           crossOrigin="anonymous"
         />
         <Script
