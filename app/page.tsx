@@ -31,11 +31,13 @@ export const metadata: Metadata = {
     siteName: 'ListPak',
     locale: 'en_PK',
     type: 'website',
+    images: [{ url: '/logo.png', width: 503, height: 271, alt: 'ListPak – Pakistan Business Directory' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: HOMEPAGE_SEO.title,
     description: HOMEPAGE_SEO.description,
+    images: ['/logo.png'],
   },
 }
 
@@ -116,7 +118,7 @@ export default async function HomePage() {
     url: 'https://www.listpak.com/',
     potentialAction: {
       '@type': 'SearchAction',
-      target: 'https://listpak.com/search?q={search_term_string}',
+      target: 'https://www.listpak.com/search?q={search_term_string}',
       'query-input': 'required name=search_term_string'
     },
     description: 'Pakistan digital business platform for local businesses, job listings, and verified professionals'

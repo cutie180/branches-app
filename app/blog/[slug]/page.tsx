@@ -43,13 +43,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       type: 'article',
       publishedTime: publishedDate,
       modifiedTime: modifiedDate,
-      images: post?.image ? [{ url: post.image }] : undefined,
+      images: [{ url: post?.image || 'https://www.listpak.com/logo.png' }],
     },
     twitter: {
       card: 'summary_large_image',
       title: `${cleanTitle} | ListPak`,
       description,
-      images: post?.image ? [post.image] : undefined,
+      images: [post?.image || 'https://www.listpak.com/logo.png'],
     },
   }
 }

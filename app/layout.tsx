@@ -35,11 +35,13 @@ export const metadata: Metadata = {
     siteName: 'ListPak',
     locale: 'en_PK',
     type: 'website',
+    images: [{ url: '/logo.png', width: 503, height: 271, alt: 'ListPak – Pakistan Business Directory' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: "Pakistan Business Directory, Jobs & Professionals | ListPak",
     description: "Find businesses, companies, jobs, services and professionals across Pakistan. Search by city and category or add your free business listing on ListPak.",
+    images: ['/logo.png'],
   },
   robots: {
     index: true,

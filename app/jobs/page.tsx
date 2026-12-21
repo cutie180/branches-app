@@ -15,20 +15,22 @@ export const metadata: Metadata = {
   title: 'Jobs in Pakistan 2026 – Latest Vacancies | ListPak Jobs',
   description: 'Find jobs in Pakistan — call center, IT, marketing, data entry & remote jobs in Karachi, Lahore, Islamabad. New vacancies added daily. Apply free.',
   alternates: {
-    canonical: 'https://listpak.com/jobs/',
+    canonical: 'https://www.listpak.com/jobs/',
   },
   openGraph: {
     title: 'Jobs in Pakistan 2026 – Latest Vacancies | ListPak Jobs',
     description: 'Find jobs in Pakistan — call center, IT, marketing, data entry & remote jobs in Karachi, Lahore, Islamabad. New vacancies added daily. Apply free.',
-    url: 'https://listpak.com/jobs/',
+    url: 'https://www.listpak.com/jobs/',
     siteName: 'ListPak',
     locale: 'en_PK',
     type: 'website',
+    images: [{ url: '/logo.png', width: 503, height: 271, alt: 'ListPak Jobs – Jobs in Pakistan' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Jobs in Pakistan 2026 – Latest Vacancies | ListPak Jobs',
     description: 'Find jobs in Pakistan — call center, IT, marketing, data entry & remote jobs in Karachi, Lahore, Islamabad. New vacancies added daily. Apply free.',
+    images: ['/logo.png'],
   },
 }
 
@@ -96,13 +98,13 @@ export default async function JobsPage() {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://listpak.com/',
+        item: 'https://www.listpak.com/',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Jobs',
-        item: 'https://listpak.com/jobs/',
+        item: 'https://www.listpak.com/jobs/',
       },
     ],
   }
