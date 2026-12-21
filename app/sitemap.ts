@@ -94,7 +94,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/advertise-with-us',
     '/faqs',
     '/help-center',
-    '/support'
+    '/support',
+    '/banks',
+    '/banks/bank-of-punjab'
   ].map((route) => ({
     url: canonicalUrl(route),
     changeFrequency: 'weekly' as const,
