@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import Navbar from '@/components/navbar'
+import BacklinkOffer from '@/components/backlink-offer'
 import Footer from '@/components/footer'
 import { 
   Building2, MapPin, Phone, Mail, Globe, Upload, CheckCircle2, ShieldCheck, 
@@ -92,6 +93,7 @@ function DashboardContent() {
   const [paymentRefNumber, setPaymentRefNumber] = useState('')
   const [paymentScreenshotBase64, setPaymentScreenshotBase64] = useState<string | null>(null)
   const [isUploadingPayment, setIsUploadingPayment] = useState(false)
+  const [showBacklinkOffer, setShowBacklinkOffer] = useState(false)
   const [copiedKey, setCopiedKey] = useState<string | null>(null)
 
   // Details Modal
@@ -363,6 +365,7 @@ function DashboardContent() {
       if (!success) throw new Error('Update returned false')
 
       toast.success('Payment screenshot uploaded! Your listing is now queued at the top of the admin approval queue.')
+      setShowBacklinkOffer(true)
       setActivePaymentBiz(null)
       setPaymentScreenshotBase64(null)
       setPaymentRefNumber('')
@@ -1243,6 +1246,23 @@ function DashboardContent() {
                 type="button"
                 onClick={() => setSelectedBizModal(null)}
                 className="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-xl"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showBacklinkOffer && (
+        <div className="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-xl w-full shadow-2xl space-y-4">
+            <BacklinkOffer />
+            <div className="text-center">
+              <button
+                type="button"
+                onClick={() => setShowBacklinkOffer(false)}
+                className="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-xl cursor-pointer"
               >
                 Close
               </button>

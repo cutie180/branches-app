@@ -11,6 +11,7 @@ import {
   CreditCard, Image as ImageIcon, AlertTriangle
 } from 'lucide-react'
 import Navbar from '@/components/navbar'
+import BacklinkOffer from '@/components/backlink-offer'
 import Footer from '@/components/footer'
 import { CATEGORIES, CITIES, BusinessItem, RejectedBusinessNotice } from '@/lib/data'
 import { saveBusinessToDatabase, getUserBusinesses, updateBusinessPaymentProof, submitBusinessFreePlan, normalizeSlug, getRejectedBusinessNotices, dismissRejectedBusinessNotice } from '@/lib/db-service'
@@ -141,6 +142,8 @@ export default function AddBusinessClient() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submittedSlug, setSubmittedSlug] = useState<string | null>(null)
   const [submittedBizName, setSubmittedBizName] = useState<string>('')
+  // Backlink upsell screen: only after payment screenshot upload + submit.
+  const [showBacklinkOffer, setShowBacklinkOffer] = useState(false)
   const [openFaq, setOpenFaq] = useState<number | null>(null)
   const [logoPreview, setLogoPreview] = useState<string | null>(null)
 
@@ -817,6 +820,7 @@ export default function AddBusinessClient() {
       setSubmittedPlan(selectedTier)
       setSubmittedSlug(activePaymentBiz.slug)
       setSubmittedBizName(activePaymentBiz.name)
+      setShowBacklinkOffer(true)
       setActivePaymentBiz(null)
       setPaymentScreenshotBase64(null)
       setPaymentRefNumber('')
@@ -873,6 +877,7 @@ export default function AddBusinessClient() {
   const handleResetForm = () => {
     setSubmittedSlug(null)
     setSubmittedBizName('')
+    setShowBacklinkOffer(false)
     setSubmittedPlan('basic')
     setSelectedTier('basic')
     setActivePaymentBiz(null)
@@ -1907,6 +1912,8 @@ export default function AddBusinessClient() {
                         </div>
                       </div>
                     </div>
+
+                    {showBacklinkOffer && submittedPlan !== 'free' && <BacklinkOffer />}
 
                     <div className="flex flex-wrap justify-center gap-3 pt-4">
                       <Link
