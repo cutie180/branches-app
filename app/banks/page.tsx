@@ -6,13 +6,14 @@ import { Landmark, Phone, ChevronRight } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: "Banks in Pakistan — Contact Numbers & Helplines | ListPak",
-  description: "Contact numbers, helplines, head office addresses and branch information for banks in Pakistan — Bank of Punjab (BOP) and more, verified from official bank websites.",
+  description: "Contact numbers, helplines, head office addresses and branch information for banks in Pakistan — Bank of Punjab (BOP), Meezan Bank and more, verified from official bank websites.",
   alternates: { canonical: 'https://www.listpak.com/banks/' },
-  openGraph: { title: "Banks in Pakistan — Contact Numbers & Helplines | ListPak", description: "Contact numbers, helplines, head office addresses and branch information for banks in Pakistan — Bank of Punjab (BOP) and more, verified from official bank websites.", url: 'https://www.listpak.com/banks/', siteName: 'ListPak', locale: 'en_PK', type: 'website' },
+  openGraph: { title: "Banks in Pakistan — Contact Numbers & Helplines | ListPak", description: "Contact numbers, helplines, head office addresses and branch information for banks in Pakistan — Bank of Punjab (BOP), Meezan Bank and more, verified from official bank websites.", url: 'https://www.listpak.com/banks/', siteName: 'ListPak', locale: 'en_PK', type: 'website' },
 }
 
 const BANKS = [
   { slug: 'bank-of-punjab', name: 'Bank of Punjab (BOP)', helpline: '111-267-200', city: 'Lahore' },
+  { slug: 'meezan-bank', name: 'Meezan Bank', helpline: '111-331-331', city: 'Karachi' },
 ]
 
 export default function BanksIndexPage() {
