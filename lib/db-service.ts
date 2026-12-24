@@ -341,69 +341,136 @@ export function dismissStoredRejectedNotice(noticeId: string) {
 // when every page render re-reads the whole collection. Reuse the last
 // successful snapshot for a while (admin/pending views refresh sooner),
 // and back off after errors (e.g. quota) instead of retrying every call.
+//
+// Partial-data guard (2026-12-24): on a cold start the in-memory cache only
+// holds seed listings (~78), so when the Firestore read failed on quota the
+// site/admin/sitemap served that partial seed set and businesses looked
+// deleted. Fix: persist the last FULL snapshot (browser localStorage on the
+// client, Cloudflare Cache API on the server), adopt it on cold start, never
+// replace a fuller snapshot with a smaller one, dedupe concurrent fetches,
+// and back off after errors even when no fetch has succeeded yet.
 let businessesFetchedAt = 0
 let businessesFromFirestore = false
-const BUSINESSES_TTL_PUBLIC_MS = 30 * 60 * 1000
+let businessesErrorAt = 0
+let businessesFetchInFlight: Promise<void> | null = null
+let persistedSnapshotLoaded = false
+const BUSINESSES_TTL_PUBLIC_MS = 60 * 60 * 1000
 const BUSINESSES_TTL_ADMIN_MS = 60 * 1000
 const BUSINESSES_ERROR_BACKOFF_MS = 5 * 60 * 1000
+const BUSINESSES_SNAPSHOT_KEY = 'listpak-businesses-snapshot-v1'
+const BUSINESSES_SNAPSHOT_URL = 'https://listpak.internal/businesses-snapshot-v1'
+
+type BusinessesSnapshot = { at: number; items: BusinessItem[] }
+
+async function loadPersistedSnapshot(): Promise<BusinessesSnapshot | null> {
+  try {
+    if (typeof window !== 'undefined') {
+      const raw = localStorage.getItem(BUSINESSES_SNAPSHOT_KEY)
+      if (!raw) return null
+      const parsed = JSON.parse(raw)
+      return Array.isArray(parsed?.items) ? parsed : null
+    }
+    const cacheStore = (globalThis as any).caches?.default
+    if (!cacheStore) return null
+    const hit = await cacheStore.match(BUSINESSES_SNAPSHOT_URL)
+    if (!hit) return null
+    const parsed = await hit.json()
+    return Array.isArray(parsed?.items) ? parsed : null
+  } catch (_) {
+    return null
+  }
+}
+
+async function savePersistedSnapshot(items: BusinessItem[]): Promise<void> {
+  const snapshot: BusinessesSnapshot = { at: Date.now(), items }
+  try {
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.setItem(BUSINESSES_SNAPSHOT_KEY, JSON.stringify(snapshot))
+      } catch (_) {
+        // localStorage quota: store a trimmed copy (counts/status/slugs intact)
+        const trimmed = items.map(b => ({ ...b, description: (b.description || '').slice(0, 300) }))
+        localStorage.setItem(BUSINESSES_SNAPSHOT_KEY, JSON.stringify({ at: snapshot.at, items: trimmed }))
+      }
+      return
+    }
+    const cacheStore = (globalThis as any).caches?.default
+    if (!cacheStore) return
+    await cacheStore.put(
+      BUSINESSES_SNAPSHOT_URL,
+      new Response(JSON.stringify(snapshot), {
+        headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=86400' },
+      })
+    )
+  } catch (_) {}
+}
+
+function mergeBusinesses(primary: BusinessItem[], extra: BusinessItem[]): BusinessItem[] {
+  const slugs = new Set(primary.map(b => b.slug.toLowerCase()))
+  const ids = new Set(primary.map(b => b.id.toLowerCase()))
+  return [...primary, ...extra.filter(b => !slugs.has(b.slug.toLowerCase()) && !ids.has(b.id.toLowerCase()))]
+}
+
+async function refreshBusinessesFromFirestore(localItems: BusinessItem[]): Promise<void> {
+  const querySnapshot = await getDocs(collection(db, 'businesses'))
+  if (querySnapshot.empty) return
+  const firestoreItems: BusinessItem[] = []
+  querySnapshot.forEach((docSnap) => {
+    firestoreItems.push(normalizeBusinessDoc(docSnap.id, docSnap.data()))
+  })
+
+  // Firestore items have priority, then local custom items, then seed/previous cache
+  const merged = mergeBusinesses(mergeBusinesses(firestoreItems, localItems), memoryBusinessesCache)
+
+  // Never replace a fuller snapshot with a drastically smaller one
+  // (partial read): union-merge instead so nothing disappears.
+  if (businessesFromFirestore && merged.length < memoryBusinessesCache.length * 0.7) {
+    memoryBusinessesCache = mergeBusinesses(merged, memoryBusinessesCache)
+  } else {
+    memoryBusinessesCache = merged
+  }
+  businessesFromFirestore = true
+  businessesFetchedAt = Date.now()
+  businessesErrorAt = 0
+  await savePersistedSnapshot(memoryBusinessesCache)
+}
 
 export async function getAllBusinesses(includePending: boolean = false): Promise<BusinessItem[]> {
   const localItems = getStoredCustomBusinesses()
   const ttl = includePending ? BUSINESSES_TTL_ADMIN_MS : BUSINESSES_TTL_PUBLIC_MS
-  if (businessesFromFirestore && Date.now() - businessesFetchedAt < ttl) {
-    return includePending
-      ? withoutRemoved(memoryBusinessesCache)
-      : withoutRemoved(memoryBusinessesCache).filter(b => b.status === 'approved')
+  const now = Date.now()
+
+  // Cold start: adopt the last full persisted snapshot before anything else,
+  // so a quota failure can never drop us back to the seed-only set.
+  if (!persistedSnapshotLoaded) {
+    persistedSnapshotLoaded = true
+    const persisted = await loadPersistedSnapshot()
+    if (persisted && persisted.items.length > memoryBusinessesCache.length) {
+      memoryBusinessesCache = mergeBusinesses(persisted.items, memoryBusinessesCache)
+      businessesFromFirestore = true
+      businessesFetchedAt = persisted.at
+    }
   }
 
-  try {
-    const querySnapshot = await getDocs(collection(db, 'businesses'))
-    if (!querySnapshot.empty) {
-      const firestoreItems: BusinessItem[] = []
-      querySnapshot.forEach((docSnap) => {
-        firestoreItems.push(normalizeBusinessDoc(docSnap.id, docSnap.data()))
-      })
+  const freshEnough = businessesFromFirestore && now - businessesFetchedAt < ttl
+  const errorBackoff = includePending ? BUSINESSES_TTL_ADMIN_MS : BUSINESSES_ERROR_BACKOFF_MS
+  const inErrorBackoff = businessesErrorAt > 0 && now - businessesErrorAt < errorBackoff
 
-      // Merge avoiding duplicate slugs/ids: Firestore items have priority, then local custom items, then mock data
-      const firestoreSlugs = new Set(firestoreItems.map(b => b.slug.toLowerCase()))
-      const firestoreIds = new Set(firestoreItems.map(b => b.id.toLowerCase()))
-      
-      const nonDuplicateLocal = localItems.filter(
-        b => !firestoreSlugs.has(b.slug.toLowerCase()) && !firestoreIds.has(b.id.toLowerCase())
-      )
-
-      const usedSlugs = new Set([...firestoreSlugs, ...nonDuplicateLocal.map(b => b.slug.toLowerCase())])
-      const usedIds = new Set([...firestoreIds, ...nonDuplicateLocal.map(b => b.id.toLowerCase())])
-
-      const nonDuplicateMocks = memoryBusinessesCache.filter(
-        b => !usedSlugs.has(b.slug.toLowerCase()) && !usedIds.has(b.id.toLowerCase())
-      )
-
-      memoryBusinessesCache = [...firestoreItems, ...nonDuplicateLocal, ...nonDuplicateMocks]
-      businessesFromFirestore = true
-      businessesFetchedAt = Date.now()
-    } else if (localItems.length > 0) {
-      const localSlugs = new Set(localItems.map(b => b.slug.toLowerCase()))
-      const localIds = new Set(localItems.map(b => b.id.toLowerCase()))
-      const nonDuplicateMocks = memoryBusinessesCache.filter(
-        b => !localSlugs.has(b.slug.toLowerCase()) && !localIds.has(b.id.toLowerCase())
-      )
-      memoryBusinessesCache = [...localItems, ...nonDuplicateMocks]
+  if (!freshEnough && !inErrorBackoff) {
+    if (!businessesFetchInFlight) {
+      businessesFetchInFlight = refreshBusinessesFromFirestore(localItems)
+        .catch((err) => {
+          console.warn('Firestore getAllBusinesses fallback to last full snapshot:', err)
+          businessesErrorAt = Date.now()
+          if (localItems.length > 0) {
+            memoryBusinessesCache = mergeBusinesses(localItems, memoryBusinessesCache)
+          }
+        })
+        .finally(() => {
+          businessesFetchInFlight = null
+        })
     }
-  } catch (err) {
-    console.warn('Firestore getAllBusinesses fallback to memory cache & local items:', err)
-    if (businessesFromFirestore) {
-      // Keep serving the last good snapshot; retry after a backoff.
-      businessesFetchedAt = Date.now() - ttl + BUSINESSES_ERROR_BACKOFF_MS
-    }
-    if (localItems.length > 0) {
-      const localSlugs = new Set(localItems.map(b => b.slug.toLowerCase()))
-      const localIds = new Set(localItems.map(b => b.id.toLowerCase()))
-      const nonDuplicateMocks = memoryBusinessesCache.filter(
-        b => !localSlugs.has(b.slug.toLowerCase()) && !localIds.has(b.id.toLowerCase())
-      )
-      memoryBusinessesCache = [...localItems, ...nonDuplicateMocks]
-    }
+    await businessesFetchInFlight
   }
 
   if (includePending) {
