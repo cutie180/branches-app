@@ -16,8 +16,9 @@ export const metadata: Metadata = {
     siteName: 'ListPak',
     locale: 'en_PK',
     type: 'website',
+    images: ['/logo.png'],
   },
-  twitter: { card: 'summary_large_image', title: "Bank of Punjab (BOP) Contact Number 111-267-200 | Helpline & Branches | ListPak", description: "Bank of Punjab (BOP) contact number 111-267-200 — 24/7 helpline, head office address in Gulberg III Lahore, accounts, cards, loans and branch information." },
+  twitter: { card: 'summary_large_image', title: "Bank of Punjab (BOP) Contact Number 111-267-200 | Helpline & Branches | ListPak", description: "Bank of Punjab (BOP) contact number 111-267-200 — 24/7 helpline, head office address in Gulberg III Lahore, accounts, cards, loans and branch information." , images: ['/logo.png'] },
 }
 
 const FAQS = [

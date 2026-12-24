@@ -87,6 +87,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/add-professional',
     '/blog',
     '/add-business',
+    '/add-company',
     '/html-sitemap',
     '/about',
     '/contact',

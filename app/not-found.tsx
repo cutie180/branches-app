@@ -62,7 +62,7 @@ export default function NotFound() {
                 Cities
               </Link>
               <span className="text-slate-200">•</span>
-              <Link href="/featured-businesses/" className="hover:text-blue-500 transition-colors">
+              <Link href="/categories/" className="hover:text-blue-500 transition-colors">
                 Featured
               </Link>
             </div>

@@ -180,7 +180,7 @@ export default function AboutPage() {
     '@graph': [
       {
         '@type': 'Organization',
-        '@id': 'https://listpak.com/#organization',
+        '@id': 'https://www.listpak.com/#organization',
         name: 'ListPak',
         alternateName: ['ListPak.com', 'ListPak Pakistan Business Directory'],
         url: 'https://www.listpak.com/',
@@ -228,7 +228,7 @@ export default function AboutPage() {
         name: 'Muhammad Imran',
         jobTitle: 'Founder & Chief Executive Officer (CEO)',
         worksFor: {
-          '@id': 'https://listpak.com/#organization'
+          '@id': 'https://www.listpak.com/#organization'
         },
         url: 'https://www.imrandigitals.com/',
         image: 'https://www.imrandigitals.com/opengraph.jpg',
@@ -263,28 +263,28 @@ export default function AboutPage() {
       },
       {
         '@type': 'AboutPage',
-        '@id': 'https://listpak.com/about/#webpage',
+        '@id': 'https://www.listpak.com/about/#webpage',
         url: 'https://www.listpak.com/about/',
         name: 'About ListPak – Founder Muhammad Imran & Pakistan Business Directory',
         description: 'Learn about ListPak and its Founder & CEO Muhammad Imran, who built Pakistan\'s premier 100% free business directory.',
         isPartOf: {
-          '@id': 'https://listpak.com/#website'
+          '@id': 'https://www.listpak.com/#website'
         },
         about: [
           {
-            '@id': 'https://listpak.com/#organization'
+            '@id': 'https://www.listpak.com/#organization'
           },
           {
             '@id': 'https://www.imrandigitals.com/#founder'
           }
         ],
         mainEntity: {
-          '@id': 'https://listpak.com/#organization'
+          '@id': 'https://www.listpak.com/#organization'
         }
       },
       {
         '@type': 'FAQPage',
-        '@id': 'https://listpak.com/about/#faq',
+        '@id': 'https://www.listpak.com/about/#faq',
         mainEntity: ABOUT_FAQS.map(faq => ({
           '@type': 'Question',
           name: faq.q,

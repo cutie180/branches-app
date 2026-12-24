@@ -74,17 +74,17 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     author: {
       '@type': post.authorName ? 'Person' : 'Organization',
       name: post.authorName || 'ListPak Editorial Team',
-      url: post.authorUrl || 'https://listpak.com/about/',
+      url: post.authorUrl || 'https://www.listpak.com/about/',
     },
     publisher: {
       '@type': 'Organization',
       name: 'ListPak',
-      logo: 'https://listpak.com/logo.png',
+      logo: 'https://www.listpak.com/logo.png',
     },
     datePublished: publishedDate,
     dateModified: modifiedDate,
-    image: post.image ? [post.image] : ['https://listpak.com/logo.png'],
-    mainEntityOfPage: { '@type': 'WebPage', '@id': `https://listpak.com/blog/${slug}/` },
+    image: post.image ? [post.image] : ['https://www.listpak.com/logo.png'],
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `https://www.listpak.com/blog/${slug}/` },
     inLanguage: 'en-PK',
   }
 

@@ -141,8 +141,8 @@ export default async function ProfessionalDetailPage(props: { params: Promise<{ 
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://listpak.com/' },
-      { '@type': 'ListItem', position: 2, name: 'Professionals', item: 'https://listpak.com/professionals/' },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.listpak.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Professionals', item: 'https://www.listpak.com/professionals/' },
       { '@type': 'ListItem', position: 3, name: pro.city, item: toCanonicalUrl(`city/${citySlug}`) },
       { '@type': 'ListItem', position: 4, name: pro.name, item: canonicalUrl }
     ]

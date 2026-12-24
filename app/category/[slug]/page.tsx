@@ -54,6 +54,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
     160
   )
   const canonicalUrl = toCanonicalUrl(`category/${cat.id}`)
+  const listingCount = filterBusinessesByCategory(await getAllBusinesses(false), cat.id).length
 
   return {
     title,
@@ -65,15 +66,18 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
       siteName: 'ListPak',
       locale: 'en_PK',
       type: 'website',
+      images: ['/logo.png'],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
+      images: ['/logo.png'],
     },
     alternates: { canonical: canonicalUrl },
     robots: {
-      index: true,
+      // Match sitemap policy: categories with fewer than 3 listings stay out of the index
+      index: listingCount >= 3,
       follow: true,
     },
   }
@@ -120,13 +124,13 @@ export default async function CategoryDetailPage(props: { params: Promise<{ slug
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://listpak.com/'
+        item: 'https://www.listpak.com/'
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Categories',
-        item: 'https://listpak.com/categories/'
+        item: 'https://www.listpak.com/categories/'
       },
       {
         '@type': 'ListItem',

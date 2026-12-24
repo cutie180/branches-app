@@ -89,12 +89,14 @@ export async function generateMetadata(props: {
       url: canonicalUrl,
       siteName: 'ListPak',
       locale: 'en_PK',
-      type: 'website'
+      type: 'website',
+      images: ['/logo.png'],
     },
     twitter: {
       card: 'summary_large_image',
       title,
-      description
+      description,
+      images: ['/logo.png'],
     },
     robots: isNoIndex
       ? {
@@ -176,13 +178,13 @@ export default async function CategoryCityLandingPage(props: {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://listpak.com/'
+        item: 'https://www.listpak.com/'
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Categories',
-        item: 'https://listpak.com/categories/'
+        item: 'https://www.listpak.com/categories/'
       },
       {
         '@type': 'ListItem',

@@ -111,19 +111,6 @@ export default async function HomePage() {
   const featuredJobs = MOCK_JOBS.slice(0, 2)
   const latestJobs = MOCK_JOBS.slice(2, 6)
 
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'ListPak',
-    url: 'https://www.listpak.com/',
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: 'https://www.listpak.com/search?q={search_term_string}',
-      'query-input': 'required name=search_term_string'
-    },
-    description: 'Pakistan digital business platform for local businesses, job listings, and verified professionals'
-  }
-
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -143,10 +130,6 @@ export default async function HomePage() {
       {/* 1. STICKY HEADER */}
       <Navbar />
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

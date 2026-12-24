@@ -16,8 +16,9 @@ export const metadata: Metadata = {
     siteName: 'ListPak',
     locale: 'en_PK',
     type: 'website',
+    images: ['/logo.png'],
   },
-  twitter: { card: 'summary_large_image', title: "Bank Alfalah Contact Number 111-225-111 | Helpline & Branches | ListPak", description: "Bank Alfalah contact number 021/042 111-225-111 — 24/7 helpline, Alfa helpline 111-225-224, head office at B.A. Building, I.I. Chundrigar Road, Karachi, accounts, cards, Alfa app and branch information." },
+  twitter: { card: 'summary_large_image', title: "Bank Alfalah Contact Number 111-225-111 | Helpline & Branches | ListPak", description: "Bank Alfalah contact number 021/042 111-225-111 — 24/7 helpline, Alfa helpline 111-225-224, head office at B.A. Building, I.I. Chundrigar Road, Karachi, accounts, cards, Alfa app and branch information." , images: ['/logo.png'] },
 }
 
 const FAQS = [

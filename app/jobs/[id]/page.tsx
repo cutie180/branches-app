@@ -226,13 +226,13 @@ export default async function JobDetailPage(props: { params: Promise<{ id: strin
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://listpak.com/',
+        item: 'https://www.listpak.com/',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Jobs',
-        item: 'https://listpak.com/jobs/',
+        item: 'https://www.listpak.com/jobs/',
       },
       {
         '@type': 'ListItem',

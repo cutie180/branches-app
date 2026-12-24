@@ -17,6 +17,8 @@ export default function robots(): MetadataRoute.Robots {
         '/dashboard/*',
         '/business-dashboard',
         '/business-dashboard/*',
+        '/business/dashboard',
+        '/business/dashboard/*',
       ],
     },
     sitemap: 'https://www.listpak.com/sitemap.xml',

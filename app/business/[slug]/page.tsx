@@ -153,27 +153,27 @@ export default async function BusinessPage(props: { params: Promise<{ slug: stri
       '@type': 'PostalAddress',
       streetAddress: bizAddress,
       addressLocality: biz.city,
-      addressRegion: biz.province || 'Punjab',
+      ...(biz.province ? { addressRegion: biz.province } : {}),
       addressCountry: 'PK',
     },
-    priceRange: '$$',
     ...(biz.city ? {
       areaServed: {
         '@type': 'City',
         name: biz.city
       }
     } : {}),
-    department: locationsList.map(loc => ({
-      '@type': 'LocalBusiness',
-      name: `${biz.name} - ${loc.city}`,
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: loc.address,
-        addressLocality: loc.city,
-        addressRegion: 'Pakistan',
-        addressCountry: 'PK'
-      }
-    })),
+    ...(locationsList.length > 1 ? {
+      department: locationsList.map(loc => ({
+        '@type': 'LocalBusiness',
+        name: `${biz.name} - ${loc.city}`,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: loc.address,
+          addressLocality: loc.city,
+          addressCountry: 'PK'
+        }
+      })),
+    } : {}),
     ...(realReviews.length > 0 ? {
       aggregateRating: {
         '@type': 'AggregateRating',
@@ -181,22 +181,9 @@ export default async function BusinessPage(props: { params: Promise<{ slug: stri
         reviewCount: realReviews.length,
       },
     } : {}),
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: [
-          'Monday',
-          'Tuesday',
-          'Wednesday',
-          'Thursday',
-          'Friday',
-          'Saturday',
-          'Sunday'
-        ],
-        opens: '10:00',
-        closes: '21:00'
-      }
-    ],
+    ...(biz.operatingHours && Object.keys(biz.operatingHours).length > 0 ? {
+      openingHours: Object.entries(biz.operatingHours).map(([days, hours]) => `${days} ${hours}`),
+    } : {}),
     ...(biz.services && biz.services.length > 0 ? {
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
@@ -220,13 +207,13 @@ export default async function BusinessPage(props: { params: Promise<{ slug: stri
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://listpak.com/',
+        item: 'https://www.listpak.com/',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Categories',
-        item: 'https://listpak.com/categories/',
+        item: 'https://www.listpak.com/categories/',
       },
       {
         '@type': 'ListItem',
@@ -319,7 +306,6 @@ export default async function BusinessPage(props: { params: Promise<{ slug: stri
                   alt={biz.name}
                   width={144}
                   height={144}
-                  priority
                   unoptimized={typeof biz.logo === 'string' && (biz.logo.startsWith('data:') || biz.logo.startsWith('/'))}
                   sizes="(max-width: 640px) 112px, 144px"
                   quality={85}

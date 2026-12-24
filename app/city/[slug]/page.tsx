@@ -91,11 +91,13 @@ export async function generateMetadata(props: {
       siteName: 'ListPak',
       locale: 'en_PK',
       type: 'website',
+      images: ['/logo.png'],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
+      images: ['/logo.png'],
     },
     alternates: { canonical: canonicalUrl },
     robots: {

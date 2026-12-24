@@ -127,13 +127,13 @@ export default async function CityPageContent({
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://listpak.com/',
+        item: 'https://www.listpak.com/',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Cities',
-        item: 'https://listpak.com/cities/',
+        item: 'https://www.listpak.com/cities/',
       },
       {
         '@type': 'ListItem',

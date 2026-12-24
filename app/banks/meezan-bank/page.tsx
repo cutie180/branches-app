@@ -16,8 +16,9 @@ export const metadata: Metadata = {
     siteName: 'ListPak',
     locale: 'en_PK',
     type: 'website',
+    images: ['/logo.png'],
   },
-  twitter: { card: 'summary_large_image', title: "Meezan Bank Contact Number 111-331-331 | Helpline & Branches | ListPak", description: "Meezan Bank contact number 111-331-331 / 111-331-332 — 24/7 call centre helpline, head office address at Meezan House SITE Karachi, Islamic accounts, cards, financing and branch information." },
+  twitter: { card: 'summary_large_image', title: "Meezan Bank Contact Number 111-331-331 | Helpline & Branches | ListPak", description: "Meezan Bank contact number 111-331-331 / 111-331-332 — 24/7 call centre helpline, head office address at Meezan House SITE Karachi, Islamic accounts, cards, financing and branch information." , images: ['/logo.png'] },
 }
 
 const FAQS = [

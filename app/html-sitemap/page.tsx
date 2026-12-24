@@ -59,6 +59,9 @@ export default async function HTMLSitemapPage() {
               <Link href="/post-job" className="p-2.5 bg-slate-50 rounded-xl hover:text-blue-600 border border-slate-100">Post a Job</Link>
               <Link href="/professionals" className="p-2.5 bg-slate-50 rounded-xl hover:text-blue-600 border border-slate-100">Professionals</Link>
               <Link href="/blog" className="p-2.5 bg-slate-50 rounded-xl hover:text-blue-600 border border-slate-100">Business Blog</Link>
+              <Link href="/banks" className="p-2.5 bg-slate-50 rounded-xl hover:text-blue-600 border border-slate-100">Banks in Pakistan</Link>
+              <Link href="/companies" className="p-2.5 bg-slate-50 rounded-xl hover:text-blue-600 border border-slate-100">Companies</Link>
+              <Link href="/add-company" className="p-2.5 bg-slate-50 rounded-xl hover:text-blue-600 border border-slate-100">Add Company</Link>
               <Link href="/login" className="p-2.5 bg-slate-50 rounded-xl hover:text-blue-600 border border-slate-100">Login</Link>
               <Link href="/register" className="p-2.5 bg-slate-50 rounded-xl hover:text-blue-600 border border-slate-100">Register Account</Link>
             </div>
