@@ -351,14 +351,15 @@ export function dismissStoredRejectedNotice(noticeId: string) {
 // and back off after errors even when no fetch has succeeded yet.
 let businessesFetchedAt = 0
 let businessesFromFirestore = false
+let businessesCacheHasPending = false
 let businessesErrorAt = 0
 let businessesFetchInFlight: Promise<void> | null = null
 let persistedSnapshotLoaded = false
 const BUSINESSES_TTL_PUBLIC_MS = 60 * 60 * 1000
 const BUSINESSES_TTL_ADMIN_MS = 60 * 1000
 const BUSINESSES_ERROR_BACKOFF_MS = 5 * 60 * 1000
-const BUSINESSES_SNAPSHOT_KEY = 'listpak-businesses-snapshot-v1'
-const BUSINESSES_SNAPSHOT_URL = 'https://listpak.internal/businesses-snapshot-v1'
+const BUSINESSES_SNAPSHOT_KEY = 'listpak-businesses-snapshot-v2'
+const BUSINESSES_SNAPSHOT_URL = 'https://www.listpak.com/__businesses-snapshot-v2'
 
 type BusinessesSnapshot = { at: number; items: BusinessItem[] }
 
@@ -381,15 +382,30 @@ async function loadPersistedSnapshot(): Promise<BusinessesSnapshot | null> {
   }
 }
 
+function trimForSnapshot(items: BusinessItem[]): BusinessItem[] {
+  // Payment screenshots / data-URI images make snapshots many MB and the
+  // Cache API / localStorage put silently fails. Strip them: logos/covers
+  // are served via /api/biz-logo, screenshots only matter in admin (live read).
+  return items.map(b => ({
+    ...b,
+    paymentDetails: undefined,
+    paymentScreenshot: undefined,
+    logo: b.logo?.startsWith('data:image/') ? `/api/biz-logo?id=${encodeURIComponent(b.id)}` : b.logo,
+    coverImage: b.coverImage?.startsWith('data:image/')
+      ? `/api/biz-logo?id=${encodeURIComponent(b.id)}&type=cover`
+      : b.coverImage,
+  }))
+}
+
 async function savePersistedSnapshot(items: BusinessItem[]): Promise<void> {
-  const snapshot: BusinessesSnapshot = { at: Date.now(), items }
+  const snapshot: BusinessesSnapshot = { at: Date.now(), items: trimForSnapshot(items) }
   try {
     if (typeof window !== 'undefined') {
       try {
         localStorage.setItem(BUSINESSES_SNAPSHOT_KEY, JSON.stringify(snapshot))
       } catch (_) {
         // localStorage quota: store a trimmed copy (counts/status/slugs intact)
-        const trimmed = items.map(b => ({ ...b, description: (b.description || '').slice(0, 300) }))
+        const trimmed = snapshot.items.map(b => ({ ...b, description: (b.description || '').slice(0, 300) }))
         localStorage.setItem(BUSINESSES_SNAPSHOT_KEY, JSON.stringify({ at: snapshot.at, items: trimmed }))
       }
       return
@@ -411,13 +427,99 @@ function mergeBusinesses(primary: BusinessItem[], extra: BusinessItem[]): Busine
   return [...primary, ...extra.filter(b => !slugs.has(b.slug.toLowerCase()) && !ids.has(b.id.toLowerCase()))]
 }
 
-async function refreshBusinessesFromFirestore(localItems: BusinessItem[]): Promise<void> {
-  const querySnapshot = await getDocs(collection(db, 'businesses'))
-  if (querySnapshot.empty) return
-  const firestoreItems: BusinessItem[] = []
-  querySnapshot.forEach((docSnap) => {
-    firestoreItems.push(normalizeBusinessDoc(docSnap.id, docSnap.data()))
+// Root cause of the recurring partial list (2026-12-24): business docs carry
+// base64 payment screenshots + data-URI logos (~50KB/doc, 359 docs ≈ 18MB).
+// Reading the whole collection with the SDK on Cloudflare Workers blows the
+// CPU/memory budget (and burns 359 free-tier reads per cold isolate), so the
+// read failed and pages/sitemap fell back to the ~76 seed listings — even
+// after the daily quota reset. Public reads now use a Firestore REST
+// runQuery for APPROVED docs only, projecting light fields (no screenshots,
+// no data-URI images): ~104 docs / ~0.6MB. Logos/covers go via /api/biz-logo.
+const PUBLIC_BUSINESS_FIELDS = [
+  'businessName', 'name', 'slug', 'status', 'category', 'categoryId', 'city',
+  'cities', 'province', 'rating', 'reviewCount', 'verified', 'isClaimed',
+  'isFeatured', 'submittedAt', 'createdAt', 'approvedAt', 'ownerName',
+  'fullName', 'phone', 'whatsapp', 'email', 'website', 'websiteUrl',
+  'address', 'locations', 'description', 'aboutText', 'seoTitle',
+  'seoDescription', 'metaTitle', 'metaDescription', 'canonical',
+  'introduction', 'shortIntro', 'secondaryCategories', 'schemaType',
+  'services', 'operatingHours', 'features', 'faqs', 'isApproved',
+  'paymentStatus', 'tier', 'userId', 'id',
+]
+
+function decodeFirestoreValue(v: any): any {
+  if (!v || typeof v !== 'object') return v
+  if ('stringValue' in v) return v.stringValue
+  if ('integerValue' in v) return Number(v.integerValue)
+  if ('doubleValue' in v) return v.doubleValue
+  if ('booleanValue' in v) return v.booleanValue
+  if ('timestampValue' in v) return v.timestampValue
+  if ('nullValue' in v) return null
+  if ('arrayValue' in v) return (v.arrayValue.values || []).map(decodeFirestoreValue)
+  if ('mapValue' in v) {
+    const out: Record<string, any> = {}
+    for (const [k, val] of Object.entries(v.mapValue.fields || {})) out[k] = decodeFirestoreValue(val)
+    return out
+  }
+  return undefined
+}
+
+async function fetchApprovedBusinessesLight(): Promise<BusinessItem[]> {
+  const projectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || 'branches-app-ff0a2'
+  const apiKey = process.env.NEXT_PUBLIC_FIREBASE_API_KEY || ''
+  const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents:runQuery?key=${apiKey}`
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      structuredQuery: {
+        from: [{ collectionId: 'businesses' }],
+        where: {
+          fieldFilter: {
+            field: { fieldPath: 'status' },
+            op: 'EQUAL',
+            value: { stringValue: 'approved' },
+          },
+        },
+        select: { fields: PUBLIC_BUSINESS_FIELDS.map((f) => ({ fieldPath: f })) },
+      },
+    }),
   })
+  if (!res.ok) throw new Error(`Firestore runQuery failed: ${res.status}`)
+  const rows = await res.json()
+  const items: BusinessItem[] = []
+  for (const row of Array.isArray(rows) ? rows : []) {
+    const docSnap = row?.document
+    if (!docSnap?.name) continue
+    const docId = docSnap.name.split('/').pop() || ''
+    const data: Record<string, any> = {}
+    for (const [k, val] of Object.entries(docSnap.fields || {})) data[k] = decodeFirestoreValue(val)
+    const item = normalizeBusinessDoc(docId, data)
+    // Logo/cover were not projected; serve them via the image endpoint
+    // (it redirects to the stored URL or decodes the data-URI).
+    if (!item.logo.startsWith('/')) item.logo = `/api/biz-logo?id=${encodeURIComponent(docId)}`
+    if (item.coverImage.includes('images.unsplash.com')) {
+      item.coverImage = `/api/biz-logo?id=${encodeURIComponent(docId)}&type=cover`
+    }
+    items.push(item)
+  }
+  return items
+}
+
+async function refreshBusinessesFromFirestore(localItems: BusinessItem[], includePending: boolean): Promise<void> {
+  let firestoreItems: BusinessItem[]
+  if (includePending) {
+    // Admin only (browser): full docs incl. pending + payment screenshots.
+    const querySnapshot = await getDocs(collection(db, 'businesses'))
+    if (querySnapshot.empty) return
+    firestoreItems = []
+    querySnapshot.forEach((docSnap) => {
+      firestoreItems.push(normalizeBusinessDoc(docSnap.id, docSnap.data()))
+    })
+  } else {
+    firestoreItems = await fetchApprovedBusinessesLight()
+    if (firestoreItems.length === 0) return
+  }
 
   // Firestore items have priority, then local custom items, then seed/previous cache
   const merged = mergeBusinesses(mergeBusinesses(firestoreItems, localItems), memoryBusinessesCache)
@@ -430,6 +532,7 @@ async function refreshBusinessesFromFirestore(localItems: BusinessItem[]): Promi
     memoryBusinessesCache = merged
   }
   businessesFromFirestore = true
+  businessesCacheHasPending = includePending || businessesCacheHasPending
   businessesFetchedAt = Date.now()
   businessesErrorAt = 0
   await savePersistedSnapshot(memoryBusinessesCache)
@@ -452,13 +555,17 @@ export async function getAllBusinesses(includePending: boolean = false): Promise
     }
   }
 
-  const freshEnough = businessesFromFirestore && now - businessesFetchedAt < ttl
+  // A public (approved-only) cache must not satisfy an admin/pending read.
+  const freshEnough =
+    businessesFromFirestore &&
+    now - businessesFetchedAt < ttl &&
+    (!includePending || businessesCacheHasPending)
   const errorBackoff = includePending ? BUSINESSES_TTL_ADMIN_MS : BUSINESSES_ERROR_BACKOFF_MS
   const inErrorBackoff = businessesErrorAt > 0 && now - businessesErrorAt < errorBackoff
 
   if (!freshEnough && !inErrorBackoff) {
     if (!businessesFetchInFlight) {
-      businessesFetchInFlight = refreshBusinessesFromFirestore(localItems)
+      businessesFetchInFlight = refreshBusinessesFromFirestore(localItems, includePending)
         .catch((err) => {
           console.warn('Firestore getAllBusinesses fallback to last full snapshot:', err)
           businessesErrorAt = Date.now()
