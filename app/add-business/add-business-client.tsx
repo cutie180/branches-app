@@ -128,6 +128,7 @@ export default function AddBusinessClient() {
 
   // Payment Screen & "Why Fee" Modal State
   const [activePaymentBiz, setActivePaymentBiz] = useState<BusinessItem | null>(null)
+  const openPaymentScreen = (biz: BusinessItem) => { setActivePaymentBiz(biz); setActiveView('form'); if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' }) }
   const [selectedTier, setSelectedTier] = useState<ListingTier>('basic')
   const [submittedPlan, setSubmittedPlan] = useState<ListingTier>('basic')
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<'easypaisa' | 'mashreq'>('easypaisa')
@@ -1455,7 +1456,7 @@ export default function AddBusinessClient() {
                                 </p>
                                 <button
                                   type="button"
-                                  onClick={() => setActivePaymentBiz(biz)}
+                                  onClick={() => openPaymentScreen(biz)}
                                   className="w-full py-2.5 bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white font-extrabold text-xs rounded-xl shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                                 >
                                   <CreditCard className="w-3.5 h-3.5" />
@@ -1476,7 +1477,7 @@ export default function AddBusinessClient() {
                                 </p>
                                 <button
                                   type="button"
-                                  onClick={() => setActivePaymentBiz(biz)}
+                                  onClick={() => openPaymentScreen(biz)}
                                   className="w-full py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold text-xs rounded-xl shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                                 >
                                   <Zap className="w-3.5 h-3.5" />
@@ -1497,7 +1498,7 @@ export default function AddBusinessClient() {
                                 </p>
                                 <button
                                   type="button"
-                                  onClick={() => setActivePaymentBiz(biz)}
+                                  onClick={() => openPaymentScreen(biz)}
                                   className="w-full py-2 bg-blue-100 hover:bg-blue-200 text-blue-900 font-extrabold text-[11px] rounded-xl border border-blue-300 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                                 >
                                   <Upload className="w-3.5 h-3.5 text-blue-700" />
@@ -1549,7 +1550,7 @@ export default function AddBusinessClient() {
                             ) : (
                               <button
                                 type="button"
-                                onClick={() => setActivePaymentBiz(biz)}
+                                onClick={() => openPaymentScreen(biz)}
                                 className={`flex-1 px-3 py-2 text-xs font-bold rounded-xl border text-center flex items-center justify-center gap-1 cursor-pointer transition-all ${
                                   hasPaymentProof
                                     ? 'bg-blue-50 hover:bg-blue-100 text-blue-800 border-blue-200'
