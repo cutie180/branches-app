@@ -1,5 +1,5 @@
 import React from 'react'
-import { excerpt, clampMeta, fitTitle } from '@/lib/utils'
+import { excerpt, clampMeta, fitTitle, isDirectImageUrl } from '@/lib/utils'
 import { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -73,6 +73,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
     description = clampMeta(`${description} Get contact details, services and directions on ListPak.`, 152)
   }
   const canonicalUrl = toCanonicalUrl(`business/${slug}`)
+  const ogImage = isDirectImageUrl(biz?.coverImage) ? (biz?.coverImage as string) : '/logo.png'
 
   return {
     title,
@@ -91,12 +92,13 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
       url: canonicalUrl,
       locale: 'en_PK',
       type: 'website',
-      images: biz?.coverImage ? [{ url: biz.coverImage, alt: businessName }] : undefined,
+      images: [{ url: ogImage, alt: businessName }],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
+      images: [ogImage],
     },
   }
 }

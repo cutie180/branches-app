@@ -218,36 +218,6 @@ export default async function JobDetailPage(props: { params: Promise<{ id: strin
     url: canonicalUrl,
   } : null
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: 'https://www.listpak.com/',
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Jobs',
-        item: 'https://www.listpak.com/jobs/',
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: job.city,
-        item: toCanonicalUrl(`city/${citySlug}`),
-      },
-      {
-        '@type': 'ListItem',
-        position: 4,
-        name: job.title,
-        item: canonicalUrl,
-      },
-    ],
-  }
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col font-sans">
@@ -269,10 +239,6 @@ export default async function JobDetailPage(props: { params: Promise<{ id: strin
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jobSchema) }}
         />
       )}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
 
       {/* Header Banner */}
       <section className="bg-slate-900 text-white pt-8 pb-12 px-4 sm:px-6 lg:px-8 border-b border-slate-800">

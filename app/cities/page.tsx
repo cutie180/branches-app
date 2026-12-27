@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     description: 'Explore business listings, companies, jobs, services and professionals across Pakistani cities — Karachi, Lahore, Islamabad, Rawalpindi and more.',
     url: 'https://www.listpak.com/cities/',
     type: 'website',
+    images: [{ url: '/logo.png', width: 503, height: 271, alt: 'ListPak' }],
   },
 }
 

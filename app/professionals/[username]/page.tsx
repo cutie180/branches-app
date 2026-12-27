@@ -3,7 +3,7 @@ import { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { clampMeta, fitTitle, excerpt } from '@/lib/utils'
+import { clampMeta, fitTitle, excerpt, isDirectImageUrl } from '@/lib/utils'
 import Navbar from '@/components/navbar'
 import Footer from '@/components/footer'
 import { getProfessionalByUsername, getAllProfessionals } from '@/lib/professional-service'
@@ -55,6 +55,7 @@ export async function generateMetadata(props: { params: Promise<{ username: stri
     description = clampMeta(`${description} Find verified professionals and service providers across Pakistan on ListPak.`, 158)
   }
   const canonicalUrl = toCanonicalUrl(`professionals/${username}`)
+  const ogImage = isDirectImageUrl(pro?.avatar) ? (pro?.avatar as string) : '/logo.png'
 
   return {
     title,
@@ -69,12 +70,13 @@ export async function generateMetadata(props: { params: Promise<{ username: stri
       url: canonicalUrl,
       locale: 'en_PK',
       type: 'profile',
-      images: pro?.avatar ? [{ url: pro.avatar, alt: name }] : undefined,
+      images: [{ url: ogImage, alt: name }],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
+      images: [ogImage],
     },
     robots: {
       index: true,

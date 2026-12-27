@@ -16,8 +16,9 @@ export const metadata: Metadata = {
     siteName: 'ListPak',
     locale: 'en_PK',
     type: 'website',
+    images: [{ url: '/logo.png', width: 503, height: 271, alt: 'ListPak' }],
   },
-  twitter: { card: 'summary_large_image', title: "MCB Bank Contact Number 111-000-622 | Helpline & Branches | ListPak", description: "MCB Bank contact number 111-000-622 — 24/7 helpline (021/042), head office at MCB House, 15 Main Gulberg, Jail Road, Lahore, accounts, cards, MCB Live, Roshan Digital Account and branch information." },
+  twitter: { card: 'summary_large_image', title: "MCB Bank Contact Number 111-000-622 | Helpline & Branches | ListPak", description: "MCB Bank contact number 111-000-622 — 24/7 helpline (021/042), head office at MCB House, 15 Main Gulberg, Jail Road, Lahore, accounts, cards, MCB Live, Roshan Digital Account and branch information." , images: ['/logo.png'] },
 }
 
 const FAQS = [

@@ -26,10 +26,10 @@ export const metadata: Metadata = {
     type: 'profile',
     images: [
       {
-        url: 'https://www.imrandigitals.com/opengraph.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Muhammad Imran - Founder and CEO of ListPak',
+        url: '/logo.png',
+        width: 503,
+        height: 271,
+        alt: 'ListPak',
       },
     ],
   },
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: "Muhammad Imran – Founder & CEO of ListPak",
     description: "Learn about Muhammad Imran, Founder & CEO of ListPak (imrandigitals.com), and the mission behind Pakistan's premier free business directory.",
-    images: ['https://www.imrandigitals.com/opengraph.jpg'],
+    images: ['/logo.png'],
   },
 }
 
@@ -75,7 +75,7 @@ const FOUNDER_PROJECTS = [
     name: "ListPak.com",
     role: "Founder, CEO & Chief Architect",
     desc: "Pakistan's free business directory and local discovery platform, connecting businesses and professionals with customers across Pakistan.",
-    url: "https://listpak.com/"
+    url: "https://www.listpak.com/"
   },
   {
     name: "Imran Digitals",
@@ -150,7 +150,7 @@ const MILESTONES = [
 const ABOUT_FAQS = [
   {
     q: "Who is the founder of ListPak?",
-    a: "Muhammad Imran is the Founder and Chief Executive Officer (CEO) of ListPak (https://listpak.com). He is a Pakistani full-stack web and AI developer, MERN and Next.js engineer, and technical SEO expert who also founded Imran Digitals (https://www.imrandigitals.com/)."
+    a: "Muhammad Imran is the Founder and Chief Executive Officer (CEO) of ListPak (https://www.listpak.com/). He is a Pakistani full-stack web and AI developer, MERN and Next.js engineer, and technical SEO expert who also founded Imran Digitals (https://www.imrandigitals.com/)."
   },
   {
     q: "Who is the CEO of ListPak?",
@@ -239,7 +239,7 @@ export default function AboutPage() {
           'https://www.linkedin.com/in/muhammad-imran-972364373/',
           'https://github.com/muhammadimran9'
         ],
-        description: 'Muhammad Imran is the Founder and CEO of ListPak (https://listpak.com) and the founder of Imran Digitals (https://www.imrandigitals.com). He is a full-stack web and AI developer and technical SEO specialist from Pakistan.',
+        description: 'Muhammad Imran is the Founder and CEO of ListPak (https://www.listpak.com/) and the founder of Imran Digitals (https://www.imrandigitals.com). He is a full-stack web and AI developer and technical SEO specialist from Pakistan.',
         knowsAbout: [
           'Full-Stack Web Development',
           'Next.js & React Ecosystem',

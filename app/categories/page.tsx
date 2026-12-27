@@ -21,6 +21,7 @@ export const metadata: Metadata = {
       'Browse Pakistani businesses by category: restaurants, technology, healthcare, real estate, finance, automotive, travel & more — with city filters.',
     url: 'https://www.listpak.com/categories/',
     type: 'website',
+    images: [{ url: '/logo.png', width: 503, height: 271, alt: 'ListPak' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -28,6 +29,7 @@ export const metadata: Metadata = {
     description:
       override?.description ||
       'Browse Pakistani businesses by category: restaurants, technology, healthcare, real estate, finance, automotive, travel & more — with city filters.',
+    images: ['/logo.png'],
   },
 }
 

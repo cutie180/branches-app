@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     description: 'Discover hiring companies and employer profiles in Pakistan by industry and city. View company details, open jobs and contact information on ListPak.',
     url: 'https://www.listpak.com/companies/',
     type: 'website',
+    images: [{ url: '/logo.png', width: 503, height: 271, alt: 'ListPak' }],
   },
 }
 

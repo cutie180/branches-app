@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     description: 'Create your professional profile on ListPak. Showcase your portfolio, skills, experience, and get discovered by clients across Pakistan and Google Search.',
     url: 'https://www.listpak.com/add-professional/',
     type: 'website',
+    images: [{ url: '/logo.png', width: 503, height: 271, alt: 'ListPak' }],
   },
 }
 

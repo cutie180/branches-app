@@ -119,30 +119,6 @@ export default async function CityPageContent({
     },
   }
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: 'https://www.listpak.com/',
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Cities',
-        item: 'https://www.listpak.com/cities/',
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: currentPage === 1 ? cityName : `${cityName} (Page ${currentPage})`,
-        item: currentCanonicalUrl,
-      },
-    ],
-  }
 
   const faqSchema =
     citySeo?.faqs && citySeo.faqs.length > 0
@@ -160,7 +136,7 @@ export default async function CityPageContent({
         }
       : null
 
-  const schemasToInject = [collectionSchema, breadcrumbSchema]
+  const schemasToInject = [collectionSchema]
   if (faqSchema) {
     schemasToInject.push(faqSchema as any)
   }
@@ -214,7 +190,7 @@ export default async function CityPageContent({
             </div>
             <div>
               <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-                Businesses in {cityName}, Pakistan
+                Businesses in {cityName}, Pakistan{' '}
                 {currentPage > 1 && (
                   <span className="text-xl sm:text-2xl text-slate-400 font-semibold ml-2">
                     (Page {currentPage} of {totalPages})

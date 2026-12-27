@@ -957,15 +957,28 @@ function DashboardContent() {
                       </button>
 
                       {isApproved ? (
-                        <Link
-                          href={`/business/${biz.slug}`}
-                          target="_blank"
-                          className="flex-1 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold rounded-xl shadow-xs text-center flex items-center justify-center gap-1.5 transition"
-                        >
-                          <Eye className="w-3.5 h-3.5" />
-                          <span>View Live Listing</span>
-                          <ExternalLink className="w-3 h-3 ml-0.5 opacity-80" />
-                        </Link>
+                        <>
+                          <Link
+                            href={`/business/${biz.slug}`}
+                            target="_blank"
+                            className="flex-1 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold rounded-xl shadow-xs text-center flex items-center justify-center gap-1.5 transition"
+                          >
+                            <Eye className="w-3.5 h-3.5" />
+                            <span>View Live Listing</span>
+                            <ExternalLink className="w-3 h-3 ml-0.5 opacity-80" />
+                          </Link>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setActivePaymentBiz(biz)
+                              setPaymentScreenshotBase64(biz.paymentScreenshot || null)
+                            }}
+                            className="flex-1 px-4 py-2 text-xs font-extrabold rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer shadow-xs bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white shadow-amber-500/20"
+                          >
+                            <Upload className="w-3.5 h-3.5" />
+                            <span>Upgrade Plan</span>
+                          </button>
+                        </>
                       ) : (
                         <button
                           type="button"

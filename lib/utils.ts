@@ -58,7 +58,52 @@ export function clampMeta(text: string | null | undefined, max: number): string 
   if (clean.length <= max) return clean
   const cut = clean.slice(0, max)
   const lastSpace = cut.lastIndexOf(' ')
-  return (lastSpace > max * 0.55 ? cut.slice(0, lastSpace) : cut).trim()
+  let result = (lastSpace > max * 0.55 ? cut.slice(0, lastSpace) : cut).trim()
+  // End cleanly: strip trailing punctuation and dangling conjunctions /
+  // prepositions left by truncation (e.g. "...operating hours and",
+  // "...phone number, location,").
+  result = result.replace(/[\s,;:–—-]+$/, '')
+  while (/\s+(and|or|with|in|of|to|the|for|a|an|by|at|on|&)$/i.test(result)) {
+    result = result
+      .replace(/\s+(and|or|with|in|of|to|the|for|a|an|by|at|on|&)$/i, '')
+      .replace(/[\s,;:–—-]+$/, '')
+  }
+  return result
+}
+
+/**
+ * True only for a direct image URL usable as og:image. Rejects stored
+ * values that are not images (e.g. Google Images redirect URLs such as
+ * google.com/imgres?...) and non-http(s) values. Extensionless URLs are
+ * accepted only from known image hosts / the biz-logo API route.
+ */
+export function isDirectImageUrl(url: string | null | undefined): boolean {
+  if (!url) return false
+  const value = url.trim()
+  if (!value || value.includes('google.com/imgres') || value.includes('/imgres?')) return false
+  if (value.startsWith('/')) {
+    if (value.startsWith('//')) return false
+    return value.startsWith('/api/biz-logo') || /\.(jpe?g|png|webp|gif|avif|svg)(\?|#|$)/i.test(value)
+  }
+  try {
+    const parsed = new URL(value)
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return false
+    if (/(^|\.)google\.[a-z.]+$/i.test(parsed.hostname)) return false
+    if (/\.(jpe?g|png|webp|gif|avif|svg)$/i.test(parsed.pathname)) return true
+    return (
+      parsed.pathname.startsWith('/api/biz-logo') ||
+      [
+        'images.unsplash.com',
+        'firebasestorage.googleapis.com',
+        'storage.googleapis.com',
+        'lh3.googleusercontent.com',
+        'www.listpak.com',
+        'listpak.com',
+      ].includes(parsed.hostname)
+    )
+  } catch {
+    return false
+  }
 }
 
 /** Return the first candidate title that fits the max length, else a clamped fallback. */

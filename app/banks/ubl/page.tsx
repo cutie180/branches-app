@@ -16,8 +16,9 @@ export const metadata: Metadata = {
     siteName: 'ListPak',
     locale: 'en_PK',
     type: 'website',
+    images: [{ url: '/logo.png', width: 503, height: 271, alt: 'ListPak' }],
   },
-  twitter: { card: 'summary_large_image', title: "UBL Contact Number 111-825-888 | Helpline & Branches | ListPak", description: "UBL contact number 111-825-888 — United Bank Limited 24/7 helpline (021), head office at I.I. Chundrigar Road, Karachi, accounts, cards, UBL Digital app, UBL Omni, UBL Ameen and branch information." },
+  twitter: { card: 'summary_large_image', title: "UBL Contact Number 111-825-888 | Helpline & Branches | ListPak", description: "UBL contact number 111-825-888 — United Bank Limited 24/7 helpline (021), head office at I.I. Chundrigar Road, Karachi, accounts, cards, UBL Digital app, UBL Omni, UBL Ameen and branch information." , images: ['/logo.png'] },
 }
 
 const FAQS = [

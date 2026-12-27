@@ -170,36 +170,6 @@ export default async function CategoryCityLandingPage(props: {
     }
   }
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: 'https://www.listpak.com/'
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Categories',
-        item: 'https://www.listpak.com/categories/'
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: categoryName,
-        item: toCanonicalUrl(`category/${catSlug}`)
-      },
-      {
-        '@type': 'ListItem',
-        position: 4,
-        name: cityName,
-        item: canonicalUrl
-      }
-    ]
-  }
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col font-sans">
@@ -208,7 +178,7 @@ export default async function CategoryCityLandingPage(props: {
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify([collectionSchema, breadcrumbSchema]) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([collectionSchema]) }}
       />
 
       {/* Header Banner */}

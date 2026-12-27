@@ -15,11 +15,13 @@ export const metadata: Metadata = {
     siteName: 'ListPak',
     locale: 'en_PK',
     type: 'website',
+    images: [{ url: '/logo.png', width: 503, height: 271, alt: 'ListPak' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'List Your Business Free on ListPak Pakistan',
     description: "Onboard your company to Pakistan's flagship business platform.",
+    images: ['/logo.png'],
   }
 }
 

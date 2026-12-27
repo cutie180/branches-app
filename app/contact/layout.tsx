@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     description: 'Contact ListPak for business listing support, reporting concerns, directory questions and partnership enquiries — we reply to genuine queries promptly.',
     url: 'https://www.listpak.com/contact/',
     type: 'website',
+    images: [{ url: '/logo.png', width: 503, height: 271, alt: 'ListPak' }],
   },
 }
 

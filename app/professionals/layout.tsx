@@ -13,12 +13,14 @@ export const metadata: Metadata = {
     siteName: 'ListPak',
     locale: 'en_PK',
     type: 'website',
+    images: [{ url: '/logo.png', width: 503, height: 271, alt: 'ListPak' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Professionals in Pakistan – Hire Verified Experts | ListPak',
     description:
       'Find verified professionals in Pakistan — developers, marketers, consultants & founders. Browse profiles by city and expertise, or create your free profile.',
+    images: ['/logo.png'],
   },
 }
 

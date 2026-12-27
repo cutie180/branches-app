@@ -16,6 +16,21 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://www.listpak.com/html-sitemap/',
   },
+  openGraph: {
+    title: 'HTML Sitemap | ListPak Business Directory Structure',
+    description: 'Complete directory index of all verified business listings, industry categories, major cities, job portals, blogs, and legal pages on ListPak.',
+    url: 'https://www.listpak.com/html-sitemap/',
+    siteName: 'ListPak',
+    locale: 'en_PK',
+    type: 'website',
+    images: [{ url: '/logo.png', width: 503, height: 271, alt: 'ListPak' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'HTML Sitemap | ListPak Business Directory Structure',
+    description: 'Complete directory index of all verified business listings, industry categories, major cities, job portals, blogs, and legal pages on ListPak.',
+    images: ['/logo.png'],
+  },
 }
 
 export default async function HTMLSitemapPage() {

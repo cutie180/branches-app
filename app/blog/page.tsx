@@ -11,6 +11,21 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://www.listpak.com/blog/',
   },
+  openGraph: {
+    title: 'ListPak Blog – Business Tips, SEO Guides & Pakistan News',
+    description: 'Read the ListPak blog for free business listing tips, local SEO guides, job posting strategies and Pakistan business news for Karachi, Lahore and Islamabad.',
+    url: 'https://www.listpak.com/blog/',
+    siteName: 'ListPak',
+    locale: 'en_PK',
+    type: 'website',
+    images: [{ url: '/logo.png', width: 503, height: 271, alt: 'ListPak' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'ListPak Blog – Business Tips, SEO Guides & Pakistan News',
+    description: 'Read the ListPak blog for free business listing tips, local SEO guides, job posting strategies and Pakistan business news for Karachi, Lahore and Islamabad.',
+    images: ['/logo.png'],
+  },
 }
 
 const FEATURED_POSTS = [

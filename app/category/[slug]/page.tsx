@@ -116,30 +116,6 @@ export default async function CategoryDetailPage(props: { params: Promise<{ slug
     }
   }
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: 'https://www.listpak.com/'
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Categories',
-        item: 'https://www.listpak.com/categories/'
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: cat.name,
-        item: canonicalUrl
-      }
-    ]
-  }
 
   const faqSchema =
     categorySeo?.faqs && categorySeo.faqs.length > 0
@@ -157,7 +133,7 @@ export default async function CategoryDetailPage(props: { params: Promise<{ slug
         }
       : null
 
-  const schemasToInject: any[] = [collectionSchema, breadcrumbSchema]
+  const schemasToInject: any[] = [collectionSchema]
   if (faqSchema) {
     schemasToInject.push(faqSchema)
   }

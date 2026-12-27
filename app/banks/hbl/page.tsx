@@ -16,8 +16,9 @@ export const metadata: Metadata = {
     siteName: 'ListPak',
     locale: 'en_PK',
     type: 'website',
+    images: [{ url: '/logo.png', width: 503, height: 271, alt: 'ListPak' }],
   },
-  twitter: { card: 'summary_large_image', title: "HBL Contact Number 111-111-425 | Helpline & Branches | ListPak", description: "HBL (Habib Bank Limited) contact number 111-111-425 — 24 hours Phone Banking helpline, head office at Habib Bank Plaza, I.I. Chundrigar Road, Karachi, accounts, cards, HBL Mobile, Konnect and branch information." },
+  twitter: { card: 'summary_large_image', title: "HBL Contact Number 111-111-425 | Helpline & Branches | ListPak", description: "HBL (Habib Bank Limited) contact number 111-111-425 — 24 hours Phone Banking helpline, head office at Habib Bank Plaza, I.I. Chundrigar Road, Karachi, accounts, cards, HBL Mobile, Konnect and branch information." , images: ['/logo.png'] },
 }
 
 const FAQS = [
