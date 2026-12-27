@@ -202,7 +202,7 @@ export function normalizeBusinessDoc(docId: string, data: any): BusinessItem {
       }
       return 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=200&q=80'
     })(),
-    description: data.description || data.aboutText || 'Verified business listing on ListPak.',
+    description: data.description || data.aboutText || data.shortIntro || 'Verified business listing on ListPak.',
     seoTitle: data.seoTitle,
     seoDescription: data.seoDescription,
     metaTitle: data.metaTitle,
@@ -415,7 +415,7 @@ async function savePersistedSnapshot(items: BusinessItem[]): Promise<void> {
     await cacheStore.put(
       BUSINESSES_SNAPSHOT_URL,
       new Response(JSON.stringify(snapshot), {
-        headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=86400' },
+        headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=2592000' },
       })
     )
   } catch (_) {}
@@ -435,16 +435,24 @@ function mergeBusinesses(primary: BusinessItem[], extra: BusinessItem[]): Busine
 // after the daily quota reset. Public reads now use a Firestore REST
 // runQuery for APPROVED docs only, projecting light fields (no screenshots,
 // no data-URI images): ~104 docs / ~0.6MB. Logos/covers go via /api/biz-logo.
+// Bulk list read stays light (~200KB): heavy text fields (description,
+// faqs, services, locations...) tripled the payload to ~584KB and the
+// Workers free-tier CPU budget killed the refresh, dropping the site to
+// the seed set once the 1-day snapshot expired (2026-12-27 Hoist 404).
+// Detail pages fetch their single doc with DETAIL_BUSINESS_FIELDS.
 const PUBLIC_BUSINESS_FIELDS = [
   'businessName', 'name', 'slug', 'status', 'category', 'categoryId', 'city',
-  'cities', 'province', 'rating', 'reviewCount', 'verified', 'isClaimed',
-  'isFeatured', 'submittedAt', 'createdAt', 'approvedAt', 'ownerName',
-  'fullName', 'phone', 'whatsapp', 'email', 'website', 'websiteUrl',
-  'address', 'locations', 'description', 'aboutText', 'seoTitle',
-  'seoDescription', 'metaTitle', 'metaDescription', 'canonical',
-  'introduction', 'shortIntro', 'secondaryCategories', 'schemaType',
-  'services', 'operatingHours', 'features', 'faqs', 'isApproved',
-  'paymentStatus', 'tier', 'userId', 'id',
+  'cities', 'province', 'rating', 'reviewCount', 'verified', 'isFeatured',
+  'createdAt', 'approvedAt', 'phone', 'whatsapp', 'email', 'website',
+  'websiteUrl', 'address', 'shortIntro', 'secondaryCategories',
+  'isApproved', 'paymentStatus', 'tier', 'id',
+]
+const DETAIL_BUSINESS_FIELDS = [
+  ...PUBLIC_BUSINESS_FIELDS,
+  'isClaimed', 'submittedAt', 'ownerName', 'fullName', 'locations',
+  'description', 'aboutText', 'seoTitle', 'seoDescription', 'metaTitle',
+  'metaDescription', 'canonical', 'introduction', 'schemaType', 'services',
+  'operatingHours', 'features', 'faqs', 'userId',
 ]
 
 function decodeFirestoreValue(v: any): any {
@@ -464,7 +472,7 @@ function decodeFirestoreValue(v: any): any {
   return undefined
 }
 
-async function fetchApprovedBusinessesLight(): Promise<BusinessItem[]> {
+async function fetchBusinessesLight(field: string, value: string, fields: string[]): Promise<BusinessItem[]> {
   const projectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || 'branches-app-ff0a2'
   const apiKey = process.env.NEXT_PUBLIC_FIREBASE_API_KEY || ''
   const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents:runQuery?key=${apiKey}`
@@ -476,12 +484,12 @@ async function fetchApprovedBusinessesLight(): Promise<BusinessItem[]> {
         from: [{ collectionId: 'businesses' }],
         where: {
           fieldFilter: {
-            field: { fieldPath: 'status' },
+            field: { fieldPath: field },
             op: 'EQUAL',
-            value: { stringValue: 'approved' },
+            value: { stringValue: value },
           },
         },
-        select: { fields: PUBLIC_BUSINESS_FIELDS.map((f) => ({ fieldPath: f })) },
+        select: { fields: fields.map((f) => ({ fieldPath: f })) },
       },
     }),
   })
@@ -517,7 +525,7 @@ async function refreshBusinessesFromFirestore(localItems: BusinessItem[], includ
       firestoreItems.push(normalizeBusinessDoc(docSnap.id, docSnap.data()))
     })
   } else {
-    firestoreItems = await fetchApprovedBusinessesLight()
+    firestoreItems = await fetchBusinessesLight('status', 'approved', PUBLIC_BUSINESS_FIELDS)
     if (firestoreItems.length === 0) return
   }
 
@@ -552,6 +560,11 @@ export async function getAllBusinesses(includePending: boolean = false): Promise
       memoryBusinessesCache = mergeBusinesses(persisted.items, memoryBusinessesCache)
       businessesFromFirestore = true
       businessesFetchedAt = persisted.at
+      // Extend the snapshot's life whenever we serve it, so it can never
+      // expire while the site gets traffic (1-day TTL caused 2026-12-27).
+      if (now - persisted.at > 60 * 60 * 1000) {
+        savePersistedSnapshot(memoryBusinessesCache).catch(() => {})
+      }
     }
   }
 
@@ -571,6 +584,10 @@ export async function getAllBusinesses(includePending: boolean = false): Promise
           businessesErrorAt = Date.now()
           if (localItems.length > 0) {
             memoryBusinessesCache = mergeBusinesses(localItems, memoryBusinessesCache)
+          }
+          // Quota/CPU failure: keep the last full snapshot alive.
+          if (businessesFromFirestore) {
+            savePersistedSnapshot(memoryBusinessesCache).catch(() => {})
           }
         })
         .finally(() => {
@@ -872,6 +889,22 @@ export const getBusinessBySlug = cache(async function getBusinessBySlug(slug: st
   const normalized = raw.toLowerCase().replace(/\/+$/, '')
   if (!normalized) return null
   if (REMOVED_BUSINESS_SLUGS.has(normalized)) return null
+
+  // 1a. Light REST lookup by slug (single doc, detail fields) — cheap
+  // enough for Workers free tier, unlike the SDK full-doc query below.
+  try {
+    const found = await fetchBusinessesLight('slug', normalized, DETAIL_BUSINESS_FIELDS)
+    const item = found.find(b => b.slug.toLowerCase() === normalized)
+    if (item && item.status === 'approved') {
+      memoryBusinessesCache = [
+        item,
+        ...memoryBusinessesCache.filter(b => b.slug.toLowerCase() !== normalized && b.id !== item.id)
+      ]
+      return item
+    }
+  } catch (err) {
+    console.warn('Firestore REST slug lookup fallback:', err)
+  }
 
   // 1. Live Firestore check for real-time approved status
   try {
