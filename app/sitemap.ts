@@ -102,7 +102,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/banks/bank-alfalah',
     '/banks/hbl',
     '/banks/mcb-bank',
-    '/banks/ubl'
+    '/banks/ubl',
+    '/banks/allied-bank'
   ].map((route) => ({
     url: canonicalUrl(route),
     changeFrequency: 'weekly' as const,
