@@ -6,9 +6,9 @@ import { Landmark, Phone, ChevronRight } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: "Banks in Pakistan — Contact Numbers & Helplines | ListPak",
-  description: "Contact numbers, helplines, head office addresses and branch information for banks in Pakistan — Bank of Punjab (BOP), Meezan Bank, Bank Alfalah, HBL, MCB Bank and more, verified from official bank websites.",
+  description: "Contact numbers, helplines, head office addresses and branch information for banks in Pakistan — Bank of Punjab (BOP), Meezan Bank, Bank Alfalah, HBL, MCB Bank, UBL and more, verified from official bank websites.",
   alternates: { canonical: 'https://www.listpak.com/banks/' },
-  openGraph: { title: "Banks in Pakistan — Contact Numbers & Helplines | ListPak", description: "Contact numbers, helplines, head office addresses and branch information for banks in Pakistan — Bank of Punjab (BOP), Meezan Bank, Bank Alfalah, HBL, MCB Bank and more, verified from official bank websites.", url: 'https://www.listpak.com/banks/', siteName: 'ListPak', locale: 'en_PK', type: 'website', images: ['/logo.png'] },
+  openGraph: { title: "Banks in Pakistan — Contact Numbers & Helplines | ListPak", description: "Contact numbers, helplines, head office addresses and branch information for banks in Pakistan — Bank of Punjab (BOP), Meezan Bank, Bank Alfalah, HBL, MCB Bank, UBL and more, verified from official bank websites.", url: 'https://www.listpak.com/banks/', siteName: 'ListPak', locale: 'en_PK', type: 'website', images: ['/logo.png'] },
   twitter: { card: 'summary_large_image', title: "Banks in Pakistan — Contact Numbers & Helplines | ListPak", description: "Contact numbers, helplines, head office addresses and branch information for banks in Pakistan, verified from official bank websites.", images: ['/logo.png'] },
 }
 
@@ -18,6 +18,7 @@ const BANKS = [
   { slug: 'bank-alfalah', name: 'Bank Alfalah', helpline: '111-225-111', city: 'Karachi' },
   { slug: 'hbl', name: 'HBL (Habib Bank Limited)', helpline: '111-111-425', city: 'Karachi' },
   { slug: 'mcb-bank', name: 'MCB Bank', helpline: '111-000-622', city: 'Lahore' },
+  { slug: 'ubl', name: 'UBL (United Bank Limited)', helpline: '111-825-888', city: 'Karachi' },
 ]
 
 export default function BanksIndexPage() {
