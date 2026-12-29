@@ -21,7 +21,7 @@ function ProfessionalVerificationContent() {
   const [loading, setLoading] = useState(true)
 
   // Payment Form State
-  const [paymentMethod, setPaymentMethod] = useState<'EasyPaisa'>('EasyPaisa')
+  const [paymentMethod, setPaymentMethod] = useState<'EasyPaisa' | 'JazzCash'>('EasyPaisa')
   const [transactionRef, setTransactionRef] = useState('')
   const [screenshotBase64, setScreenshotBase64] = useState<string | null>(null)
   const [screenshotFileName, setScreenshotFileName] = useState<string>('')
@@ -457,6 +457,75 @@ function ProfessionalVerificationContent() {
                   <span className="text-[11px] text-slate-500 block font-medium">Channel: EasyPaisa App / Retailer / Mobile Banking</span>
                 </div>
 
+                {/* Method 2: JazzCash */}
+                <div
+                  onClick={() => setPaymentMethod('JazzCash')}
+                  className={`p-5 rounded-2xl border-2 text-left transition-all cursor-pointer space-y-3 ${
+                    paymentMethod === 'JazzCash'
+                      ? 'border-red-600 bg-red-50/70 ring-2 ring-red-500/20 shadow-xs'
+                      : 'border-slate-200 bg-slate-50 hover:bg-slate-100'
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2 font-bold text-xs text-slate-900">
+                      <div className="w-7 h-7 rounded-xl bg-red-100 text-red-700 flex items-center justify-center font-bold">
+                        <Smartphone className="w-4 h-4" />
+                      </div>
+                      <span>JazzCash Mobile Account</span>
+                    </div>
+                    {paymentMethod === 'JazzCash' ? (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-red-700 bg-red-100/80 px-2 py-0.5 rounded-full">
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        <span>Selected</span>
+                      </span>
+                    ) : (
+                      <span className="w-4 h-4 rounded-full border-2 border-slate-300"></span>
+                    )}
+                  </div>
+
+                  <div className="p-3.5 bg-white rounded-xl border border-slate-200/90 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">
+                        JazzCash Account Number
+                      </span>
+                      <span className="text-[11px] font-bold text-slate-900">Rs. 99</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-sm sm:text-base font-extrabold text-slate-900 select-all tracking-wider">
+                        03105694507
+                      </span>
+                      <button
+                        type="button"
+                        onClick={(e) => handleCopyAccount(e, '03105694507', 'jazzcash')}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer active:scale-95 ${
+                          copiedField === 'jazzcash'
+                            ? 'bg-red-600 text-white'
+                            : 'bg-red-100 hover:bg-red-200 text-red-900 border border-red-300/80'
+                        }`}
+                        title="Copy JazzCash Account Number"
+                      >
+                        {copiedField === 'jazzcash' ? (
+                          <>
+                            <Check className="w-3.5 h-3.5 text-white" />
+                            <span>Copied!</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-3.5 h-3.5 text-red-700" />
+                            <span>Copy Account Number</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                    <div className="flex justify-between items-center text-[11px] text-slate-600 pt-1 border-t border-slate-100">
+                      <span>Account Title:</span>
+                      <span className="font-bold text-slate-900">Mutahira Nisa</span>
+                    </div>
+                  </div>
+
+                  <span className="text-[11px] text-slate-500 block font-medium">Channel: JazzCash App / Retailer / Mobile Banking</span>
+                </div>
+
               </div>
 
               {/* SELECTED ACCOUNT HIGHLIGHT BOX */}
@@ -464,7 +533,7 @@ function ProfessionalVerificationContent() {
                 <div className="flex justify-between items-center border-b border-slate-200/60 pb-2">
                   <span className="font-bold text-slate-600">Selected Payment Method:</span>
                   <span className="font-extrabold text-slate-900">
-                    {'EasyPaisa Mobile Account'}
+                    {paymentMethod + ' Mobile Account'}
                   </span>
                 </div>
                 <div className="flex justify-between items-center border-b border-slate-200/60 pb-2">

@@ -29,6 +29,11 @@ const PAYMENT_ACCOUNTS = {
     name: 'Easypaisa',
     accountNumber: '03105694507',
     accountTitle: 'Mutahira Nisa'
+  },
+  jazzcash: {
+    name: 'JazzCash',
+    accountNumber: '03105694507',
+    accountTitle: 'Mutahira Nisa'
   }
 }
 
@@ -84,7 +89,7 @@ function DashboardContent() {
   // Payment Proof Modal State
   const [activePaymentBiz, setActivePaymentBiz] = useState<BusinessItem | null>(null)
   const [selectedTier, setSelectedTier] = useState<ListingTier>('basic')
-  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<'easypaisa'>('easypaisa')
+  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<'easypaisa' | 'jazzcash'>('easypaisa')
   const [paymentRefNumber, setPaymentRefNumber] = useState('')
   const [paymentScreenshotBase64, setPaymentScreenshotBase64] = useState<string | null>(null)
   const [isUploadingPayment, setIsUploadingPayment] = useState(false)
@@ -1076,6 +1081,31 @@ function DashboardContent() {
                     <button
                       type="button"
                       onClick={(e) => { e.stopPropagation(); handleCopy('03105694507', 'dash-ep'); }}
+                      className="font-mono font-bold hover:text-blue-600 flex items-center gap-1"
+                    >
+                      <span>03105694507</span>
+                      <Copy className="w-3 h-3 text-slate-400" />
+                    </button>
+                    <p className="text-slate-500 text-[10px]">Mutahira Nisa</p>
+                  </div>
+                </div>
+
+                <div 
+                  onClick={() => setSelectedPaymentMethod('jazzcash')}
+                  className={`p-3.5 rounded-2xl border-2 cursor-pointer transition ${
+                    selectedPaymentMethod === 'jazzcash'
+                      ? 'border-red-600 bg-red-50/50 shadow-xs'
+                      : 'border-slate-200 bg-slate-50'
+                  }`}
+                >
+                  <div className="flex justify-between font-extrabold text-xs text-red-800 mb-1">
+                    <span>JazzCash</span>
+                    <span>{formatPKR(tierPrice(selectedTier))}</span>
+                  </div>
+                  <div className="text-[11px] text-slate-700 space-y-0.5">
+                    <button
+                      type="button"
+                      onClick={(e) => { e.stopPropagation(); handleCopy('03105694507', 'dash-jc'); }}
                       className="font-mono font-bold hover:text-blue-600 flex items-center gap-1"
                     >
                       <span>03105694507</span>

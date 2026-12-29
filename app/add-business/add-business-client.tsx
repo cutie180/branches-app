@@ -32,6 +32,11 @@ const PAYMENT_ACCOUNTS = {
     name: 'Easypaisa',
     accountNumber: '03105694507',
     accountTitle: 'Mutahira Nisa'
+  },
+  jazzcash: {
+    name: 'JazzCash',
+    accountNumber: '03105694507',
+    accountTitle: 'Mutahira Nisa'
   }
 }
 
@@ -57,7 +62,7 @@ const FAQS = [
   },
   {
     q: 'How do the paid fast-track plans work?',
-    a: 'After you submit your business, the payment screen lets you pick a plan. Paid plans move your listing ahead of the free queue — transfer the plan amount via Easypaisa and upload the payment screenshot directly in this portal. The account details and plan prices are shown on the payment screen.'
+    a: 'After you submit your business, the payment screen lets you pick a plan. Paid plans move your listing ahead of the free queue — transfer the plan amount via Easypaisa or JazzCash and upload the payment screenshot directly in this portal. The account details and plan prices are shown on the payment screen.'
   },
   {
     q: 'How long does it take for my business to be approved?',
@@ -126,7 +131,7 @@ export default function AddBusinessClient() {
   const openPaymentScreen = (biz: BusinessItem) => { setActivePaymentBiz(biz); setActiveView('form'); if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' }) }
   const [selectedTier, setSelectedTier] = useState<ListingTier>('basic')
   const [submittedPlan, setSubmittedPlan] = useState<ListingTier>('basic')
-  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<'easypaisa'>('easypaisa')
+  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<'easypaisa' | 'jazzcash'>('easypaisa')
   const [paymentRefNumber, setPaymentRefNumber] = useState('')
   const [paymentScreenshotBase64, setPaymentScreenshotBase64] = useState<string | null>(null)
   const [isUploadingPayment, setIsUploadingPayment] = useState(false)
@@ -1658,6 +1663,41 @@ export default function AddBusinessClient() {
                               <button
                                 type="button"
                                 onClick={(e) => { e.stopPropagation(); handleCopy('03105694507', 'ep-acc'); }}
+                                className="font-mono font-extrabold text-slate-900 hover:text-blue-600 flex items-center gap-1"
+                              >
+                                <span>03105694507</span>
+                                <Copy className="w-3 h-3 text-slate-400" />
+                              </button>
+                            </div>
+                            <div className="flex justify-between text-slate-600 text-[11px]">
+                              <span>Account Title:</span>
+                              <span className="font-bold text-slate-800">Mutahira Nisa</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* JazzCash Option */}
+                        <div 
+                          onClick={() => setSelectedPaymentMethod('jazzcash')}
+                          className={`p-4 rounded-2xl border-2 cursor-pointer transition-all ${
+                            selectedPaymentMethod === 'jazzcash'
+                              ? 'border-red-600 bg-red-50/40 shadow-sm'
+                              : 'border-slate-200 hover:border-slate-300 bg-slate-50/50'
+                          }`}
+                        >
+                          <div className="flex justify-between items-center mb-2">
+                            <span className="text-xs font-extrabold text-red-800 flex items-center gap-1.5">
+                              <Zap className="w-4 h-4 text-red-600" />
+                              JazzCash
+                            </span>
+                            <span className="text-xs font-bold text-slate-900">{formatPKR(tierPrice(selectedTier))}</span>
+                          </div>
+                          <div className="space-y-1 text-xs">
+                            <div className="flex justify-between items-center text-slate-700">
+                              <span>Account Number:</span>
+                              <button
+                                type="button"
+                                onClick={(e) => { e.stopPropagation(); handleCopy('03105694507', 'jc-acc'); }}
                                 className="font-mono font-extrabold text-slate-900 hover:text-blue-600 flex items-center gap-1"
                               >
                                 <span>03105694507</span>
