@@ -166,27 +166,32 @@ export function getCitySeoOverride(citySlug: string): CitySeoOverride | undefine
 }
 
 export const HOMEPAGE_SEO = {
-  title: 'Pakistan Business Directory – Find Businesses Free | ListPak',
+  title: 'Business Directory Pakistan — List Your Business Online | ListPak',
   description:
-    "ListPak is Pakistan's free business directory. Find verified businesses by city & category — or add your business listing free and get found on Google.",
+    'ListPak is an online business directory in Pakistan. Find local businesses, companies, jobs and professionals by city and category, or add your business online so customers can contact you directly.',
   faqs: [
     {
       question: 'What is ListPak?',
       answer:
-        'ListPak is a free business directory for Pakistan. It helps people find verified local businesses by city and category, and lets businesses create a free listing that appears on Google.',
+        'ListPak is an online business directory for Pakistan. It helps people find local businesses, companies, jobs and professionals by city and category, and gives business owners a public profile page with their contact details, services and location.',
+    },
+    {
+      question: 'How do I list my business online in Pakistan on ListPak?',
+      answer:
+        'Create an account, choose Add Business, and enter your business name, category, city, contact number, address and services. Your submission is reviewed before it is published, and the listing plan options are shown clearly before any payment.',
     },
     {
       question: 'Is it free to add my business on ListPak?',
       answer:
-        'Yes. Creating a business listing on ListPak is completely free — add your business name, category, city, contact number and address, and your listing goes live as a Google-indexed profile.',
+        'Searching and browsing ListPak is free. Business listing plans are paid at the moment and the price and approval time for each plan are shown on the payment screen before you pay, so there are no surprise charges.',
     },
     {
-      question: 'How do I find businesses near me on ListPak?',
+      question: 'How do I find local businesses near me in Pakistan?',
       answer:
-        "Browse ListPak's city pages — including Lahore, Karachi, Islamabad, Gujranwala, Faisalabad, Multan and Sialkot — or search by category such as restaurants, technology, healthcare or real estate.",
+        "Browse ListPak's city pages — including Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Multan and Gujranwala — or search by category such as restaurants, technology, healthcare, retail or real estate, then contact the business directly from its profile.",
     },
     {
-      question: 'Which cities does ListPak cover?',
+      question: 'Which cities does this business directory in Pakistan cover?',
       answer:
         'ListPak covers businesses across Pakistan, including Lahore, Karachi, Islamabad, Rawalpindi, Gujranwala, Faisalabad, Multan, Sialkot, Peshawar, Quetta and many more cities.',
     },

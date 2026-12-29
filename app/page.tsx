@@ -147,11 +147,11 @@ export default async function HomePage() {
               </span>
 
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                Discover Businesses, Jobs & Professionals in <span className="text-blue-700">Pakistan</span>
+                Business Directory <span className="text-blue-700">Pakistan</span> — Find Local Businesses, Jobs & Professionals
               </h1>
 
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
-                Discover businesses, companies, jobs, professionals, and local services across Pakistan by category and city.
+                Search this online business directory in Pakistan by city and category to find local businesses and services near you — or list your business online so customers can call or WhatsApp you directly.
               </p>
             </div>
 
@@ -243,7 +243,7 @@ export default async function HomePage() {
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-blue-600">Explore Industry Portals</span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                Search Businesses by Category
+                Find Local Businesses in Pakistan by Category
               </h2>
             </div>
             <Link href="/categories" className="text-xs font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1">
@@ -280,7 +280,7 @@ export default async function HomePage() {
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">Geographic Directory</span>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                  Browse Businesses by City
+                  Business Directory by City in Pakistan
                 </h2>
                 <p className="text-xs text-slate-400 mt-1">Explore businesses and services by city across Pakistan.</p>
               </div>
@@ -503,7 +503,7 @@ export default async function HomePage() {
             <div className="text-center max-w-3xl mx-auto space-y-2">
               <span className="text-xs font-bold uppercase tracking-wider text-blue-600">Enterprise Value</span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                Why Choose ListPak Ecosystem?
+                Business Listing Website in Pakistan — Why List on ListPak
               </h2>
               <p className="text-slate-500 text-xs sm:text-sm">Built to empower Pakistani companies, job seekers, and local customers.</p>
             </div>
@@ -553,7 +553,7 @@ export default async function HomePage() {
               </div>
               <h3 className="font-extrabold text-slate-900 text-lg">Search or Add Business</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Find services in your city or create a free business profile in 3 minutes with zero fees.
+                Find services in your city, or add your business online in Pakistan with a public profile customers can contact directly. Listing plan prices are shown before payment.
               </p>
             </div>
 
@@ -765,7 +765,7 @@ export default async function HomePage() {
                 href="/add-business"
                 className="px-8 py-4 bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm rounded-2xl shadow-xl transition-all flex items-center gap-2"
               >
-                <span>Add Business Free</span>
+                <span>Add Your Business</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
