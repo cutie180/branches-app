@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
 
     const paymentDetails = {
       amount: Number(amount) || 50,
-      paymentMethod: paymentMethod || 'EasyPaisa (Mashreq Pay)',
+      paymentMethod: paymentMethod || 'EasyPaisa',
       transactionRef: transactionRef || 'Pending Ref',
       paymentScreenshot,
       submittedAt: new Date().toISOString(),

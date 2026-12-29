@@ -32,11 +32,6 @@ const PAYMENT_ACCOUNTS = {
     name: 'Easypaisa',
     accountNumber: '03105694507',
     accountTitle: 'Mutahira Nisa'
-  },
-  mashreq: {
-    name: 'Mashreq Bank',
-    accountNumber: '089200179683',
-    accountTitle: 'Muhammad Imran'
   }
 }
 
@@ -62,7 +57,7 @@ const FAQS = [
   },
   {
     q: 'How do the paid fast-track plans work?',
-    a: 'After you submit your business, the payment screen lets you pick a plan. Paid plans move your listing ahead of the free queue — transfer the plan amount via Easypaisa or Mashreq Bank and upload the payment screenshot directly in this portal. The account details and plan prices are shown on the payment screen.'
+    a: 'After you submit your business, the payment screen lets you pick a plan. Paid plans move your listing ahead of the free queue — transfer the plan amount via Easypaisa and upload the payment screenshot directly in this portal. The account details and plan prices are shown on the payment screen.'
   },
   {
     q: 'How long does it take for my business to be approved?',
@@ -131,7 +126,7 @@ export default function AddBusinessClient() {
   const openPaymentScreen = (biz: BusinessItem) => { setActivePaymentBiz(biz); setActiveView('form'); if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' }) }
   const [selectedTier, setSelectedTier] = useState<ListingTier>('basic')
   const [submittedPlan, setSubmittedPlan] = useState<ListingTier>('basic')
-  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<'easypaisa' | 'mashreq'>('easypaisa')
+  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<'easypaisa'>('easypaisa')
   const [paymentRefNumber, setPaymentRefNumber] = useState('')
   const [paymentScreenshotBase64, setPaymentScreenshotBase64] = useState<string | null>(null)
   const [isUploadingPayment, setIsUploadingPayment] = useState(false)
@@ -1640,7 +1635,7 @@ export default function AddBusinessClient() {
                     {/* PAYMENT METHODS SELECTOR */}
                     <div className="space-y-4">
                       <label className="block text-xs font-bold text-slate-700">Select Payment Account:</label>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="grid grid-cols-1 gap-3">
                         {/* Easypaisa Option */}
                         <div 
                           onClick={() => setSelectedPaymentMethod('easypaisa')}
@@ -1676,40 +1671,6 @@ export default function AddBusinessClient() {
                           </div>
                         </div>
 
-                        {/* Mashreq Bank Option */}
-                        <div 
-                          onClick={() => setSelectedPaymentMethod('mashreq')}
-                          className={`p-4 rounded-2xl border-2 cursor-pointer transition-all ${
-                            selectedPaymentMethod === 'mashreq'
-                              ? 'border-blue-600 bg-blue-50/40 shadow-sm'
-                              : 'border-slate-200 hover:border-slate-300 bg-slate-50/50'
-                          }`}
-                        >
-                          <div className="flex justify-between items-center mb-2">
-                            <span className="text-xs font-extrabold text-blue-800 flex items-center gap-1.5">
-                              <Building2 className="w-4 h-4 text-blue-600" />
-                              Mashreq Bank
-                            </span>
-                            <span className="text-xs font-bold text-slate-900">{formatPKR(tierPrice(selectedTier))}</span>
-                          </div>
-                          <div className="space-y-1 text-xs">
-                            <div className="flex justify-between items-center text-slate-700">
-                              <span>Account Number:</span>
-                              <button
-                                type="button"
-                                onClick={(e) => { e.stopPropagation(); handleCopy('089200179683', 'mb-acc'); }}
-                                className="font-mono font-extrabold text-slate-900 hover:text-blue-600 flex items-center gap-1"
-                              >
-                                <span>089200179683</span>
-                                <Copy className="w-3 h-3 text-slate-400" />
-                              </button>
-                            </div>
-                            <div className="flex justify-between text-slate-600 text-[11px]">
-                              <span>Account Title:</span>
-                              <span className="font-bold text-slate-800">Muhammad Imran</span>
-                            </div>
-                          </div>
-                        </div>
                       </div>
                     </div>
 

@@ -2304,7 +2304,7 @@ export default function AdminPage() {
                   </div>
                   <div className="flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span>Verify receiver account (EasyPaisa / Mashreq)</span>
+                    <span>Verify receiver account (EasyPaisa)</span>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />

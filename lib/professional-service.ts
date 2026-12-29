@@ -625,7 +625,7 @@ export async function submitVerificationRequest(
     city: pro?.city || 'Pakistan',
     avatar: pro?.avatar || '',
     amount: paymentDetails.amount || 50,
-    paymentMethod: paymentDetails.paymentMethod || 'EasyPaisa (Mashreq Pay)',
+    paymentMethod: paymentDetails.paymentMethod || 'EasyPaisa',
     paymentReference: paymentDetails.transactionRef || 'N/A',
     paymentScreenshot: paymentDetails.paymentScreenshot || '',
     status: 'PENDING',

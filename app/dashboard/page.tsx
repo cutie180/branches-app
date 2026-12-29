@@ -29,11 +29,6 @@ const PAYMENT_ACCOUNTS = {
     name: 'Easypaisa',
     accountNumber: '03105694507',
     accountTitle: 'Mutahira Nisa'
-  },
-  mashreq: {
-    name: 'Mashreq Bank',
-    accountNumber: '089200179683',
-    accountTitle: 'Muhammad Imran'
   }
 }
 
@@ -89,7 +84,7 @@ function DashboardContent() {
   // Payment Proof Modal State
   const [activePaymentBiz, setActivePaymentBiz] = useState<BusinessItem | null>(null)
   const [selectedTier, setSelectedTier] = useState<ListingTier>('basic')
-  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<'easypaisa' | 'mashreq'>('easypaisa')
+  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<'easypaisa'>('easypaisa')
   const [paymentRefNumber, setPaymentRefNumber] = useState('')
   const [paymentScreenshotBase64, setPaymentScreenshotBase64] = useState<string | null>(null)
   const [isUploadingPayment, setIsUploadingPayment] = useState(false)
@@ -1064,7 +1059,7 @@ function DashboardContent() {
             {/* Payment Method Selector */}
             <div className="space-y-3">
               <label className="block text-xs font-bold text-slate-700">Choose Transfer Account:</label>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3">
                 <div 
                   onClick={() => setSelectedPaymentMethod('easypaisa')}
                   className={`p-3.5 rounded-2xl border-2 cursor-pointer transition ${
@@ -1090,30 +1085,6 @@ function DashboardContent() {
                   </div>
                 </div>
 
-                <div 
-                  onClick={() => setSelectedPaymentMethod('mashreq')}
-                  className={`p-3.5 rounded-2xl border-2 cursor-pointer transition ${
-                    selectedPaymentMethod === 'mashreq'
-                      ? 'border-blue-600 bg-blue-50/50 shadow-xs'
-                      : 'border-slate-200 bg-slate-50'
-                  }`}
-                >
-                  <div className="flex justify-between font-extrabold text-xs text-blue-800 mb-1">
-                    <span>Mashreq Bank</span>
-                    <span>{formatPKR(tierPrice(selectedTier))}</span>
-                  </div>
-                  <div className="text-[11px] text-slate-700 space-y-0.5">
-                    <button
-                      type="button"
-                      onClick={(e) => { e.stopPropagation(); handleCopy('089200179683', 'dash-mb'); }}
-                      className="font-mono font-bold hover:text-blue-600 flex items-center gap-1"
-                    >
-                      <span>089200179683</span>
-                      <Copy className="w-3 h-3 text-slate-400" />
-                    </button>
-                    <p className="text-slate-500 text-[10px]">Muhammad Imran</p>
-                  </div>
-                </div>
               </div>
             </div>
 
