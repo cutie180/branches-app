@@ -354,6 +354,7 @@ let businessesFromFirestore = false
 let businessesCacheHasPending = false
 let businessesErrorAt = 0
 let businessesFetchInFlight: Promise<void> | null = null
+let businessesFetchInFlightPending = false
 let persistedSnapshotLoaded = false
 const BUSINESSES_TTL_PUBLIC_MS = 60 * 60 * 1000
 const BUSINESSES_TTL_ADMIN_MS = 60 * 1000
@@ -517,13 +518,17 @@ async function fetchBusinessesLight(field: string, value: string, fields: string
 async function refreshBusinessesFromFirestore(localItems: BusinessItem[], includePending: boolean): Promise<void> {
   let firestoreItems: BusinessItem[]
   if (includePending) {
-    // Admin only (browser): full docs incl. pending + payment screenshots.
-    const querySnapshot = await getDocs(collection(db, 'businesses'))
-    if (querySnapshot.empty) return
-    firestoreItems = []
-    querySnapshot.forEach((docSnap) => {
-      firestoreItems.push(normalizeBusinessDoc(docSnap.id, docSnap.data()))
-    })
+    // Admin: light REST queries instead of reading the whole collection
+    // with full docs (base64 screenshots/logos ~18MB) — that read failed
+    // on quota/CPU and admin silently fell back to the old snapshot, so
+    // new pending submissions never appeared. Pending docs are few, so
+    // project their payment fields too; approved stay light.
+    const [pendingItems, approvedItems] = await Promise.all([
+      fetchBusinessesLight('status', 'pending', [...DETAIL_BUSINESS_FIELDS, 'paymentScreenshot', 'paymentDetails', 'paymentMethod', 'referenceNumber', 'amount', 'logo', 'coverImage']),
+      fetchBusinessesLight('status', 'approved', PUBLIC_BUSINESS_FIELDS),
+    ])
+    firestoreItems = mergeBusinesses(pendingItems, approvedItems)
+    if (firestoreItems.length === 0) return
   } else {
     firestoreItems = await fetchBusinessesLight('status', 'approved', PUBLIC_BUSINESS_FIELDS)
     if (firestoreItems.length === 0) return
@@ -577,7 +582,13 @@ export async function getAllBusinesses(includePending: boolean = false): Promise
   const inErrorBackoff = businessesErrorAt > 0 && now - businessesErrorAt < errorBackoff
 
   if (!freshEnough && !inErrorBackoff) {
+    // A public (approved-only) fetch in flight must not satisfy an
+    // admin/pending read — wait for it, then fetch pending properly.
+    if (businessesFetchInFlight && includePending && !businessesFetchInFlightPending) {
+      await businessesFetchInFlight.catch(() => {})
+    }
     if (!businessesFetchInFlight) {
+      businessesFetchInFlightPending = includePending
       businessesFetchInFlight = refreshBusinessesFromFirestore(localItems, includePending)
         .catch((err) => {
           console.warn('Firestore getAllBusinesses fallback to last full snapshot:', err)
@@ -592,6 +603,7 @@ export async function getAllBusinesses(includePending: boolean = false): Promise
         })
         .finally(() => {
           businessesFetchInFlight = null
+          businessesFetchInFlightPending = false
         })
     }
     await businessesFetchInFlight
@@ -1050,7 +1062,12 @@ export async function saveBusinessToDatabase(businessData: Partial<BusinessItem>
       newBiz.id = addedDoc.id
       saveStoredCustomBusiness(newBiz)
     } catch (innerErr) {
-      console.warn('Firestore addDoc fallback error:', innerErr)
+      console.error('Firestore save failed:', innerErr)
+      // Never fake success: if Firestore rejected the write (quota,
+      // rules, oversized doc) the listing exists only in this browser's
+      // localStorage and admin will never see it. Throw so the user
+      // is told to retry instead of waiting on a phantom submission.
+      throw new Error('Listing could not be saved to the server (database quota or connection issue). Please try again in a little while — your details are still in the form.')
     }
   }
 

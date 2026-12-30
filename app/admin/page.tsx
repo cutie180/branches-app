@@ -34,7 +34,7 @@ export default function AdminPage() {
   const [loginError, setLoginError] = useState('')
   const [adminUid, setAdminUid] = useState('admin-master')
 
-  const [activeTab, setActiveTab] = useState<'overview' | 'pending' | 'businesses' | 'professionals' | 'verifications' | 'companies' | 'jobs' | 'applications' | 'messages'>('overview')
+  const [activeTab, setActiveTab] = useState<'overview' | 'pending' | 'approved' | 'businesses' | 'professionals' | 'verifications' | 'companies' | 'jobs' | 'applications' | 'messages'>('overview')
 
   const [allBusinesses, setAllBusinesses] = useState<BusinessItem[]>([])
   const [allProfessionals, setAllProfessionals] = useState<ProfessionalItem[]>([])
@@ -498,7 +498,7 @@ export default function AdminPage() {
     .filter(b => {
       const s = (b.status || '').toLowerCase().trim()
       const ps = (b.paymentStatus || '').toUpperCase().trim()
-      return s === 'pending' || s === 'pending_approval' || (ps === 'PENDING' && s !== 'rejected')
+      return s === 'pending' || s === 'pending_approval'
     })
     .sort((a, b) => {
       // 1. Listings with payment screenshot proof attached first
@@ -669,6 +669,16 @@ export default function AdminPage() {
             >
               <AlertTriangle className="w-4 h-4 text-amber-300" />
               <span>Pending Businesses ({stats.pendingBiz})</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('approved')}
+              className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 relative cursor-pointer shrink-0 ${
+                activeTab === 'approved' ? 'bg-emerald-600 text-white shadow-md' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
+              }`}
+            >
+              <CheckCircle2 className="w-4 h-4 text-emerald-300" />
+              <span>Approved Businesses ({stats.approvedBiz})</span>
             </button>
 
             <button
@@ -1098,6 +1108,34 @@ export default function AdminPage() {
                       </div>
                     )
                   })}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* TAB: APPROVED BUSINESSES ONLY */}
+          {activeTab === 'approved' && (
+            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6 animate-in fade-in-50">
+              <div className="border-b border-slate-100 pb-4">
+                <h2 className="text-xl font-extrabold text-slate-900">Approved Businesses</h2>
+                <p className="text-xs text-slate-500">{approvedListings.length} approved listings live on ListPak</p>
+              </div>
+              {approvedListings.length === 0 ? (
+                <p className="text-sm text-slate-500 py-8 text-center">No approved businesses yet.</p>
+              ) : (
+                <div className="space-y-3">
+                  {approvedListings.map((biz) => (
+                    <div key={biz.id} className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl border border-slate-200 bg-slate-50/60">
+                      <div className="min-w-0">
+                        <p className="text-sm font-extrabold text-slate-900 truncate">{biz.name}</p>
+                        <p className="text-[11px] text-slate-500">{biz.category} • {biz.city} • {biz.phone || 'Phone not set'}</p>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">APPROVED</span>
+                        <a href={`/business/${biz.slug}/`} target="_blank" rel="noreferrer" className="text-[11px] font-bold text-blue-700 hover:underline">View live</a>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               )}
             </div>
