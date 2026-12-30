@@ -28,13 +28,46 @@ const PAYMENT_ACCOUNTS = {
   easypaisa: {
     name: 'Easypaisa',
     accountNumber: '03105694507',
-    accountTitle: 'Mutahira Nisa'
+    accountTitle: 'Mutahira Nisa',
+    iban: ''
   },
   jazzcash: {
     name: 'JazzCash',
     accountNumber: '03105694507',
-    accountTitle: 'Mutahira Nisa'
+    accountTitle: 'Mutahira Nisa',
+    iban: ''
+  },
+  raqami: {
+    name: 'Raqami Islamic Digital Bank',
+    accountNumber: '028998202485',
+    accountTitle: 'Muhammad Imran',
+    iban: 'PK97RQMI0000028998202485'
   }
+}
+
+// IMPORTANT NOTE popup: shows once on the payment account screen for
+// 8 seconds, dismissible with the cross, never blocks the flow.
+function PaymentImportantNote() {
+  const [show, setShow] = useState(true)
+  useEffect(() => {
+    const t = setTimeout(() => setShow(false), 8000)
+    return () => clearTimeout(t)
+  }, [])
+  if (!show) return null
+  return (
+    <div role="alert" className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[9999] w-[calc(100%-2rem)] max-w-md rounded-2xl border-[3px] border-amber-500 bg-amber-50 shadow-2xl p-4 pr-11">
+      <button type="button" aria-label="Close important note" onClick={() => setShow(false)} className="absolute top-2.5 right-2.5 p-1 rounded-full text-amber-800 hover:bg-amber-200 cursor-pointer">
+        <X className="w-5 h-5" />
+      </button>
+      <p className="text-xs font-extrabold text-amber-900 uppercase tracking-wide mb-1.5">⚠️ Important Note / Ahem Note</p>
+      <p className="text-xs leading-relaxed text-amber-900">
+        Easypaisa and JazzCash services may be temporarily down. If you face any issue while sending the payment, please choose the bank option and transfer the amount to <strong>Raqami Islamic Digital Bank</strong> from any mobile banking app.
+      </p>
+      <p className="text-xs leading-relaxed text-amber-900 mt-1.5">
+        Easypaisa aur JazzCash ki services temporarily down ho sakti hain. Agar payment bhejte waqt koi issue aaye to bank wala option choose karein aur kisi bhi mobile banking app se <strong>Raqami Islamic Digital Bank</strong> mein paisay transfer kar dein.
+      </p>
+    </div>
+  )
 }
 
 import { useSearchParams } from 'next/navigation'
@@ -89,7 +122,7 @@ function DashboardContent() {
   // Payment Proof Modal State
   const [activePaymentBiz, setActivePaymentBiz] = useState<BusinessItem | null>(null)
   const [selectedTier, setSelectedTier] = useState<ListingTier>('basic')
-  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<'easypaisa' | 'jazzcash'>('easypaisa')
+  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<'easypaisa' | 'jazzcash' | 'raqami'>('easypaisa')
   const [paymentRefNumber, setPaymentRefNumber] = useState('')
   const [paymentScreenshotBase64, setPaymentScreenshotBase64] = useState<string | null>(null)
   const [isUploadingPayment, setIsUploadingPayment] = useState(false)
@@ -1061,6 +1094,7 @@ function DashboardContent() {
 
             {selectedTier !== 'free' ? (
               <>
+            <PaymentImportantNote />
             {/* Payment Method Selector */}
             <div className="space-y-3">
               <label className="block text-xs font-bold text-slate-700">Choose Transfer Account:</label>
@@ -1112,6 +1146,29 @@ function DashboardContent() {
                       <Copy className="w-3 h-3 text-slate-400" />
                     </button>
                     <p className="text-slate-500 text-[10px]">Mutahira Nisa</p>
+                  </div>
+                </div>
+
+                <div
+                  onClick={() => setSelectedPaymentMethod('raqami')}
+                  className={`p-3.5 rounded-2xl border-2 cursor-pointer transition ${
+                    selectedPaymentMethod === 'raqami'
+                      ? 'border-[3px] border-blue-700 bg-blue-50 ring-4 ring-blue-500/40 shadow-lg'
+                      : 'border-slate-200 bg-slate-50'
+                  }`}
+                >
+                  <div className="flex justify-between font-extrabold text-xs text-blue-900 mb-1">
+                    <span className="flex items-center gap-1.5">Raqami Islamic Digital Bank {selectedPaymentMethod === 'raqami' && (<span className="px-2 py-0.5 rounded-full bg-blue-700 text-white text-[10px] font-extrabold tracking-wide">SELECTED</span>)}</span>
+                    <span>{formatPKR(tierPrice(selectedTier))}</span>
+                  </div>
+                  <div className="text-[11px] text-slate-700 space-y-0.5">
+                    <button type="button" onClick={(e) => { e.stopPropagation(); handleCopy('028998202485', 'dash-rq'); }} className="font-mono font-bold hover:text-blue-600 flex items-center gap-1">
+                      <span>028998202485</span><Copy className="w-3 h-3 text-slate-400" />
+                    </button>
+                    <button type="button" onClick={(e) => { e.stopPropagation(); handleCopy('PK97RQMI0000028998202485', 'dash-rq-iban'); }} className="font-mono font-bold hover:text-blue-600 flex items-center gap-1 text-[10px]">
+                      <span>IBAN: PK97RQMI0000028998202485</span><Copy className="w-3 h-3 text-slate-400" />
+                    </button>
+                    <p className="text-slate-500 text-[10px]">Muhammad Imran</p>
                   </div>
                 </div>
 

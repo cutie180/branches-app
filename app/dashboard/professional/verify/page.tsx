@@ -14,6 +14,32 @@ import { toast } from 'sonner'
 import { ProfessionalItem } from '@/lib/data'
 import { getAllProfessionals, getProfessionalForDashboard } from '@/lib/professional-service'
 
+
+// IMPORTANT NOTE popup: shows once on the payment account screen for
+// 8 seconds, dismissible with the cross, never blocks the flow.
+function PaymentImportantNote() {
+  const [show, setShow] = useState(true)
+  useEffect(() => {
+    const t = setTimeout(() => setShow(false), 8000)
+    return () => clearTimeout(t)
+  }, [])
+  if (!show) return null
+  return (
+    <div role="alert" className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[9999] w-[calc(100%-2rem)] max-w-md rounded-2xl border-[3px] border-amber-500 bg-amber-50 shadow-2xl p-4 pr-11">
+      <button type="button" aria-label="Close important note" onClick={() => setShow(false)} className="absolute top-2.5 right-2.5 p-1 rounded-full text-amber-800 hover:bg-amber-200 cursor-pointer">
+        <X className="w-5 h-5" />
+      </button>
+      <p className="text-xs font-extrabold text-amber-900 uppercase tracking-wide mb-1.5">⚠️ Important Note / Ahem Note</p>
+      <p className="text-xs leading-relaxed text-amber-900">
+        Easypaisa and JazzCash services may be temporarily down. If you face any issue while sending the payment, please choose the bank option and transfer the amount to <strong>Raqami Islamic Digital Bank</strong> from any mobile banking app.
+      </p>
+      <p className="text-xs leading-relaxed text-amber-900 mt-1.5">
+        Easypaisa aur JazzCash ki services temporarily down ho sakti hain. Agar payment bhejte waqt koi issue aaye to bank wala option choose karein aur kisi bhi mobile banking app se <strong>Raqami Islamic Digital Bank</strong> mein paisay transfer kar dein.
+      </p>
+    </div>
+  )
+}
+
 function ProfessionalVerificationContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -21,7 +47,7 @@ function ProfessionalVerificationContent() {
   const [loading, setLoading] = useState(true)
 
   // Payment Form State
-  const [paymentMethod, setPaymentMethod] = useState<'EasyPaisa' | 'JazzCash'>('EasyPaisa')
+  const [paymentMethod, setPaymentMethod] = useState<'EasyPaisa' | 'JazzCash' | 'Raqami Islamic Digital Bank'>('EasyPaisa')
   const [transactionRef, setTransactionRef] = useState('')
   const [screenshotBase64, setScreenshotBase64] = useState<string | null>(null)
   const [screenshotFileName, setScreenshotFileName] = useState<string>('')
@@ -386,6 +412,7 @@ function ProfessionalVerificationContent() {
                 </p>
               </div>
 
+              <PaymentImportantNote />
               {/* Payment Method Selector */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Method 1: EasyPaisa */}
@@ -526,6 +553,55 @@ function ProfessionalVerificationContent() {
                   <span className="text-[11px] text-slate-500 block font-medium">Channel: JazzCash App / Retailer / Mobile Banking</span>
                 </div>
 
+                {/* Method 3: Raqami Islamic Digital Bank */}
+                <div
+                  onClick={() => setPaymentMethod('Raqami Islamic Digital Bank')}
+                  className={`p-5 rounded-2xl border-2 text-left transition-all cursor-pointer space-y-3 ${
+                    paymentMethod === 'Raqami Islamic Digital Bank'
+                      ? 'border-[3px] border-blue-700 bg-blue-50/70 ring-4 ring-blue-500/40 shadow-lg'
+                      : 'border-slate-200 bg-slate-50 hover:bg-slate-100'
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2 font-bold text-xs text-slate-900">
+                      <div className="w-7 h-7 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold">
+                        <Building className="w-4 h-4" />
+                      </div>
+                      <span>Raqami Islamic Digital Bank</span>
+                    </div>
+                    {paymentMethod === 'Raqami Islamic Digital Bank' ? (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-white bg-blue-700 px-2 py-0.5 rounded-full">
+                        <CheckCircle2 className="w-3.5 h-3.5" /><span>SELECTED</span>
+                      </span>
+                    ) : (
+                      <span className="w-4 h-4 rounded-full border-2 border-slate-300"></span>
+                    )}
+                  </div>
+                  <div className="p-3.5 bg-white rounded-xl border border-slate-200/90 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Bank Account Number</span>
+                      <span className="text-[11px] font-bold text-slate-900">Rs. 99</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-sm sm:text-base font-extrabold text-slate-900 select-all tracking-wider">028998202485</span>
+                      <button type="button" onClick={(e) => handleCopyAccount(e, '028998202485', 'raqami')} className={`px-3 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer active:scale-95 ${copiedField === 'raqami' ? 'bg-blue-700 text-white' : 'bg-blue-100 hover:bg-blue-200 text-blue-900 border border-blue-300/80'}`} title="Copy Raqami Account Number">
+                        {copiedField === 'raqami' ? (<><Check className="w-3.5 h-3.5 text-white" /><span>Copied!</span></>) : (<><Copy className="w-3.5 h-3.5 text-blue-700" /><span>Copy Account Number</span></>)}
+                      </button>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[11px] font-extrabold text-slate-900 select-all">PK97RQMI0000028998202485</span>
+                      <button type="button" onClick={(e) => handleCopyAccount(e, 'PK97RQMI0000028998202485', 'raqami-iban')} className={`px-3 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer active:scale-95 ${copiedField === 'raqami-iban' ? 'bg-blue-700 text-white' : 'bg-blue-100 hover:bg-blue-200 text-blue-900 border border-blue-300/80'}`} title="Copy IBAN">
+                        {copiedField === 'raqami-iban' ? (<><Check className="w-3.5 h-3.5 text-white" /><span>Copied!</span></>) : (<><Copy className="w-3.5 h-3.5 text-blue-700" /><span>Copy IBAN</span></>)}
+                      </button>
+                    </div>
+                    <div className="flex justify-between items-center text-[11px] text-slate-600 pt-1 border-t border-slate-100">
+                      <span>Account Title:</span>
+                      <span className="font-bold text-slate-900">Muhammad Imran</span>
+                    </div>
+                  </div>
+                  <span className="text-[11px] text-slate-500 block font-medium">Channel: Any Mobile Banking App / IBFT</span>
+                </div>
+
               </div>
 
               {/* SELECTED ACCOUNT HIGHLIGHT BOX */}
@@ -533,18 +609,18 @@ function ProfessionalVerificationContent() {
                 <div className="flex justify-between items-center border-b border-slate-200/60 pb-2">
                   <span className="font-bold text-slate-600">Selected Payment Method:</span>
                   <span className="font-extrabold text-slate-900">
-                    {paymentMethod + ' Mobile Account'}
+                    {paymentMethod === 'Raqami Islamic Digital Bank' ? paymentMethod : paymentMethod + ' Mobile Account'}
                   </span>
                 </div>
                 <div className="flex justify-between items-center border-b border-slate-200/60 pb-2">
                   <span className="font-bold text-slate-600">Account Number:</span>
                   <div className="flex items-center gap-2">
                     <span className="font-mono font-extrabold text-slate-900 text-sm">
-                      {'03105694507'}
+                      {paymentMethod === 'Raqami Islamic Digital Bank' ? '028998202485' : '03105694507'}
                     </span>
                     <button
                       type="button"
-                      onClick={(e) => handleCopyAccount(e, '03105694507', 'selected-acc')}
+                      onClick={(e) => handleCopyAccount(e, paymentMethod === 'Raqami Islamic Digital Bank' ? '028998202485' : '03105694507', 'selected-acc')}
                       className="px-2.5 py-1 bg-white hover:bg-slate-100 text-blue-600 border border-slate-200 rounded-lg text-[11px] font-bold flex items-center gap-1 transition shadow-2xs"
                       title="Copy Account Number"
                     >
@@ -565,9 +641,15 @@ function ProfessionalVerificationContent() {
                 <div className="flex justify-between items-center border-b border-slate-200/60 pb-2">
                   <span className="font-bold text-slate-600">Account Title:</span>
                   <span className="font-bold text-slate-900">
-                    {'Mutahira Nisa'}
+                    {paymentMethod === 'Raqami Islamic Digital Bank' ? 'Muhammad Imran' : 'Mutahira Nisa'}
                   </span>
                 </div>
+                {paymentMethod === 'Raqami Islamic Digital Bank' && (
+                  <div className="flex justify-between items-center border-b border-slate-200/60 pb-2">
+                    <span className="font-bold text-slate-600">IBAN:</span>
+                    <span className="font-mono font-extrabold text-slate-900 text-[11px]">PK97RQMI0000028998202485</span>
+                  </div>
+                )}
                 <div className="flex justify-between items-center text-emerald-800 font-extrabold">
                   <span>Total Payable Amount:</span>
                   <span className="text-sm">PKR 99 Only</span>
