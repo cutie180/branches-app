@@ -811,53 +811,71 @@ export const NEW_BLOG_CONTENT: Record<string, BlogContentDocument> = {
     ]
   },
   'best-free-business-listing-websites-pakistan-2026': {
-    intro: 'Online business listings and local citations are the backbone of local SEO for Pakistani enterprises in 2026. Submitting your enterprise to reputable directory platforms improves local Google pack rankings, establishes trust with prospective clients, and generates qualified leads. Here are the 12 best free business listing websites in Pakistan ranked by search impact and user experience.',
+    intro: 'If you are searching for free business listing sites in Pakistan, the honest short answer is: start with Google Business Profile, a Facebook Page and Bing Places — all free — then add your business to Pakistani directories. One honest disclosure up front: ListPak, our own directory, is not a free listing site right now — its listings are paid plans, explained below — so use the free profiles first and decide on paid directories with clear eyes. This guide, checked in December 2026, shows where to list your business, what each site is best for, and how to add your business without wasting time on directories that no longer help.',
     sections: [
       {
-        heading: '12 Best Free Business Listing Websites in Pakistan (2026)',
+        heading: 'Free Business Listing Sites in Pakistan: The Short List',
         paragraphs: [
-          'Each directory platform evaluated below allows Pakistani companies, service professionals, clinics, and software companies to establish a free public business profile.'
+          'These are the places worth your time first. The first three are free profiles every local business in Pakistan should claim before any directory, because they are where customers actually search, call and ask for directions. The directories after them add city and category visibility across Pakistan.',
+          'Prices and free plans change without notice, so always check the current terms on a site itself before you submit — several directories on older lists now charge for features that used to be free.'
         ],
         bullets: [
-          '1. ListPak (ListPak.com) – Ranked #1: Pakistan\'s premier verified business directory offering instant free company profiles, WhatsApp chat integration, LocalBusiness structured JSON-LD schema, verified professional badging, and zero hidden fees.',
-          '2. Google Business Profile (formerly Google My Business) – Mandatory foundational tool for appearing on Google Maps, local snack packs, and localized search results.',
-          '3. Facebook Local Pages & Marketplace – Essential social discovery directory for Pakistani retail, dining, beauty, and local home services.',
-          '4. YellowPages.pk – One of Pakistan\'s oldest traditional business directories covering industrial, commercial, and wholesale suppliers.',
-          '5. PakBiz.com – Well-known Pakistani business-to-business directory featuring manufacturing, export, and regional commercial listings.',
-          '6. Bolee.com – Multi-category local classifieds and business discovery portal operating across major Pakistani urban centers.',
-          '7. OLX Pakistan Services Directory – Massive consumer marketplace enabling local trade professionals, mechanics, and freelancers to list service ads.',
-          '8. Rozee.pk Employer Directory – Crucial for establishing corporate credibility and advertising employment openings across Pakistan.',
-          '9. HamariWeb Business Directory – Popular consumer portal featuring dedicated business, clinic, school, and restaurant directories.',
-          '10. TradeKey Pakistan – Prominent international B2B marketplace headquartered in Pakistan connecting local exporters with global buyers.',
-          '11. BusinessDirectory.pk – Niche local portal listing retail shops, medical centers, and professional service providers.',
-          '12. Mehnat.pk – Emerging platform for skilled local trades, technicians, home services, and regional artisans.'
+          'Google Business Profile — free, and the most important listing of all: it controls how your business appears on Google Search and Google Maps, with calls, directions and reviews.',
+          'Facebook Page — free: best for shops, restaurants, salons and home businesses that take orders and questions by message or WhatsApp.',
+          'Bing Places for Business — free: a quick second maps listing for Bing search users; you can import your Google listing instead of typing everything again.',
+          'ListPak (our own directory, so read this entry with that in mind) — paid listing plans, not free: plan options and prices are shown during the add-business flow before you pay, and every listing is reviewed before publishing. Built for Pakistani city and category searches, with phone and WhatsApp contact on every profile.',
+          'LinkedIn Company Page — free: best for software houses, exporters, agencies and professional services that sell to other businesses.',
+          'YellowPages.pk — one of Pakistan’s oldest business directories; check its current free and paid plans on the site before submitting, as plan features change.',
+          'HamariWeb Business Directory — a popular Pakistani portal with business, clinic, school and restaurant directories; check current submission terms.',
+          'BusinessDirectory.pk — a local directory for retail shops, medical centres and service providers across Pakistani cities.',
+          'PakBiz.com and TradeKey Pakistan — B2B and exporter-focused directories, useful for manufacturers, wholesalers and suppliers rather than walk-in customers.',
+          'OLX Pakistan and Bolee.com — classifieds, not true business profiles: useful for selling products and services, but they do not replace a directory listing.',
+          'Rozee.pk — for employer credibility and job postings, not customer discovery.',
+          'Mehnat.pk — aimed at skilled trades, technicians and home services in major cities.'
         ],
         links: [
-          { label: 'Add Your Business to ListPak Free', href: '/add-business/' },
-          { label: 'Compare Top Business Directories in Pakistan', href: '/blog/top-business-directory-websites-pakistan/' },
-          { label: 'Browse Verified Pakistani Companies', href: '/companies/' }
+          { label: 'Add your business on ListPak', href: '/add-business/' },
+          { label: 'Compare top business directories in Pakistan', href: '/blog/top-business-directory-websites-pakistan/' },
+          { label: 'Browse businesses by city', href: '/cities/' }
         ]
       },
       {
-        heading: 'Why ListPak Ranks #1 for Pakistani Business Listings',
+        heading: 'How to Add Your Business to Free Listing Sites',
         paragraphs: [
-          'Many legacy directories in Pakistan suffer from outdated designs, broken forms, and aggressive advertising clutter. ListPak was built as a modern, high-speed digital directory combining verified local listings, job recruitment, and professional profiles on a unified platform.',
-          'Every listing on ListPak includes automatically generated LocalBusiness structured data (Schema.org), ensuring Google can parse your company\'s official address, telephone number, opening hours, and service categories for rich snippets.'
+          'The order matters more than the number of sites. Claim your Google Business Profile first and complete its verification, because every other listing works better when your name, address and phone already match Google. Then create your Facebook Page with the same details, import your listing into Bing Places, and only then submit to Pakistani directories.',
+          'On ListPak, open the Add Business page, enter your business name exactly as it appears on your signboard, choose your primary category and city, add your phone and WhatsApp number, opening hours and a description of your services, and submit. You then choose a listing plan and complete payment; your listing is reviewed before it is published — approval is under 24 hours, with an average of about 1 hour for complete submissions.'
         ],
         bullets: [
-          'Instant Free Registration: Publish your company in under three minutes without credit cards or compulsory subscriptions.',
-          'Direct WhatsApp Conversion: Prospective customers can message your sales team with a single click.',
-          'SEO Power: Clean canonical URLs, high-speed mobile loading, and automated Google schema markup.',
-          'Local & City Targeting: Connect with customers searching specifically in Karachi, Lahore, Islamabad, Rawalpindi, and regional cities.'
+          'Write your details once in a phone note — exact name, address, phone, WhatsApp, hours, website — and paste the same text on every site.',
+          'Choose the closest primary category first; add secondary services in the description instead of creating duplicate listings.',
+          'Use a phone number a customer can actually call or WhatsApp today, not an old or staff member’s personal number.',
+          'Add real photos of your shop, office or work where the site allows them; profiles with photos get more trust and more calls.'
+        ],
+        callout: 'NAP consistency rule: your business Name, Address and Phone number should be formatted identically on Google, Facebook, ListPak and your own website. Small differences — an old number here, a different spelling there — quietly weaken every listing.'
+      },
+      {
+        heading: 'Free Listings vs Paid Directory Plans: The Honest Difference',
+        paragraphs: [
+          'ListPak listings are paid plans: you submit your business information, choose a plan on the plans screen, and pay before the listing is reviewed and published in search, city and category pages. Browsing and searching ListPak is free for customers, but publishing a listing is not — any guide that lists ListPak as a free site is out of date.',
+          'That is the honest difference to check on any directory: is the listing itself free, or only the signup? Before paying anywhere, confirm what the free plan includes — whether your phone number, website link and logo actually show — and whether you can edit the listing later when your number or hours change.'
+        ],
+        links: [
+          { label: 'How to list your business on ListPak, step by step', href: '/blog/how-to-list-business-free-listpak-guide/' },
+          { label: 'Browse verified Pakistani companies', href: '/companies/' }
         ]
       },
       {
-        heading: 'Step-by-Step: How to List Your Business on ListPak',
+        heading: 'Mistakes That Waste a Free Business Listing',
         paragraphs: [
-          'To maximize your search visibility, visit the ListPak Add Business page. Enter your official business name matching your signage and legal registrations.',
-          'Provide your complete physical address including city and province. Select your exact primary category (e.g. Restaurants, Technology, Solar Energy, Healthcare), provide your active WhatsApp or phone number, and compose a detailed 200+ word description highlighting your unique services, certifications, and working hours.'
+          'Most free listings fail for boring reasons, not because the site was wrong. A listing with a dead phone number, the wrong city, or a description copied from a competitor does not bring calls — and it can confuse customers who find two different numbers for the same business.'
         ],
-        callout: 'NAP Consistency Rule: Ensure your business Name, Address, and Phone number are formatted identically across ListPak, Google Business Profile, and your official website.'
+        bullets: [
+          'Stuffing keywords or city names into your business name instead of using your real signboard name.',
+          'Creating duplicate listings for one shop in several cities you do not actually serve from.',
+          'Leaving opening hours, address or WhatsApp number outdated after a move or number change.',
+          'Expecting a directory listing alone to rank you number one on Google — listings support your Google profile; they do not replace reviews, correct categories and good service.',
+          'Submitting to random foreign directories with no Pakistani visitors just to collect links.'
+        ]
       }
     ]
   },
