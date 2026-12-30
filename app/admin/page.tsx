@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { db, auth } from '@/lib/firebase'
-import { collection, getDocs, updateDoc, deleteDoc, doc, query, orderBy, setDoc } from 'firebase/firestore/lite'
+import { collection, getDocs, getDoc, updateDoc, deleteDoc, doc, query, orderBy, setDoc } from 'firebase/firestore/lite'
 import { signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'firebase/auth'
 import { 
   Building2, ShieldCheck, CheckCircle2, XCircle, Trash2, Search, Filter, LogOut, 
@@ -512,6 +512,35 @@ export default function AdminPage() {
         </button>
       </div>
     )
+  }
+
+
+  // Payment proof for approved/live businesses: approved list is read light
+  // (no base64 screenshots, quota protection), so fetch the single doc on
+  // demand when admin clicks View Payment Proof.
+  const [proofLoadingId, setProofLoadingId] = useState<string | null>(null)
+  const handleViewPaymentProof = async (biz: BusinessItem) => {
+    const existing = biz.paymentScreenshot || biz.paymentDetails?.paymentScreenshot
+    if (existing) {
+      setSelectedScreenshot({ url: existing, name: biz.name, ref: biz.paymentDetails?.referenceNumber || biz.id })
+      return
+    }
+    setProofLoadingId(biz.id)
+    try {
+      const snap = await getDoc(doc(db, 'businesses', biz.id))
+      const data: any = snap.exists() ? snap.data() : null
+      const url = data?.paymentScreenshot || data?.paymentDetails?.paymentScreenshot
+      if (url) {
+        setSelectedScreenshot({ url, name: biz.name, ref: data?.paymentDetails?.referenceNumber || data?.referenceNumber || biz.id })
+      } else {
+        toast.error('Is business ka payment proof attached nahi hai.')
+      }
+    } catch (err) {
+      console.warn('Payment proof fetch failed', err)
+      toast.error('Payment proof load nahi ho saka, dobara try karein.')
+    } finally {
+      setProofLoadingId(null)
+    }
   }
 
   const handleToggleReadMessage = async (msgId: string) => {
@@ -1206,22 +1235,23 @@ export default function AdminPage() {
                 <p className="text-sm text-slate-500 py-8 text-center">No approved businesses yet.</p>
               ) : (
                 <div className="space-y-3">
-                  {bulkToolbar(approvedListings)}
                   {approvedListings.map((biz) => (
                     <div key={biz.id} className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl border border-slate-200 bg-slate-50/60">
-                      <input
-                        type="checkbox"
-                        className="w-5 h-5 accent-red-600 cursor-pointer shrink-0"
-                        checked={bulkSelectedBiz.has(biz.id)}
-                        onChange={() => toggleBulkBiz(biz.id)}
-                        title="Select for bulk delete"
-                      />
                       <div className="min-w-0 flex-1">
                         <p className="text-sm font-extrabold text-slate-900 truncate">{biz.name}</p>
                         <p className="text-[11px] text-slate-500">{biz.category} • {biz.city} • {biz.phone || 'Phone not set'}</p>
                       </div>
                       <div className="flex items-center gap-2">
                         <span className="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">APPROVED</span>
+                        <button
+                          type="button"
+                          onClick={() => handleViewPaymentProof(biz)}
+                          disabled={proofLoadingId === biz.id}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-bold hover:bg-blue-100 cursor-pointer disabled:opacity-50"
+                        >
+                          <Eye className="w-3 h-3 text-blue-600" />
+                          <span>{proofLoadingId === biz.id ? 'Loading...' : 'View Payment Proof'}</span>
+                        </button>
                         <a href={`/business/${biz.slug}/`} target="_blank" rel="noreferrer" className="text-[11px] font-bold text-blue-700 hover:underline">View live</a>
                       </div>
                     </div>
@@ -1681,18 +1711,15 @@ export default function AdminPage() {
                                     {isApproved ? 'Approved & Live' : isRejected ? 'Rejected' : 'Pending Review'}
                                   </span>
                                 </div>
-                                {hasProof && proofUrl && (
+                                {(hasProof || isApproved) && (
                                   <button
                                     type="button"
-                                    onClick={() => setSelectedScreenshot({
-                                      url: proofUrl,
-                                      name: biz.name,
-                                      ref: biz.paymentDetails?.referenceNumber || biz.id
-                                    })}
-                                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-bold hover:bg-blue-100 cursor-pointer"
+                                    onClick={() => handleViewPaymentProof(biz)}
+                                    disabled={proofLoadingId === biz.id}
+                                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-bold hover:bg-blue-100 cursor-pointer disabled:opacity-50"
                                   >
                                     <Eye className="w-3 h-3 text-blue-600" />
-                                    <span>Proof Attached</span>
+                                    <span>{proofLoadingId === biz.id ? 'Loading...' : hasProof ? 'Proof Attached' : 'View Payment Proof'}</span>
                                   </button>
                                 )}
                               </td>
