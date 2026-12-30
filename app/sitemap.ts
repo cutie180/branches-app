@@ -15,7 +15,12 @@ import {
   normalizeCitySlug
 } from '@/lib/directory-helpers'
 
-export const revalidate = 3600 // quota fix: hourly; snapshot-backed, no per-crawl Firestore storm
+// NOT ISR: no revalidation queue is configured on Cloudflare/OpenNext, so a
+// revalidate window never refreshes — the sitemap stayed frozen at its
+// build-time (quota-exhausted, seed-only 77 business URLs) copy all day on
+// 2026-12-30. Generate per request instead; getAllBusinesses() in-memory
+// TTL (1h) + error backoff (30m) bound the Firestore reads.
+export const dynamic = 'force-dynamic'
 
 // 13 kept prayer times slugs that remain indexed
 export const KEPT_PRAYER_SLUGS = [
