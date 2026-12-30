@@ -40,6 +40,30 @@ const PAYMENT_ACCOUNTS = {
   }
 }
 
+// Pakistani phone validation: mobile 03XXXXXXXXX, intl 923XXXXXXXXX /
+// +92 3XX..., or PTCL landline (area code + number). Alphabets, dummy
+// all-zero/repeated numbers and unlimited length are rejected.
+export function isValidPkPhone(raw: string): boolean {
+  const value = (raw || '').trim()
+  if (!value || value.length > 16) return false
+  if (/[A-Za-z]/.test(value)) return false
+  if (!/^\+?[0-9\s\-()]+$/.test(value)) return false
+  const digits = value.replace(/[^0-9]/g, '')
+  if (digits.length < 10 || digits.length > 12) return false
+  if (/^(\d)\1+$/.test(digits)) return false
+  if (digits.includes('0000000')) return false
+  if (digits === '12345678901' || digits === '123456789012') return false
+  // Mobile: 03010002020 or 923010002020
+  if (/^03\d{9}$/.test(digits)) return !/^03\d(\d)\1{7}$/.test(digits)
+  if (/^923\d{9}$/.test(digits)) return !/^923\d(\d)\1{7}$/.test(digits)
+  // PTCL landline: 042-XXXXXXX, 021-XXXXXXX, 051-XXXXXXX etc.
+  if (/^0[2-9]\d{8,10}$/.test(digits)) return true
+  // International landline: +92 42 XXXXXXX
+  if (/^92[2-9]\d{8,9}$/.test(digits)) return true
+  return false
+}
+const PHONE_ERROR = 'Enter a valid Pakistani number: 03010002020, 923010002020, or PTCL landline like 042-35781234'
+
 const SUB_CATEGORIES: Record<string, string[]> = {
   'restaurants': ['Fast Food', 'Fine Dining', 'Cafe & Bakery', 'Catering & Events', 'Food Delivery'],
   'real-estate': ['Property Dealers', 'Builders & Developers', 'Commercial Leasing', 'Architectural Design'],
@@ -128,8 +152,9 @@ export default function AddBusinessClient() {
 
   // Payment Screen & "Why Fee" Modal State
   const [activePaymentBiz, setActivePaymentBiz] = useState<BusinessItem | null>(null)
-  const openPaymentScreen = (biz: BusinessItem) => { setActivePaymentBiz(biz); setActiveView('form'); if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' }) }
-  const [selectedTier, setSelectedTier] = useState<ListingTier>('basic')
+  const openPaymentScreen = (biz: BusinessItem) => { setPaymentStep('plans'); setActivePaymentBiz(biz); setActiveView('form'); if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' }) }
+  const [selectedTier, setSelectedTier] = useState<ListingTier>('premium')
+  const [paymentStep, setPaymentStep] = useState<'plans' | 'pay'>('plans')
   const [submittedPlan, setSubmittedPlan] = useState<ListingTier>('basic')
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<'easypaisa' | 'jazzcash'>('easypaisa')
   const [paymentRefNumber, setPaymentRefNumber] = useState('')
@@ -250,7 +275,7 @@ export default function AddBusinessClient() {
       if (t === 'free' || t === 'basic' || t === 'premium' || t === 'featured') {
         // While the free plan is closed, a stored free plan falls
         // back to Basic so the free submit path stays hidden.
-        setSelectedTier(t === 'free' && !isFreePlanOpen() ? 'basic' : t)
+        setSelectedTier(t === 'free' && !isFreePlanOpen() ? 'premium' : t)
       }
     }
   }, [activePaymentBiz])
@@ -337,6 +362,10 @@ export default function AddBusinessClient() {
     }
     if (!signupPhone.trim()) {
       setSignupError('Please provide your Phone / WhatsApp number.')
+      return
+    }
+    if (!isValidPkPhone(signupPhone)) {
+      setSignupError(PHONE_ERROR)
       return
     }
     if (!signupEmail.trim() || !signupEmail.includes('@')) {
@@ -551,6 +580,8 @@ export default function AddBusinessClient() {
         })
       }
       if (!formData.phone.trim()) errs.phone = 'Phone number is required'
+      else if (!isValidPkPhone(formData.phone)) errs.phone = PHONE_ERROR
+      if (formData.whatsapp.trim() && !isValidPkPhone(formData.whatsapp)) errs.whatsapp = PHONE_ERROR
       if (!currentUser) {
         if (!formData.email.trim() || !formData.email.includes('@')) {
           errs.email = 'Valid business email is required for account creation'
@@ -649,6 +680,8 @@ export default function AddBusinessClient() {
       })
 
       setIsSubmitting(false)
+      setPaymentStep('plans')
+      setSelectedTier('premium')
       setActivePaymentBiz(saved)
       
       // Refresh user businesses
@@ -1580,10 +1613,10 @@ export default function AddBusinessClient() {
                     <div className="flex justify-between items-start border-b border-slate-100 pb-4">
                       <div>
                         <span className="text-xs font-extrabold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">
-                          Step 5: Choose Your Plan
+                          {paymentStep === 'plans' ? 'Step 5: Choose Your Plan' : 'Step 6: Payment'}
                         </span>
                         <h2 className="text-2xl font-extrabold text-slate-900 mt-2">
-                          Choose Your Listing Plan
+                          {paymentStep === 'plans' ? 'Choose Your Listing Plan' : `Pay ${formatPKR(tierPrice(selectedTier))} — ${tierLabel(selectedTier)} Plan`}
                         </h2>
                         <p className="text-xs text-slate-500 mt-0.5">
                           Listing: <strong className="text-slate-900">{activePaymentBiz.name}</strong> • {isFreePlanOpen() ? 'Submit free in the standard queue, or pick a paid fast-track plan to go live faster.' : 'Pick a paid fast-track plan to get your listing live and indexed faster.'}
@@ -1600,7 +1633,9 @@ export default function AddBusinessClient() {
                       </button>
                     </div>
 
-                    {/* PLAN SELECTOR */}
+                    {/* PLAN SELECTOR — Screen A: plans only */}
+                    {paymentStep === 'plans' && (
+                    <>
                     <div className="space-y-3">
                       <label className="block text-xs font-bold text-slate-700">Select Your Plan:</label>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1611,12 +1646,17 @@ export default function AddBusinessClient() {
                             <div
                               key={tierKey}
                               onClick={() => setSelectedTier(tierKey)}
-                              className={`p-4 rounded-2xl border-2 cursor-pointer transition-all ${
+                              className={`relative p-4 rounded-2xl cursor-pointer transition-all ${
                                 isSelected
-                                  ? 'border-blue-600 bg-blue-50/40 shadow-sm'
-                                  : 'border-slate-200 hover:border-slate-300 bg-slate-50/50'
+                                  ? 'border-4 border-blue-600 bg-blue-50 shadow-lg ring-4 ring-blue-200'
+                                  : 'border-2 border-slate-200 hover:border-slate-300 bg-slate-50/50'
                               }`}
                             >
+                              {isSelected && (
+                                <span className="absolute -top-3 right-3 bg-blue-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full flex items-center gap-1 shadow">
+                                  <Check className="w-3 h-3" /> SELECTED
+                                </span>
+                              )}
                               <div className="flex justify-between items-center mb-1">
                                 <span className="text-sm font-extrabold text-slate-900">{def.label}</span>
                                 <span className="text-sm font-extrabold text-emerald-700">{formatPKR(def.price)}</span>
@@ -1639,6 +1679,27 @@ export default function AddBusinessClient() {
                       </div>
                     </div>
 
+                    <button
+                      type="button"
+                      onClick={() => { setPaymentStep('pay'); if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' }) }}
+                      className="w-full py-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold text-sm rounded-2xl shadow-lg shadow-blue-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                      <span>{selectedTier === 'free' ? 'Continue' : `Continue to Payment — ${formatPKR(tierPrice(selectedTier))}`}</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                    </>
+                    )}
+
+                    {/* Screen B: payment accounts + upload only */}
+                    {paymentStep === 'pay' && (
+                    <>
+                    <button
+                      type="button"
+                      onClick={() => setPaymentStep('plans')}
+                      className="text-xs font-bold text-blue-700 hover:text-blue-900 flex items-center gap-1 cursor-pointer"
+                    >
+                      <ArrowLeft className="w-3.5 h-3.5" /> Back — Change Plan ({tierLabel(selectedTier)} {selectedTier !== 'free' ? formatPKR(tierPrice(selectedTier)) : ''})
+                    </button>
                     {selectedTier !== 'free' ? (
                       <>
                     {/* PAYMENT METHODS SELECTOR */}
@@ -1866,6 +1927,8 @@ export default function AddBusinessClient() {
                           </button>
                         </div>
                       </div>
+                    )}
+                    </>
                     )}
                   </div>
                 ) : submittedSlug ? (
@@ -2322,6 +2385,8 @@ export default function AddBusinessClient() {
                                 <input
                                   type="text"
                                   value={formData.phone}
+                                  inputMode="tel"
+                                  maxLength={16}
                                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                                   placeholder="+92 300 1234567"
                                   className={`w-full pl-10 pr-4 py-3 bg-slate-50/80 border rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 ${
@@ -2341,11 +2406,14 @@ export default function AddBusinessClient() {
                                 <input
                                   type="text"
                                   value={formData.whatsapp}
+                                  inputMode="tel"
+                                  maxLength={16}
                                   onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
                                   placeholder="+92 300 1234567"
-                                  className="w-full pl-10 pr-4 py-3 bg-slate-50/80 border border-slate-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                                  className={`w-full pl-10 pr-4 py-3 bg-slate-50/80 border rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 ${errors.whatsapp ? 'border-red-500 bg-red-50/30' : 'border-slate-200'}`}
                                 />
                               </div>
+                              {errors.whatsapp && <span className="text-[11px] font-semibold text-red-500 mt-1 block">{errors.whatsapp}</span>}
                             </div>
 
                             <div>
