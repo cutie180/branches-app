@@ -5,12 +5,12 @@ import Footer from '@/components/footer'
 import { Phone, MapPin, Globe, Landmark, CreditCard, Wallet, Home, Car, Briefcase, HelpCircle, ChevronRight } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: "Bank Alfalah Contact Number 111-225-111 | Helpline & Branches | ListPak",
+  title: "Bank Alfalah Helpline Number 111-225-111 (24/7) | ListPak",
   description: "Bank Alfalah contact number 021/042 111-225-111 — 24/7 helpline, Alfa helpline 111-225-224, head office at B.A. Building, I.I. Chundrigar Road, Karachi, accounts, cards, Alfa app and branch information.",
   keywords: "Bank Alfalah contact number, Bank Alfalah helpline, Bank Alfalah phone number, Bank Alfalah customer care, Bank Alfalah head office, Bank Alfalah branches, Bank Alfalah Karachi",
   alternates: { canonical: 'https://www.listpak.com/banks/bank-alfalah/' },
   openGraph: {
-    title: "Bank Alfalah Contact Number 111-225-111 | Helpline & Branches | ListPak",
+    title: "Bank Alfalah Helpline Number 111-225-111 (24/7) | ListPak",
     description: "Bank Alfalah contact number 021/042 111-225-111 — 24/7 helpline, Alfa helpline 111-225-224, head office at B.A. Building, I.I. Chundrigar Road, Karachi, accounts, cards, Alfa app and branch information.",
     url: 'https://www.listpak.com/banks/bank-alfalah/',
     siteName: 'ListPak',
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: ['/logo.png'],
   },
-  twitter: { card: 'summary_large_image', title: "Bank Alfalah Contact Number 111-225-111 | Helpline & Branches | ListPak", description: "Bank Alfalah contact number 021/042 111-225-111 — 24/7 helpline, Alfa helpline 111-225-224, head office at B.A. Building, I.I. Chundrigar Road, Karachi, accounts, cards, Alfa app and branch information." , images: ['/logo.png'] },
+  twitter: { card: 'summary_large_image', title: "Bank Alfalah Helpline Number 111-225-111 (24/7) | ListPak", description: "Bank Alfalah contact number 021/042 111-225-111 — 24/7 helpline, Alfa helpline 111-225-224, head office at B.A. Building, I.I. Chundrigar Road, Karachi, accounts, cards, Alfa app and branch information." , images: ['/logo.png'] },
 }
 
 const FAQS = [

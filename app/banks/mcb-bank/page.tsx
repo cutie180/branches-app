@@ -5,12 +5,12 @@ import Footer from '@/components/footer'
 import { Phone, MapPin, Globe, Landmark, CreditCard, Wallet, Home, Car, Briefcase, HelpCircle, ChevronRight } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: "MCB Bank Contact Number 111-000-622 | Helpline & Branches | ListPak",
+  title: "MCB Bank Helpline Number 111-000-622 (24/7) | ListPak",
   description: "MCB Bank contact number 111-000-622 — 24/7 helpline (021/042), head office at MCB House, 15 Main Gulberg, Jail Road, Lahore, accounts, cards, MCB Live, Roshan Digital Account and branch information.",
   keywords: "MCB Bank contact number, MCB helpline, MCB Bank Limited phone number, MCB customer care, MCB head office, MCB branches, MCB Lahore",
   alternates: { canonical: 'https://www.listpak.com/banks/mcb-bank/' },
   openGraph: {
-    title: "MCB Bank Contact Number 111-000-622 | Helpline & Branches | ListPak",
+    title: "MCB Bank Helpline Number 111-000-622 (24/7) | ListPak",
     description: "MCB Bank contact number 111-000-622 — 24/7 helpline (021/042), head office at MCB House, 15 Main Gulberg, Jail Road, Lahore, accounts, cards, MCB Live, Roshan Digital Account and branch information.",
     url: 'https://www.listpak.com/banks/mcb-bank/',
     siteName: 'ListPak',
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [{ url: '/logo.png', width: 503, height: 271, alt: 'ListPak' }],
   },
-  twitter: { card: 'summary_large_image', title: "MCB Bank Contact Number 111-000-622 | Helpline & Branches | ListPak", description: "MCB Bank contact number 111-000-622 — 24/7 helpline (021/042), head office at MCB House, 15 Main Gulberg, Jail Road, Lahore, accounts, cards, MCB Live, Roshan Digital Account and branch information." , images: ['/logo.png'] },
+  twitter: { card: 'summary_large_image', title: "MCB Bank Helpline Number 111-000-622 (24/7) | ListPak", description: "MCB Bank contact number 111-000-622 — 24/7 helpline (021/042), head office at MCB House, 15 Main Gulberg, Jail Road, Lahore, accounts, cards, MCB Live, Roshan Digital Account and branch information." , images: ['/logo.png'] },
 }
 
 const FAQS = [

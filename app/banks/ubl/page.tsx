@@ -5,12 +5,12 @@ import Footer from '@/components/footer'
 import { Phone, MapPin, Globe, Landmark, CreditCard, Wallet, Home, Car, Briefcase, HelpCircle, ChevronRight } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: "UBL Contact Number 111-825-888 | Helpline & Branches | ListPak",
+  title: "UBL Helpline Number 111-825-888 (24/7) | ListPak",
   description: "UBL contact number 111-825-888 — United Bank Limited 24/7 helpline (021), head office at I.I. Chundrigar Road, Karachi, accounts, cards, UBL Digital app, UBL Omni, UBL Ameen and branch information.",
   keywords: "UBL contact number, UBL helpline, United Bank Limited phone number, UBL customer care, UBL head office, UBL branches, UBL Karachi",
   alternates: { canonical: 'https://www.listpak.com/banks/ubl/' },
   openGraph: {
-    title: "UBL Contact Number 111-825-888 | Helpline & Branches | ListPak",
+    title: "UBL Helpline Number 111-825-888 (24/7) | ListPak",
     description: "UBL contact number 111-825-888 — United Bank Limited 24/7 helpline (021), head office at I.I. Chundrigar Road, Karachi, accounts, cards, UBL Digital app, UBL Omni, UBL Ameen and branch information.",
     url: 'https://www.listpak.com/banks/ubl/',
     siteName: 'ListPak',
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [{ url: '/logo.png', width: 503, height: 271, alt: 'ListPak' }],
   },
-  twitter: { card: 'summary_large_image', title: "UBL Contact Number 111-825-888 | Helpline & Branches | ListPak", description: "UBL contact number 111-825-888 — United Bank Limited 24/7 helpline (021), head office at I.I. Chundrigar Road, Karachi, accounts, cards, UBL Digital app, UBL Omni, UBL Ameen and branch information." , images: ['/logo.png'] },
+  twitter: { card: 'summary_large_image', title: "UBL Helpline Number 111-825-888 (24/7) | ListPak", description: "UBL contact number 111-825-888 — United Bank Limited 24/7 helpline (021), head office at I.I. Chundrigar Road, Karachi, accounts, cards, UBL Digital app, UBL Omni, UBL Ameen and branch information." , images: ['/logo.png'] },
 }
 
 const FAQS = [

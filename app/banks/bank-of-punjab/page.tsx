@@ -5,12 +5,12 @@ import Footer from '@/components/footer'
 import { Phone, MapPin, Globe, Landmark, CreditCard, Wallet, Home, Car, Briefcase, HelpCircle, ChevronRight } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: "Bank of Punjab (BOP) Contact Number 111-267-200 | Helpline & Branches | ListPak",
+  title: "Bank of Punjab (BOP) Helpline Number 111-267-200 (24/7) | ListPak",
   description: "Bank of Punjab (BOP) contact number 111-267-200 — 24/7 helpline, head office address in Gulberg III Lahore, accounts, cards, loans and branch information.",
   keywords: "Bank of Punjab contact number, BOP helpline, Bank of Punjab phone number, BOP customer care, Bank of Punjab head office, BOP branches, Bank of Punjab Lahore",
   alternates: { canonical: 'https://www.listpak.com/banks/bank-of-punjab/' },
   openGraph: {
-    title: "Bank of Punjab (BOP) Contact Number 111-267-200 | Helpline & Branches | ListPak",
+    title: "Bank of Punjab (BOP) Helpline Number 111-267-200 (24/7) | ListPak",
     description: "Bank of Punjab (BOP) contact number 111-267-200 — 24/7 helpline, head office address in Gulberg III Lahore, accounts, cards, loans and branch information.",
     url: 'https://www.listpak.com/banks/bank-of-punjab/',
     siteName: 'ListPak',
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: ['/logo.png'],
   },
-  twitter: { card: 'summary_large_image', title: "Bank of Punjab (BOP) Contact Number 111-267-200 | Helpline & Branches | ListPak", description: "Bank of Punjab (BOP) contact number 111-267-200 — 24/7 helpline, head office address in Gulberg III Lahore, accounts, cards, loans and branch information." , images: ['/logo.png'] },
+  twitter: { card: 'summary_large_image', title: "Bank of Punjab (BOP) Helpline Number 111-267-200 (24/7) | ListPak", description: "Bank of Punjab (BOP) contact number 111-267-200 — 24/7 helpline, head office address in Gulberg III Lahore, accounts, cards, loans and branch information." , images: ['/logo.png'] },
 }
 
 const FAQS = [

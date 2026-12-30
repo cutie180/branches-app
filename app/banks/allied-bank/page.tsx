@@ -5,19 +5,19 @@ import Footer from '@/components/footer'
 import { Phone, MapPin, Globe, Landmark, CreditCard, Wallet, Home, Car, Briefcase, HelpCircle, ChevronRight } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: "Allied Bank Contact Number 111-225-225 | Helpline & Branches | ListPak",
+  title: "Allied Bank Helpline Number 111-225-225 (24/7) | ListPak",
   description: "Allied Bank contact number 111-225-225 — Allied Bank Limited (ABL) 24/7 helpline (042/021), head office at 3 Tipu Block, New Garden Town, Lahore, accounts, cards, myABL app, Islamic banking and branch information.",
   keywords: "Allied Bank contact number, Allied Bank helpline, ABL phone number, Allied Bank customer care, Allied Bank head office, Allied Bank branches, Allied Bank Lahore",
   alternates: { canonical: 'https://www.listpak.com/banks/allied-bank/' },
   openGraph: {
-    title: "Allied Bank Contact Number 111-225-225 | Helpline & Branches | ListPak",
+    title: "Allied Bank Helpline Number 111-225-225 (24/7) | ListPak",
     description: "Allied Bank contact number 111-225-225 — Allied Bank Limited (ABL) 24/7 helpline (042/021), head office at 3 Tipu Block, New Garden Town, Lahore, accounts, cards, myABL app, Islamic banking and branch information.",
     url: 'https://www.listpak.com/banks/allied-bank/',
     siteName: 'ListPak',
     locale: 'en_PK',
     type: 'website',
   },
-  twitter: { card: 'summary_large_image', title: "Allied Bank Contact Number 111-225-225 | Helpline & Branches | ListPak", description: "Allied Bank contact number 111-225-225 — Allied Bank Limited (ABL) 24/7 helpline (042/021), head office at 3 Tipu Block, New Garden Town, Lahore, accounts, cards, myABL app, Islamic banking and branch information." },
+  twitter: { card: 'summary_large_image', title: "Allied Bank Helpline Number 111-225-225 (24/7) | ListPak", description: "Allied Bank contact number 111-225-225 — Allied Bank Limited (ABL) 24/7 helpline (042/021), head office at 3 Tipu Block, New Garden Town, Lahore, accounts, cards, myABL app, Islamic banking and branch information." },
 }
 
 const FAQS = [

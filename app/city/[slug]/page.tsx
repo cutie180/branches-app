@@ -66,6 +66,8 @@ export async function generateMetadata(props: {
   const title = citySeo?.title
     ? clampMeta(citySeo.title, 65)
     : fitTitle([
+        cityBusinesses.length > 0 ? `${cityBusinesses.length}+ Businesses in ${cityName} (2026) – Contacts | ListPak` : '',
+        `Businesses in ${cityName} (2026) – Contacts & Services | ListPak`,
         `Businesses & Services in ${cityName}, Pakistan | ListPak`,
         `Businesses in ${cityName}, Pakistan — Directory & Jobs | ListPak`,
         `Businesses in ${cityName}, Pakistan | ListPak`,

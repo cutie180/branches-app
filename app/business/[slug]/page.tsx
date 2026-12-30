@@ -45,9 +45,12 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   const override = getBusinessSeoOverride(slug)
 
   const rawTitle = override?.title || biz?.seoTitle || biz?.metaTitle
+  const contactPhone = biz?.phone?.trim() && biz.phone.trim() !== '+92 305 7860084' ? biz.phone.trim() : null
   const title = rawTitle
     ? clampMeta(rawTitle, 65)
     : fitTitle([
+        contactPhone ? `${businessName} Contact Number ${contactPhone} | ListPak` : '',
+        contactPhone && biz?.city ? `${businessName} Contact Number – ${biz.city} | ListPak` : '',
         biz?.category && biz?.city ? `${businessName} – ${biz.category} in ${biz.city}, Pakistan | ListPak` : '',
         biz?.category && biz?.city ? `${businessName} – ${biz.category} Services in ${biz.city} | ListPak` : '',
         biz?.category && biz?.city ? `${businessName} – ${biz.category} in ${biz.city} | ListPak` : '',

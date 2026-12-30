@@ -5,12 +5,12 @@ import Footer from '@/components/footer'
 import { Phone, MapPin, Globe, Landmark, CreditCard, Wallet, Home, Car, Briefcase, HelpCircle, ChevronRight } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: "HBL Contact Number 111-111-425 | Helpline & Branches | ListPak",
+  title: "HBL Helpline Number 111-111-425 (24/7) | ListPak",
   description: "HBL (Habib Bank Limited) contact number 111-111-425 — 24 hours Phone Banking helpline, head office at Habib Bank Plaza, I.I. Chundrigar Road, Karachi, accounts, cards, HBL Mobile, Konnect and branch information.",
   keywords: "HBL contact number, HBL helpline, Habib Bank Limited phone number, HBL customer care, HBL head office, HBL branches, HBL Karachi",
   alternates: { canonical: 'https://www.listpak.com/banks/hbl/' },
   openGraph: {
-    title: "HBL Contact Number 111-111-425 | Helpline & Branches | ListPak",
+    title: "HBL Helpline Number 111-111-425 (24/7) | ListPak",
     description: "HBL (Habib Bank Limited) contact number 111-111-425 — 24 hours Phone Banking helpline, head office at Habib Bank Plaza, I.I. Chundrigar Road, Karachi, accounts, cards, HBL Mobile, Konnect and branch information.",
     url: 'https://www.listpak.com/banks/hbl/',
     siteName: 'ListPak',
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [{ url: '/logo.png', width: 503, height: 271, alt: 'ListPak' }],
   },
-  twitter: { card: 'summary_large_image', title: "HBL Contact Number 111-111-425 | Helpline & Branches | ListPak", description: "HBL (Habib Bank Limited) contact number 111-111-425 — 24 hours Phone Banking helpline, head office at Habib Bank Plaza, I.I. Chundrigar Road, Karachi, accounts, cards, HBL Mobile, Konnect and branch information." , images: ['/logo.png'] },
+  twitter: { card: 'summary_large_image', title: "HBL Helpline Number 111-111-425 (24/7) | ListPak", description: "HBL (Habib Bank Limited) contact number 111-111-425 — 24 hours Phone Banking helpline, head office at Habib Bank Plaza, I.I. Chundrigar Road, Karachi, accounts, cards, HBL Mobile, Konnect and branch information." , images: ['/logo.png'] },
 }
 
 const FAQS = [

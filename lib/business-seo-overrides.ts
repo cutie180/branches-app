@@ -118,7 +118,7 @@ export const BUSINESS_SEO_OVERRIDES: Record<string, BusinessSeoOverride> = {
   },
 
   'nayatel': {
-    title: 'Nayatel Helpline & Contact Details – Islamabad | ListPak',
+    title: 'Nayatel Helpline Number 1441 (24/7) | ListPak',
     description:
       'Nayatel helpline: 1441 (24/7). SMS: 8116, WhatsApp: +92 51 111 11 44 44. Internet packages, coverage areas & Nayatel office details in Islamabad.',
     phone: '1441',

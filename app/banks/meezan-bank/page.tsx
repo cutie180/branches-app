@@ -5,12 +5,12 @@ import Footer from '@/components/footer'
 import { Phone, MapPin, Globe, Landmark, CreditCard, Wallet, Home, Car, Briefcase, HelpCircle, ChevronRight } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: "Meezan Bank Contact Number 111-331-331 | Helpline & Branches | ListPak",
+  title: "Meezan Bank Helpline Number 111-331-331 (24/7) | ListPak",
   description: "Meezan Bank contact number 111-331-331 / 111-331-332 — 24/7 call centre helpline, head office address at Meezan House SITE Karachi, Islamic accounts, cards, financing and branch information.",
   keywords: "Meezan Bank contact number, Meezan Bank helpline, Meezan Bank phone number, Meezan Bank customer care, Meezan Bank head office, Meezan Bank branches, Meezan Bank Karachi",
   alternates: { canonical: 'https://www.listpak.com/banks/meezan-bank/' },
   openGraph: {
-    title: "Meezan Bank Contact Number 111-331-331 | Helpline & Branches | ListPak",
+    title: "Meezan Bank Helpline Number 111-331-331 (24/7) | ListPak",
     description: "Meezan Bank contact number 111-331-331 / 111-331-332 — 24/7 call centre helpline, head office address at Meezan House SITE Karachi, Islamic accounts, cards, financing and branch information.",
     url: 'https://www.listpak.com/banks/meezan-bank/',
     siteName: 'ListPak',
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: ['/logo.png'],
   },
-  twitter: { card: 'summary_large_image', title: "Meezan Bank Contact Number 111-331-331 | Helpline & Branches | ListPak", description: "Meezan Bank contact number 111-331-331 / 111-331-332 — 24/7 call centre helpline, head office address at Meezan House SITE Karachi, Islamic accounts, cards, financing and branch information." , images: ['/logo.png'] },
+  twitter: { card: 'summary_large_image', title: "Meezan Bank Helpline Number 111-331-331 (24/7) | ListPak", description: "Meezan Bank contact number 111-331-331 / 111-331-332 — 24/7 call centre helpline, head office address at Meezan House SITE Karachi, Islamic accounts, cards, financing and branch information." , images: ['/logo.png'] },
 }
 
 const FAQS = [
