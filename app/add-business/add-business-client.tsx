@@ -64,6 +64,34 @@ export function isValidPkPhone(raw: string): boolean {
 }
 const PHONE_ERROR = 'Enter a valid Pakistani number: 03010002020, 923010002020, or PTCL landline like 042-35781234'
 
+// Honest plan benefits shown on the plans screen — only what each
+// plan actually gives (approval speed, indexing submission, support).
+const PLAN_BENEFITS: Record<string, string[]> = {
+  free: [
+    'Standard approval queue mein listing',
+    'Approve honay par search, city aur category pages par show hogi',
+  ],
+  basic: [
+    'Free queue skip — priority approval',
+    'Listing live + Google indexing submit within 7 days',
+    'Search, city aur category pages par customers ko nazar aayein',
+    'Phone aur WhatsApp par direct customer inquiries',
+  ],
+  premium: [
+    'Sab se zyada owners yehi choose karte hain — best value',
+    'Listing live + Google indexing submit within 72 hours',
+    'Basic se tez approval, queue mein aage',
+    'Priority support — masla ho to pehle jawab',
+    'Search, city aur category pages par strong presence',
+  ],
+  featured: [
+    'Sab se tez — approval queue mein sab se upar',
+    'Listing live + Google indexing submit within 24–48 hours',
+    'Featured plan ke saath zyada numaya presence',
+    'Priority support',
+  ],
+}
+
 const SUB_CATEGORIES: Record<string, string[]> = {
   'restaurants': ['Fast Food', 'Fine Dining', 'Cafe & Bakery', 'Catering & Events', 'Food Delivery'],
   'real-estate': ['Property Dealers', 'Builders & Developers', 'Commercial Leasing', 'Architectural Design'],
@@ -1636,6 +1664,13 @@ export default function AddBusinessClient() {
                     {/* PLAN SELECTOR — Screen A: plans only */}
                     {paymentStep === 'plans' && (
                     <>
+                    <div className="p-4 bg-gradient-to-br from-blue-50 to-emerald-50 rounded-2xl border border-blue-200 text-xs text-slate-700 space-y-1.5">
+                      <p className="font-extrabold text-slate-900 text-sm flex items-center gap-1.5">
+                        <TrendingUp className="w-4 h-4 text-emerald-600" />
+                        Payment ka faida kya hai?
+                      </p>
+                      <p>Paid plan se aapki listing <strong>queue skip karke jaldi live</strong> hoti hai aur <strong>Google indexing ke liye foran submit</strong> ki jati hai — taake customers aapko Google aur ListPak search mein jaldi dhoondh saken aur phone/WhatsApp par direct rabta karein. Jitna bara plan, utni tez approval.</p>
+                    </div>
                     <div className="space-y-3">
                       <label className="block text-xs font-bold text-slate-700">Select Your Plan:</label>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1666,7 +1701,7 @@ export default function AddBusinessClient() {
                                 <span>{def.indexingTime}</span>
                               </p>
                               <ul className="mt-2 space-y-1">
-                                {def.features.map((feature) => (
+                                {(PLAN_BENEFITS[tierKey] || def.features).map((feature) => (
                                   <li key={feature} className="text-[11px] text-slate-600 flex items-start gap-1.5">
                                     <Check className="w-3 h-3 text-emerald-600 shrink-0 mt-0.5" />
                                     <span>{feature}</span>
