@@ -53,6 +53,8 @@ export default function AdminPage() {
   const [appStatusFilter, setAppStatusFilter] = useState<'all' | 'new' | 'reviewed' | 'shortlisted' | 'rejected'>('all')
   const [selectedScreenshot, setSelectedScreenshot] = useState<{ url: string; name: string; ref: string } | null>(null)
   const [actionLoading, setActionLoading] = useState<string | null>(null)
+  const [bulkSelectedBiz, setBulkSelectedBiz] = useState<Set<string>>(new Set())
+  const [bulkDeleting, setBulkDeleting] = useState(false)
 
   // Business Rejection Modal State
   const [rejectModalBiz, setRejectModalBiz] = useState<{ id: string; name: string; email?: string; userId?: string; category?: string; city?: string } | null>(null)
@@ -442,6 +444,74 @@ export default function AdminPage() {
     } finally {
       setActionLoading(null)
     }
+  }
+
+  const toggleBulkBiz = (id: string) => {
+    setBulkSelectedBiz(prev => {
+      const next = new Set(prev)
+      if (next.has(id)) next.delete(id); else next.add(id)
+      return next
+    })
+  }
+
+  const handleBulkDeleteBusinesses = async (list: BusinessItem[]) => {
+    const targets = list.filter(b => bulkSelectedBiz.has(b.id))
+    if (targets.length === 0) return
+    if (!confirm(`Are you sure you want to permanently delete ${targets.length} selected business(es)? This cannot be undone.`)) return
+    setBulkDeleting(true)
+    let deleted = 0
+    for (const biz of targets) {
+      try {
+        await deleteDoc(doc(db, 'businesses', biz.id))
+        deleted++
+      } catch (err) {
+        console.warn('Bulk delete failed for', biz.id, err)
+      }
+    }
+    const deletedIds = new Set(targets.map(b => b.id))
+    setAllBusinesses(prev => prev.filter(b => !deletedIds.has(b.id)))
+    setBulkSelectedBiz(prev => {
+      const next = new Set(prev)
+      deletedIds.forEach(id => next.delete(id))
+      return next
+    })
+    if (selectedBiz && deletedIds.has(selectedBiz.id)) setSelectedBiz(null)
+    setBulkDeleting(false)
+    if (deleted === targets.length) toast.success(`Deleted ${deleted} business(es).`)
+    else toast.error(`Deleted ${deleted} of ${targets.length}. Some failed, try again.`)
+  }
+
+  const bulkToolbar = (list: BusinessItem[]) => {
+    const selectedCount = list.filter(b => bulkSelectedBiz.has(b.id)).length
+    const allSelected = list.length > 0 && selectedCount === list.length
+    return (
+      <div className="flex flex-wrap items-center gap-3 bg-white border border-slate-200 rounded-2xl px-4 py-3">
+        <label className="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+          <input
+            type="checkbox"
+            className="w-4 h-4 accent-red-600 cursor-pointer"
+            checked={allSelected}
+            onChange={(e) => {
+              setBulkSelectedBiz(prev => {
+                const next = new Set(prev)
+                if (e.target.checked) list.forEach(b => next.add(b.id))
+                else list.forEach(b => next.delete(b.id))
+                return next
+              })
+            }}
+          />
+          Select All
+        </label>
+        <span className="text-xs font-bold text-slate-500">{selectedCount} selected</span>
+        <button
+          onClick={() => handleBulkDeleteBusinesses(list)}
+          disabled={selectedCount === 0 || bulkDeleting}
+          className="ml-auto px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-extrabold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-red-700 cursor-pointer"
+        >
+          {bulkDeleting ? 'Deleting...' : `Delete Selected (${selectedCount})`}
+        </button>
+      </div>
+    )
   }
 
   const handleToggleReadMessage = async (msgId: string) => {
@@ -937,6 +1007,8 @@ export default function AdminPage() {
                   <p className="text-xs text-slate-500">There are no businesses currently waiting in the approval queue.</p>
                 </div>
               ) : (
+                <>
+                {bulkToolbar(pendingListings)}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {pendingListings.map((biz) => {
                     const hasProof = Boolean(biz.paymentScreenshot || (biz.paymentDetails && biz.paymentDetails.paymentScreenshot))
@@ -988,6 +1060,14 @@ export default function AdminPage() {
                                 </div>
                               </div>
                             </div>
+                            <div className="flex items-center gap-1">
+                            <input
+                              type="checkbox"
+                              className="w-5 h-5 accent-red-600 cursor-pointer"
+                              checked={bulkSelectedBiz.has(biz.id)}
+                              onChange={() => toggleBulkBiz(biz.id)}
+                              title="Select for bulk delete"
+                            />
                             <button
                               onClick={() => setSelectedBiz(biz)}
                               className="p-2 text-slate-400 hover:text-blue-600 cursor-pointer"
@@ -995,6 +1075,7 @@ export default function AdminPage() {
                             >
                               <Eye className="w-5 h-5" />
                             </button>
+                            </div>
                           </div>
 
                           {/* RECEIVED DATE & TIME BANNER */}
@@ -1109,6 +1190,7 @@ export default function AdminPage() {
                     )
                   })}
                 </div>
+                </>
               )}
             </div>
           )}
@@ -1124,9 +1206,17 @@ export default function AdminPage() {
                 <p className="text-sm text-slate-500 py-8 text-center">No approved businesses yet.</p>
               ) : (
                 <div className="space-y-3">
+                  {bulkToolbar(approvedListings)}
                   {approvedListings.map((biz) => (
                     <div key={biz.id} className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl border border-slate-200 bg-slate-50/60">
-                      <div className="min-w-0">
+                      <input
+                        type="checkbox"
+                        className="w-5 h-5 accent-red-600 cursor-pointer shrink-0"
+                        checked={bulkSelectedBiz.has(biz.id)}
+                        onChange={() => toggleBulkBiz(biz.id)}
+                        title="Select for bulk delete"
+                      />
+                      <div className="min-w-0 flex-1">
                         <p className="text-sm font-extrabold text-slate-900 truncate">{biz.name}</p>
                         <p className="text-[11px] text-slate-500">{biz.category} • {biz.city} • {biz.phone || 'Phone not set'}</p>
                       </div>
