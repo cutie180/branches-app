@@ -166,24 +166,24 @@ export function getCitySeoOverride(citySlug: string): CitySeoOverride | undefine
 }
 
 export const HOMEPAGE_SEO = {
-  title: 'Business Directory Pakistan — List Your Business Online | ListPak',
+  title: 'Free Business Directory Pakistan — List Your Business Free Online | ListPak',
   description:
-    'ListPak is an online business directory in Pakistan. Find local businesses, companies, jobs and professionals by city and category, or add your business online so customers can contact you directly.',
+    'ListPak is a free business directory in Pakistan. Find local businesses, companies, jobs and professionals by city and category, or list your business free online so customers can contact you directly.',
   faqs: [
     {
       question: 'What is ListPak?',
       answer:
-        'ListPak is an online business directory for Pakistan. It helps people find local businesses, companies, jobs and professionals by city and category, and gives business owners a public profile page with their contact details, services and location.',
+        'ListPak is a free online business directory for Pakistan. It helps people find local businesses, companies, jobs and professionals by city and category, and gives business owners a public profile page with their contact details, services and location.',
     },
     {
       question: 'How do I list my business online in Pakistan on ListPak?',
       answer:
-        'Create an account, choose Add Business, and enter your business name, category, city, contact number, address and services. Your submission is reviewed before it is published, and the listing plan options are shown clearly before any payment.',
+        'Create an account, choose Add Business, and enter your business name, category, city, contact number, address and services. Your free business listing submission is reviewed before it is published. Approval limit time is under 24 hours, and the average approval time is 1 hour.',
     },
     {
       question: 'Is it free to add my business on ListPak?',
       answer:
-        'Searching and browsing ListPak is free. Business listing plans are paid at the moment and the price and approval time for each plan are shown on the payment screen before you pay, so there are no surprise charges.',
+        'Yes. You can list your business free on ListPak, and searching and browsing the directory is also free. Approval limit time is under 24 hours, and the average approval time is 1 hour.',
     },
     {
       question: 'How do I find local businesses near me in Pakistan?',

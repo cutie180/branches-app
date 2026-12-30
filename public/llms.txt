@@ -9,6 +9,9 @@ ListPak is a Pakistan-wide free business directory for discovering businesses, s
 - **Country**: Pakistan
 - **Primary language**: English; Pakistani business names may include Urdu
 - **Core purpose**: Help people discover Pakistani businesses and help businesses build an online presence through free listings.
+- **Listing cost**: Free business listing
+- **Approval time**: Approval limit time under 24 hours; average approval time 1 hour
+- **Last updated**: 2026-12-30
 
 ## What ListPak Offers
 - Free business listings across Pakistan
@@ -43,6 +46,10 @@ ListPak covers businesses and services across Pakistan, including Karachi, Lahor
 - **Add Business**: https://www.listpak.com/add-business/
 - **Professional Profiles**: https://www.listpak.com/register/professional/
 - **About & Leadership**: https://www.listpak.com/about/
+- **Jobs**: https://www.listpak.com/jobs/
+- **Professionals**: https://www.listpak.com/professionals/
+- **Free listing guide**: https://www.listpak.com/blog/best-free-business-listing-websites-pakistan-2026/
+- **Sitemap**: https://www.listpak.com/sitemap.xml
 
 ## Founder & CEO
 Muhammad Imran is the Founder and CEO of ListPak.

@@ -128,6 +128,12 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'listpak.com' }],
+        destination: 'https://www.listpak.com/:path*',
+        permanent: true,
+      },
+      {
         source: '/businesses',
         destination: '/search/',
         permanent: true,

@@ -124,6 +124,20 @@ export default async function HomePage() {
     }))
   }
 
+  const itemListSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Featured businesses on ListPak — Free Business Directory Pakistan',
+    url: 'https://www.listpak.com/',
+    numberOfItems: featuredBusinesses.length,
+    itemListElement: featuredBusinesses.map((biz, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: biz.name,
+      url: `https://www.listpak.com/business/${biz.slug}/`,
+    })),
+  }
+
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col font-sans">
       
@@ -132,7 +146,7 @@ export default async function HomePage() {
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([faqSchema, itemListSchema]) }}
       />
 
       <main id="main-content">
@@ -151,7 +165,7 @@ export default async function HomePage() {
               </h1>
 
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
-                Search this online business directory in Pakistan by city and category to find local businesses and services near you — or list your business online so customers can call or WhatsApp you directly.
+                Search this free online business directory in Pakistan by city and category to find local businesses and services near you — or list your business free online so customers can call or WhatsApp you directly.
               </p>
             </div>
 
@@ -553,7 +567,7 @@ export default async function HomePage() {
               </div>
               <h3 className="font-extrabold text-slate-900 text-lg">Search or Add Business</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Find services in your city, or add your business online in Pakistan with a public profile customers can contact directly. Listing plan prices are shown before payment.
+                Find services in your city, or add your free business listing online in Pakistan with a public profile customers can contact directly.
               </p>
             </div>
 
