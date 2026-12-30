@@ -929,7 +929,7 @@ export default function AddBusinessClient() {
         await fetchUserBusinesses(currentUser.email || currentUser.uid || '')
       }
 
-      toast.success('Payment proof uploaded successfully! Your business is queued for 1-2h approval.')
+      toast.success('Payment proof uploaded successfully! Your business is queued for approval — limit time: under 24 hours, average approval time: 1 hour.')
       window.scrollTo({ top: 150, behavior: 'smooth' })
     } catch (err) {
       console.error('Payment upload error:', err)
@@ -1034,7 +1034,7 @@ export default function AddBusinessClient() {
               <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Free Listing Available — Fast-Track Plans Optional
             </span>
             <span className="flex items-center gap-1.5 text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200 font-bold">
-              <Clock className="w-4 h-4 text-blue-600" /> Fast 1-2 Hour Approval
+              <Clock className="w-4 h-4 text-blue-600" /> Approval limit time: Under 24 Hours &bull; Average approval time: 1 Hour
             </span>
             <span className="flex items-center gap-1.5 text-purple-700 bg-purple-50 px-3 py-1 rounded-full border border-purple-200 font-bold">
               <TrendingUp className="w-4 h-4 text-purple-600" /> Rapid Google Indexing
@@ -2827,7 +2827,7 @@ export default function AddBusinessClient() {
                         <div className="pt-2 space-y-2 text-xs text-slate-600">
                           <div className="flex items-center gap-2">
                             <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                            <span>Fast 1-2 Hour Approval</span>
+                            <span>Approval limit time: Under 24 Hours<br />Average approval time: 1 Hour</span>
                           </div>
                           <div className="flex items-center gap-2">
                             <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
