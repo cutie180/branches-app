@@ -86,16 +86,17 @@ export function isValidPkPhone(raw: string): boolean {
   if (/^(\d)\1+$/.test(digits)) return false
   if (digits.includes('0000000')) return false
   if (digits === '12345678901' || digits === '123456789012') return false
-  // Mobile: 03010002020 or 923010002020
+  // Mobile: 03XXXXXXXXX (11 digits) or 923XXXXXXXXX (12 digits)
   if (/^03\d{9}$/.test(digits)) return !/^03\d(\d)\1{7}$/.test(digits)
   if (/^923\d{9}$/.test(digits)) return !/^923\d(\d)\1{7}$/.test(digits)
-  // PTCL landline: 042-XXXXXXX, 021-XXXXXXX, 051-XXXXXXX etc.
-  if (/^0[2-9]\d{8,10}$/.test(digits)) return true
-  // International landline: +92 42 XXXXXXX
-  if (/^92[2-9]\d{8,9}$/.test(digits)) return true
+  // PTCL landline: 042-XXXXXXXX, 021-XXXXXXXX, 051-XXXXXXX etc.
+  // (10-11 digits total; 03... is mobile-only, wrong lengths rejected)
+  if (/^0[245689]\d{8,9}$/.test(digits)) return true
+  // International landline: +92 42 XXXXXXXX
+  if (/^92[245689]\d{8,9}$/.test(digits)) return true
   return false
 }
-const PHONE_ERROR = 'Enter a valid Pakistani number: 03010002020, 923010002020, or PTCL landline like 042-35781234'
+const PHONE_ERROR = 'Enter a valid Pakistani number: 03XXXXXXXXX, 923XXXXXXXXX, or PTCL landline like 042-XXXXXXXX'
 
 // Honest plan benefits shown on the plans screen — only what each
 // plan actually gives (approval speed, indexing submission, support).
