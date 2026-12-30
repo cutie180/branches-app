@@ -1069,12 +1069,12 @@ function DashboardContent() {
                   onClick={() => setSelectedPaymentMethod('easypaisa')}
                   className={`p-3.5 rounded-2xl border-2 cursor-pointer transition ${
                     selectedPaymentMethod === 'easypaisa'
-                      ? 'border-emerald-600 bg-emerald-50/50 shadow-xs'
+                      ? 'border-[3px] border-emerald-600 bg-emerald-50 ring-4 ring-emerald-500/40 shadow-lg'
                       : 'border-slate-200 bg-slate-50'
                   }`}
                 >
                   <div className="flex justify-between font-extrabold text-xs text-emerald-800 mb-1">
-                    <span>Easypaisa</span>
+                    <span className="flex items-center gap-1.5">Easypaisa {selectedPaymentMethod === 'easypaisa' && (<span className="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold tracking-wide">SELECTED</span>)}</span>
                     <span>{formatPKR(tierPrice(selectedTier))}</span>
                   </div>
                   <div className="text-[11px] text-slate-700 space-y-0.5">
@@ -1094,12 +1094,12 @@ function DashboardContent() {
                   onClick={() => setSelectedPaymentMethod('jazzcash')}
                   className={`p-3.5 rounded-2xl border-2 cursor-pointer transition ${
                     selectedPaymentMethod === 'jazzcash'
-                      ? 'border-red-600 bg-red-50/50 shadow-xs'
+                      ? 'border-[3px] border-red-600 bg-red-50 ring-4 ring-red-500/40 shadow-lg'
                       : 'border-slate-200 bg-slate-50'
                   }`}
                 >
                   <div className="flex justify-between font-extrabold text-xs text-red-800 mb-1">
-                    <span>JazzCash</span>
+                    <span className="flex items-center gap-1.5">JazzCash {selectedPaymentMethod === 'jazzcash' && (<span className="px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-extrabold tracking-wide">SELECTED</span>)}</span>
                     <span>{formatPKR(tierPrice(selectedTier))}</span>
                   </div>
                   <div className="text-[11px] text-slate-700 space-y-0.5">

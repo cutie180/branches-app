@@ -1746,7 +1746,7 @@ export default function AddBusinessClient() {
                           onClick={() => setSelectedPaymentMethod('easypaisa')}
                           className={`p-4 rounded-2xl border-2 cursor-pointer transition-all ${
                             selectedPaymentMethod === 'easypaisa'
-                              ? 'border-emerald-600 bg-emerald-50/40 shadow-sm'
+                              ? 'border-[3px] border-emerald-600 bg-emerald-50 ring-4 ring-emerald-500/40 shadow-lg'
                               : 'border-slate-200 hover:border-slate-300 bg-slate-50/50'
                           }`}
                         >
@@ -1754,6 +1754,9 @@ export default function AddBusinessClient() {
                             <span className="text-xs font-extrabold text-emerald-800 flex items-center gap-1.5">
                               <Zap className="w-4 h-4 text-emerald-600" />
                               Easypaisa
+                              {selectedPaymentMethod === 'easypaisa' && (
+                                <span className="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold tracking-wide">SELECTED</span>
+                              )}
                             </span>
                             <span className="text-xs font-bold text-slate-900">{formatPKR(tierPrice(selectedTier))}</span>
                           </div>
@@ -1781,7 +1784,7 @@ export default function AddBusinessClient() {
                           onClick={() => setSelectedPaymentMethod('jazzcash')}
                           className={`p-4 rounded-2xl border-2 cursor-pointer transition-all ${
                             selectedPaymentMethod === 'jazzcash'
-                              ? 'border-red-600 bg-red-50/40 shadow-sm'
+                              ? 'border-[3px] border-red-600 bg-red-50 ring-4 ring-red-500/40 shadow-lg'
                               : 'border-slate-200 hover:border-slate-300 bg-slate-50/50'
                           }`}
                         >
@@ -1789,6 +1792,9 @@ export default function AddBusinessClient() {
                             <span className="text-xs font-extrabold text-red-800 flex items-center gap-1.5">
                               <Zap className="w-4 h-4 text-red-600" />
                               JazzCash
+                              {selectedPaymentMethod === 'jazzcash' && (
+                                <span className="px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-extrabold tracking-wide">SELECTED</span>
+                              )}
                             </span>
                             <span className="text-xs font-bold text-slate-900">{formatPKR(tierPrice(selectedTier))}</span>
                           </div>
