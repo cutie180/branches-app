@@ -15,7 +15,7 @@ import {
   normalizeCitySlug
 } from '@/lib/directory-helpers'
 
-export const revalidate = 600 // 10 min: a partial snapshot must not stick for an hour
+export const revalidate = 3600 // quota fix: hourly; snapshot-backed, no per-crawl Firestore storm
 
 // 13 kept prayer times slugs that remain indexed
 export const KEPT_PRAYER_SLUGS = [

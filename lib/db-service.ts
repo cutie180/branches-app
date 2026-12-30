@@ -357,8 +357,8 @@ let businessesFetchInFlight: Promise<void> | null = null
 let businessesFetchInFlightPending = false
 let persistedSnapshotLoaded = false
 const BUSINESSES_TTL_PUBLIC_MS = 60 * 60 * 1000
-const BUSINESSES_TTL_ADMIN_MS = 60 * 1000
-const BUSINESSES_ERROR_BACKOFF_MS = 5 * 60 * 1000
+const BUSINESSES_TTL_ADMIN_MS = 5 * 60 * 1000 // was 60s: admin open burned ~170 reads/min
+const BUSINESSES_ERROR_BACKOFF_MS = 30 * 60 * 1000 // quota error: retry at most twice/hour per isolate
 const BUSINESSES_SNAPSHOT_KEY = 'listpak-businesses-snapshot-v2'
 const BUSINESSES_SNAPSHOT_URL = 'https://www.listpak.com/__businesses-snapshot-v2'
 
@@ -571,6 +571,29 @@ export async function getAllBusinesses(includePending: boolean = false): Promise
         savePersistedSnapshot(memoryBusinessesCache).catch(() => {})
       }
     }
+  }
+
+  // QUOTA FIX (2026-12-30): public browser reads must NOT hit Firestore
+  // directly — every new visitor was burning ~150 reads (whole approved
+  // list). Browsers now read the CDN-cached snapshot endpoint; Firestore
+  // is refreshed at most hourly per Cloudflare colo by the server.
+  if (typeof window !== 'undefined' && !includePending) {
+    if (businessesFromFirestore && now - businessesFetchedAt < BUSINESSES_TTL_PUBLIC_MS) {
+      return withoutRemoved(memoryBusinessesCache).filter(b => b.status === 'approved')
+    }
+    try {
+      const res = await fetch('/api/businesses-snapshot')
+      if (res.ok) {
+        const data = await res.json()
+        if (Array.isArray(data?.items) && data.items.length > 0) {
+          memoryBusinessesCache = mergeBusinesses(mergeBusinesses(data.items, localItems), memoryBusinessesCache)
+          businessesFromFirestore = true
+          businessesFetchedAt = typeof data.at === 'number' ? data.at : Date.now()
+          savePersistedSnapshot(memoryBusinessesCache).catch(() => {})
+        }
+      }
+    } catch (_) { /* snapshot/seed fallback below, no Firestore burn */ }
+    return withoutRemoved(memoryBusinessesCache).filter(b => b.status === 'approved')
   }
 
   // A public (approved-only) cache must not satisfy an admin/pending read.

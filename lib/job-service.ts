@@ -16,7 +16,7 @@ import { isExpiredJob } from './job-schema-helpers'
 let memoryJobsCacheFetchedAt = 0
 let memoryJobsCacheFromFirestore = false
 export const getAllJobs = cache(async function getAllJobs(includePending: boolean = false): Promise<JobItem[]> {
-  const ttl = includePending ? 60 * 1000 : 30 * 60 * 1000
+  const ttl = includePending ? 5 * 60 * 1000 : 6 * 60 * 60 * 1000 // quota fix 2026-12-30: was 60s/30min full-collection reads
   if (memoryJobsCacheFromFirestore && Date.now() - memoryJobsCacheFetchedAt < ttl) {
     return includePending ? memoryJobsCache : memoryJobsCache.filter((x: any) => (x.status || 'approved') === 'approved')
   }

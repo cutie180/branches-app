@@ -176,7 +176,7 @@ export function normalizeProfessionalDoc(docId: string, data: Partial<Profession
 let memoryProfessionalsCacheFetchedAt = 0
 let memoryProfessionalsCacheFromFirestore = false
 export const getAllProfessionals = cache(async function getAllProfessionals(includePending: boolean = false): Promise<ProfessionalItem[]> {
-  const ttl = includePending ? 60 * 1000 : 30 * 60 * 1000
+  const ttl = includePending ? 5 * 60 * 1000 : 6 * 60 * 60 * 1000 // quota fix 2026-12-30: was 60s/30min full-collection reads
   if (memoryProfessionalsCacheFromFirestore && Date.now() - memoryProfessionalsCacheFetchedAt < ttl) {
     return includePending ? memoryProfessionalsCache : memoryProfessionalsCache.filter((x: any) => (x.status || 'approved') === 'approved' && (x.profileStatus || 'APPROVED') === 'APPROVED')
   }

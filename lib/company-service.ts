@@ -9,7 +9,7 @@ let memoryCompaniesCache: CompanyItem[] = [...MOCK_COMPANIES]
 let memoryCompaniesCacheFetchedAt = 0
 let memoryCompaniesCacheFromFirestore = false
 export const getAllCompanies = cache(async function getAllCompanies(includePending: boolean = false): Promise<CompanyItem[]> {
-  const ttl = includePending ? 60 * 1000 : 30 * 60 * 1000
+  const ttl = includePending ? 5 * 60 * 1000 : 6 * 60 * 60 * 1000 // quota fix 2026-12-30: was 60s/30min full-collection reads
   if (memoryCompaniesCacheFromFirestore && Date.now() - memoryCompaniesCacheFetchedAt < ttl) {
     return includePending ? memoryCompaniesCache : memoryCompaniesCache.filter((x: any) => (x.status || 'approved') === 'approved')
   }
