@@ -143,20 +143,28 @@ const SUB_CATEGORIES: Record<string, string[]> = {
 
 const FAQS = [
   {
+    q: 'How do I add my business in Pakistan on ListPak?',
+    a: 'Create your account, enter your business name exactly as it appears on your signboard, choose your category and city, add your phone and WhatsApp number, opening hours and services, then choose a listing plan and upload your payment screenshot. Your listing is reviewed before it is published.'
+  },
+  {
     q: 'Is listing my business on ListPak free?',
-    a: 'Yes. Every business can be submitted completely free and waits in the standard approval queue. If you want your listing approved and indexed faster, you can choose a paid fast-track plan on the payment screen after submitting.'
+    a: 'No. Browsing and searching ListPak is free for customers, but publishing a business listing is a paid plan. The plan options and prices are shown during the add-business flow before you pay, so you always see the cost first.'
   },
   {
     q: 'How do the paid fast-track plans work?',
-    a: 'After you submit your business, the payment screen lets you pick a plan. Paid plans move your listing ahead of the free queue — transfer the plan amount via Easypaisa or JazzCash and upload the payment screenshot directly in this portal. The account details and plan prices are shown on the payment screen.'
+    a: 'After you enter your business details, the plans screen lets you pick a listing plan. Transfer the plan amount via Easypaisa, JazzCash or Raqami Islamic Digital Bank and upload the payment screenshot directly in this portal. The account details and plan prices are shown on the payment screen before you pay.'
   },
   {
     q: 'How long does it take for my business to be approved?',
-    a: 'Free submissions are reviewed in the standard approval queue. Paid fast-track plans are prioritised once payment proof is verified: Basic goes live within 7 days, Premium within 72 hours, and Featured within 24–48 hours. Once approved, your business profile goes live immediately on ListPak and is submitted for Google indexing.'
+    a: 'Every submission is reviewed before publishing. Approval limit time is under 24 hours, and the average approval time is about 1 hour for complete submissions with verified payment proof. Once approved, your business profile goes live on ListPak search, city and category pages.'
   },
   {
     q: 'What happens if I choose a paid plan but do not complete payment?',
-    a: 'Draft listings where a paid plan was selected but no payment proof was uploaded are automatically cleaned up and removed from your dashboard after 7 days. Listings submitted under the Free plan are never removed for non-payment — they stay in the standard approval queue until reviewed.'
+    a: 'Draft listings where a plan was selected but no payment proof was uploaded are automatically cleaned up and removed from your dashboard after 7 days. You can submit your business again whenever you are ready.'
+  },
+  {
+    q: 'Can I add my business without a website?',
+    a: 'Yes. You do not need a website to submit a business listing in Pakistan — your ListPak profile itself becomes the public page customers find, with your phone, WhatsApp, city, category and opening hours.'
   },
   {
     q: 'Can I submit multiple businesses under one account?',
@@ -1022,16 +1030,16 @@ export default function AddBusinessClient() {
           </span>
 
           <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-            Add Your Business to Pakistan&apos;s <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-emerald-600">Digital Ecosystem</span>
+            Add Your Business in <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-emerald-600">Pakistan</span>
           </h1>
 
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto font-medium">
-            Connect with millions of Pakistani consumers, gain fast Google indexing, and receive direct phone & WhatsApp inquiries across Pakistan.
+            Submit your shop, company or service to ListPak so customers in your city can call or WhatsApp you directly — add your phone, hours and services in a few minutes.
           </p>
 
           <div className="pt-2 flex items-center justify-center gap-6 text-xs text-slate-600 font-semibold flex-wrap">
             <span className="flex items-center gap-1.5 text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 font-bold">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Free Listing Available — Fast-Track Plans Optional
+              <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Listing Plans Shown Before You Pay
             </span>
             <span className="flex items-center gap-1.5 text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200 font-bold">
               <Clock className="w-4 h-4 text-blue-600" /> Approval limit time: Under 24 Hours &bull; Average approval time: 1 Hour
@@ -2877,7 +2885,7 @@ export default function AddBusinessClient() {
                     <span>Dedicated Cloud Database & Platform Hosting</span>
                   </h4>
                   <p className="text-[11px] leading-relaxed">
-                    Paid fast-track plans directly support our enterprise-grade cloud database infrastructure, maintaining fast uptime, high-speed multi-city searches, and data storage for your business profile — and they move your listing ahead of the free queue. Listing itself is always free.
+                    Paid fast-track plans directly support our enterprise-grade cloud database infrastructure, maintaining fast uptime, high-speed multi-city searches, and data storage for your business profile — and your listing is reviewed for approval once payment proof is verified.
                   </p>
                 </div>
 
@@ -2897,7 +2905,7 @@ export default function AddBusinessClient() {
                     <span>7-Day Inactive Clean-Up Policy</span>
                   </h4>
                   <p className="text-[11px] leading-relaxed">
-                    Please note: Draft listings where a paid plan was selected but no payment proof was uploaded will be automatically cleaned up and removed from your dashboard after <strong>7 days</strong> from submission. Free plan submissions are never removed for non-payment — they stay in the standard approval queue.
+                    Please note: Draft listings where a plan was selected but no payment proof was uploaded will be automatically cleaned up and removed from your dashboard after <strong>7 days</strong> from submission.
                   </p>
                 </div>
               </div>
@@ -3007,7 +3015,7 @@ export default function AddBusinessClient() {
           <div className="text-center max-w-3xl mx-auto space-y-2">
             <span className="text-xs font-bold uppercase tracking-wider text-blue-600">Ecosystem Advantages</span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              Why List Your Business on ListPak?
+              Why Add Your Business on ListPak?
             </h2>
             <p className="text-slate-500 text-xs sm:text-sm">
               ListPak provides Pakistani businesses with the digital infrastructure needed to grow.
@@ -3039,9 +3047,9 @@ export default function AddBusinessClient() {
               <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center font-bold">
                 <Award className="w-5 h-5" />
               </div>
-              <h3 className="font-bold text-slate-900 text-base">Free &amp; Fast-Track Plans</h3>
+              <h3 className="font-bold text-slate-900 text-base">Simple Listing Plans</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Zero commission per lead and zero monthly subscriptions. List completely free, or choose a one-time fast-track plan on the payment screen for priority approval and faster Google indexing.
+                Zero commission per lead and no monthly subscription. Choose a one-time listing plan during the add-business flow — prices are shown before you pay, and approval is under 24 hours.
               </p>
             </div>
 
@@ -3060,8 +3068,8 @@ export default function AddBusinessClient() {
         {/* VALUE SECTION 2: FREQUENTLY ASKED QUESTIONS */}
         <section className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200/90 shadow-xl space-y-6 max-w-4xl mx-auto">
           <div className="text-center space-y-2">
-            <h2 className="text-2xl font-extrabold text-slate-900">Onboarding & Payment FAQ</h2>
-            <p className="text-slate-500 text-xs">Everything you need to know about listing your business and payment verification.</p>
+            <h2 className="text-2xl font-extrabold text-slate-900">Add Your Business in Pakistan — FAQ</h2>
+            <p className="text-slate-500 text-xs">How to add your business, listing plans, approval time and payment verification.</p>
           </div>
 
           <div className="space-y-3">
