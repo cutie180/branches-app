@@ -7,7 +7,7 @@ import { Phone, MapPin, Globe, Landmark, CreditCard, Wallet, Home, Car, Briefcas
 export const metadata: Metadata = {
   title: "Allied Bank Helpline Number 111-225-225 (24/7) | ListPak",
   description: "Allied Bank contact number 111-225-225 — Allied Bank Limited (ABL) 24/7 helpline (042/021), head office at 3 Tipu Block, New Garden Town, Lahore, accounts, cards, myABL app, Islamic banking and branch information.",
-  keywords: "Allied Bank contact number, Allied Bank helpline, ABL phone number, Allied Bank customer care, Allied Bank head office, Allied Bank branches, Allied Bank Lahore",
+  keywords: "Allied Bank helpline number, myABL helpline number, ABL helpline number 24/7, Allied Bank 24 hour helpline number, Allied Bank contact number, Allied Bank customer care, Allied Bank head office, Allied Bank branches, Allied Bank Lahore",
   alternates: { canonical: 'https://www.listpak.com/banks/allied-bank/' },
   openGraph: {
     title: "Allied Bank Helpline Number 111-225-225 (24/7) | ListPak",
@@ -21,6 +21,7 @@ export const metadata: Metadata = {
 }
 
 const FAQS = [
+  { q: 'What is the My Allied Bank (myABL) helpline number?', a: 'The myABL helpline number is the same Allied Bank 24 hour helpline number: (042) 111-225-225 or (021) 111-225-225. This ABL helpline number works 24/7 for myABL app, account, card and complaint queries, as listed on the official Allied Bank website (abl.com). International callers can dial +92-21-35301094.' },
   { q: 'What is the Allied Bank contact number?', a: 'The Allied Bank contact number is (042) 111-225-225 or (021) 111-225-225 — the Allied Bank Limited (ABL) 24/7 Allied Phone Banking helpline (UAN), as listed on the official Allied Bank website (abl.com). International callers can dial +92-21-35301094. If Allied Phone Banking calls you back, the official incoming number displays as 1222.' },
   { q: 'Where is the Allied Bank head office?', a: 'Allied Bank Limited head office is at 3 Tipu Block, Main Boulevard, New Garden Town, Lahore 54600, Pakistan. For general information email info@abl.com.' },
   { q: 'How can I contact Allied Bank for complaints or card issues?', a: 'Call the Allied Bank 24/7 helpline on (042) 111-225-225 or (021) 111-225-225, email complaints@abl.com, or lodge a complaint through the official website abl.com or any ABL branch. If your card is lost or stolen, call the helpline immediately to block it. Never share your OTP, PIN or password with anyone.' },
@@ -112,6 +113,20 @@ export default function AlliedBankPage() {
             <div className="text-xl font-bold text-gray-900">abl.com</div>
             <div className="text-sm text-gray-600">info@abl.com</div>
           </a>
+        </section>
+
+        <section className="mt-10">
+          <h2 className="text-2xl font-bold text-gray-900">Allied Bank 24 Hour Helpline Number &amp; myABL Customer Care</h2>
+          <p className="mt-3 text-gray-700">
+            Whether you search for the myABL helpline number, the ABL helpline number 24/7 or the
+            Allied Bank customer care number, it is the same line: <strong>(042) 111-225-225</strong>{' '}
+            or <strong>(021) 111-225-225</strong>, available 24 hours a day. From outside Pakistan,
+            dial +92-21-35301094, and for written queries email info@abl.com (complaints:
+            complaints@abl.com). Comparing the top banks in Pakistan for 2026? See the verified
+            helplines of other major banks on our{' '}
+            <Link href="/banks/" className="font-medium text-emerald-700 underline">Banks in Pakistan</Link>{' '}
+            page before you decide.
+          </p>
         </section>
 
         <section className="mt-10">

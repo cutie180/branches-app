@@ -88,17 +88,28 @@ export const BUSINESS_SEO_OVERRIDES: Record<string, BusinessSeoOverride> = {
   'rahber-travels': {
     title: 'Rahber Travels Lahore – Contact Number & Timings | ListPak',
     description:
-      'Rahber Travels contact number: 0307-5553045. Rehbar Adda on Band Road, Lahore — timings (open daily 10 AM–9 PM), routes & ticket info.',
+      'Rahber Travels contact number: 0307-5553045. Rehbar Terminal Lahore (Rahbar Adda) on Band Road — timings (open daily 10 AM–9 PM), routes & ticket info.',
     phone: '0307-5553045',
     faqs: [
       {
-        question: 'What is the contact number of Rahber Travels in Lahore?',
-        answer: 'You can contact Rahber Travels (also known as Rehbar Travels) in Lahore on 0307-5553045.',
+        question: 'What is the Rahber Travels contact number?',
+        answer:
+          'The Rahber Travels contact number is 0307-5553045. The same number works for Rahbar Travel Lahore and Rehbar Adda Lahore enquiries, including ticket and route information.',
       },
       {
-        question: 'Where is Rehbar Adda Lahore located?',
+        question: 'Where is Rehbar Terminal Lahore located?',
         answer:
-          "Rahber Travels' terminal (Rehbar Adda) is located on Band Road East, Dholanwal Nagra Town, Lahore, Punjab, Pakistan.",
+          "Rehbar Terminal Lahore — also called Rahbar Adda Lahore or the Lahore Rahbar bus terminal — is Rahber Travels' terminal on Band Road East, Dholanwal Nagra Town, Lahore, Punjab, Pakistan.",
+      },
+      {
+        question: 'Where can I read Rahbar Travel reviews?',
+        answer:
+          'You can read customer reviews for Rahbar Travels on this ListPak profile, and share your own travel experience after your journey so other passengers can decide.',
+      },
+      {
+        question: 'Can I book Rahber Travels tickets online?',
+        answer:
+          'For Rahber Travels online booking enquiries, seat availability and departure timings, call the terminal directly on 0307-5553045 before travelling.',
       },
       {
         question: 'What are the timings of Rahber Travels Lahore?',
@@ -120,18 +131,24 @@ export const BUSINESS_SEO_OVERRIDES: Record<string, BusinessSeoOverride> = {
   'nayatel': {
     title: 'Nayatel Helpline Number 1441 (24/7) | ListPak',
     description:
-      'Nayatel helpline: 1441 (24/7). SMS: 8116, WhatsApp: +92 51 111 11 44 44. Internet packages, coverage areas & Nayatel office details in Islamabad.',
+      'Nayatel helpline number 24 hours: 1441. Nayatel WhatsApp number +92 51 111 11 44 44, SMS 8116. Internet packages, coverage & Nayatel office Islamabad details.',
     phone: '1441',
     whatsapp: '925111114444',
     faqs: [
       {
-        question: 'What is the Nayatel helpline number?',
-        answer: 'The Nayatel helpline number is 1441, available 24 hours a day, 7 days a week.',
+        question: 'What is the Nayatel helpline number 24 hours?',
+        answer:
+          'The Nayatel helpline number 24 hours is 1441 — this Nayatel contact number and help line works round the clock, 24/7, for support and complaint registration in Islamabad, Rawalpindi, Faisalabad, Peshawar and other coverage areas.',
       },
       {
-        question: 'How can I contact Nayatel by SMS or WhatsApp?',
+        question: 'What is the Nayatel WhatsApp number?',
         answer:
-          'You can reach Nayatel support by sending an SMS to 8116, or on WhatsApp at +92 (51) 111 11 44 44.',
+          'The Nayatel WhatsApp number is +92 (51) 111 11 44 44. You can also reach Nayatel customer support by sending an SMS to 8116.',
+      },
+      {
+        question: 'Where is the Nayatel office in Islamabad?',
+        answer:
+          "Nayatel's principal office is in Islamabad, Pakistan. For office visits, new connections or account help, call the Nayatel helpline on 1441 first so the team can guide you to the right Nayatel office in Islamabad.",
       },
       {
         question: 'In which cities is Nayatel available?',
@@ -141,10 +158,6 @@ export const BUSINESS_SEO_OVERRIDES: Record<string, BusinessSeoOverride> = {
         question: 'What services does Nayatel offer?',
         answer:
           'Nayatel is a Fiber-to-the-Home (FTTH) operator offering high-speed broadband internet, cable television, and enterprise cloud and telecom services.',
-      },
-      {
-        question: "Where is Nayatel's principal office?",
-        answer: "Nayatel's principal office is in Islamabad, Pakistan.",
       },
     ],
   },

@@ -16,7 +16,7 @@ export const CITY_SEO_OVERRIDES: Record<string, CitySeoOverride> = {
     description:
       'Browse 60+ businesses in Lahore — restaurants, software houses, services & more. Contact numbers, addresses & reviews, or list your business free.',
     intro:
-      "Lahore is Pakistan's commercial and cultural capital, home to one of the country's densest business ecosystems — from Food Street restaurants and Township hardware markets to Gulberg software houses and Johar Town clinics. This directory lists verified Lahore businesses across restaurants & food, technology & IT, healthcare, real estate, retail, construction and more, with contact numbers, addresses and operating hours for each listing. Business owners can add their Lahore listing free and get a Google-indexed profile.",
+      "Lahore is Pakistan's commercial and cultural capital, home to one of the country's densest business ecosystems — from Food Street restaurants and Township hardware markets to Gulberg software houses and Johar Town clinics. This directory lists verified Lahore businesses across restaurants & food, technology & IT, healthcare, real estate, retail, construction and more, with contact numbers, addresses and operating hours for each listing. Whether you are looking for restaurants in Lahore, a rent a car service, or any other business in Lahore, start with the listings below and check each profile's reviews and contact details. Business owners can add their Lahore listing free and get a Google-indexed profile.",
     faqs: [
       {
         question: 'How many businesses are listed in Lahore on ListPak?',
@@ -27,6 +27,16 @@ export const CITY_SEO_OVERRIDES: Record<string, CitySeoOverride> = {
         question: "How can I find a business's contact number in Lahore?",
         answer:
           'Every Lahore business listing on ListPak shows the verified contact number, address and operating hours — open any listing from this page.',
+      },
+      {
+        question: 'Where can I find restaurants in Lahore?',
+        answer:
+          'Browse the restaurants and food listings on this page to find restaurants in Lahore, Pakistan — each profile shows the contact number, address, operating hours and customer reviews so you can compare before you visit.',
+      },
+      {
+        question: 'How do I check reviews for a rent a car service in Lahore?',
+        answer:
+          'Open the rent a car listing from this Lahore directory to read customer reviews, check the contact number and address, and confirm rates and availability directly with the business before booking.',
       },
       {
         question: 'How do I add my business in Lahore to ListPak?',
